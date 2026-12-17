@@ -1485,7 +1485,7 @@ export default function OwnerFinancePage() {
           </span>
           <div>
             <h2 className="text-[12.5px] font-bold text-ink">
-              Prinsip Pembukuan Finansial Ratis untuk UMKM Indonesia
+              Prinsip Pembukuan Finansial Lapaku untuk UMKM Indonesia
             </h2>
             <p className="mt-1 max-w-[1050px] text-[10.5px] leading-relaxed text-slate-600">
               Pemasukan tercatat otomatis secara transparan saat status pesanan berubah ke{' '}

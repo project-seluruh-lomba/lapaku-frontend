@@ -250,7 +250,7 @@ function StorefrontCover() {
       <div className="absolute inset-0 bg-gradient-to-t from-[#1b0f09]/55 via-transparent to-black/10" />
       <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9.5px] font-semibold text-white backdrop-blur-sm sm:right-4 sm:top-4">
         <ShieldCheck className="size-3.5" />
-        Mitra Terverifikasi Ratis
+        Mitra Terverifikasi Lapaku
       </span>
     </div>
   )
@@ -382,8 +382,8 @@ export default function OwnerStorefrontPreviewPage() {
   const isActive = session.storeStatus === 'aktif'
   const storeName = session.storeName
   const statusMeta = ownerStatusMeta[session.storeStatus]
-  const slug = slugify(session.storeName) || 'toko-ratis'
-  const publicUrl = `https://ratis.id/${slug}`
+  const slug = slugify(session.storeName) || 'toko-lapaku'
+  const publicUrl = `https://lapaku.id/${slug}`
   const whatsappHandle = `@${slug.replace(/-/g, '')}`
   const totalProducts = storefrontProducts.length
   const readyProducts = storefrontProducts.filter((product) => product.stock > 0).length

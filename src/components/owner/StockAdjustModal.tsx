@@ -113,7 +113,7 @@ export default function StockAdjustModal({
   .muted{color:#64748b}
 </style></head><body>
   <div class="card">
-    <p class="sku">RATIS BISNIS • LABEL BATCH</p>
+    <p class="sku">LAPAKU BISNIS • LABEL BATCH</p>
     <h1>${escape(product.name)}</h1>
     <p class="sku">SKU: ${escape(product.sku)}</p>
     <p class="big">${mode === 'tambah' ? '+' : '-'}${amount} ${escape(unit)}</p>

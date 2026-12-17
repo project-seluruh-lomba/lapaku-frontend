@@ -658,7 +658,7 @@ export default function OwnerOrderListPage() {
   .status { display:inline-block; margin-top:6px; padding:2px 8px; border-radius:999px; background:#dcfce7; color:#15803d; font-size:10px; font-weight:600; }
 </style></head><body>
   <h1>${escape(session.storeName)}</h1>
-  <p class="center muted">Struk Pesanan Ratis Bisnis</p>
+  <p class="center muted">Struk Pesanan Lapaku Bisnis</p>
   <div class="divider"></div>
   <div class="row"><span class="muted">Kode</span><strong>${escape(order.code)}</strong></div>
   <div class="row"><span class="muted">Waktu</span><span>${escape(formatClock(order.createdAt))}</span></div>

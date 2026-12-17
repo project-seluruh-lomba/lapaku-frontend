@@ -35,12 +35,12 @@ const pageTitles: Record<string, { title: string; description: string }> = {
   pratinjau: {
     title: 'Pratinjau Storefront',
     description:
-      'Lihat tampilan toko Anda sebagaimana yang dilihat pelanggan di etalase Ratis.',
+      'Lihat tampilan toko Anda sebagaimana yang dilihat pelanggan di etalase Lapaku.',
   },
   bantuan: {
     title: 'Pusat Bantuan',
     description:
-      'Temukan panduan operasional atau hubungi tim dukungan Ratis saat mengalami kendala.',
+      'Temukan panduan operasional atau hubungi tim dukungan Lapaku saat mengalami kendala.',
   },
   notifikasi: {
     title: 'Notifikasi',

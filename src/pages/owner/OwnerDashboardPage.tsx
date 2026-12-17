@@ -114,7 +114,7 @@ const statusBannerConfig: Record<
     iconClassName: 'text-slate-500',
     title: 'Toko Anda sedang nonaktif',
     description:
-      'Pesanan baru tidak akan diterima sementara waktu. Hubungi admin Ratis untuk mengaktifkan kembali toko Anda.',
+      'Pesanan baru tidak akan diterima sementara waktu. Hubungi admin Lapaku untuk mengaktifkan kembali toko Anda.',
   },
 }
 

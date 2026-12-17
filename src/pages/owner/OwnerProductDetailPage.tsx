@@ -297,7 +297,7 @@ export default function OwnerProductDetailPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
           <Link to="/owner/dashboard" className="transition hover:text-primary">
-            Ratis Bisnis
+            Lapaku Bisnis
           </Link>
           <span className="text-slate-300">/</span>
           <Link to="/owner/produk" className="transition hover:text-primary">
@@ -488,7 +488,7 @@ export default function OwnerProductDetailPage() {
                   </p>
                   <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-600">
                     Produk ini telah terjual {product.sold} {product.soldUnit} ({product.soldPeriod}).
-                    Sesuai standar operasional Ratis Bisnis, produk dengan riwayat transaksi terkunci
+                    Sesuai standar operasional Lapaku Bisnis, produk dengan riwayat transaksi terkunci
                     dari penghapusan permanen guna menjaga validitas pembukuan kas, rekap pajak, dan
                     jejak audit kasir.
                   </p>

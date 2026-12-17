@@ -226,7 +226,7 @@ export default function KelolaStafPage() {
             className="flex items-center gap-1.5 transition hover:text-primary"
           >
             <Home className="size-3.5" />
-            Ratis Bisnis
+            Lapaku Bisnis
           </Link>
           <span className="text-slate-300">/</span>
           <Link to="/owner/pengaturan-usaha" className="transition hover:text-primary">
@@ -655,7 +655,7 @@ export default function KelolaStafPage() {
           <div className="flex items-start gap-3">
             <Info className="mt-0.5 size-4.5 shrink-0 text-slate-700" />
             <div>
-              <h3 className="text-[14px] font-bold text-ink">Kebijakan Keamanan Akun Ratis</h3>
+              <h3 className="text-[14px] font-bold text-ink">Kebijakan Keamanan Akun Lapaku</h3>
               <p className="mt-1.5 text-[12px] leading-relaxed text-slate-600">
                 Akun staf yang dinonaktifkan tidak dapat login ke sistem, namun seluruh riwayat
                 pencatatan pesanan dan penyesuaian stok yang pernah dilakukan tetap tersimpan

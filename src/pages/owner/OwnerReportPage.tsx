@@ -396,7 +396,7 @@ export default function OwnerReportPage() {
           <p className="text-[10px] leading-relaxed text-slate-500">
             Omzet &amp; penjualan hanya menghitung pesanan berstatus{' '}
             <span className="font-semibold text-slate-700">Selesai</span> sesuai SOP
-            akuntansi kas Ratis. Pesanan batal atau refund tidak dihitung sebagai
+            akuntansi kas Lapaku. Pesanan batal atau refund tidak dihitung sebagai
             pemasukan.
           </p>
         </div>

@@ -505,7 +505,7 @@ export default function OwnerOrderDetailPage() {
           ? 'Pesanan sudah siap. Serahkan ke pelanggan lalu tandai selesai.'
           : order.status === 'selesai'
             ? 'Pesanan selesai dan bersifat final. Tidak ada tindakan lanjutan yang diperlukan.'
-            : 'Pesanan dibatalkan dan bersifat final. Hubungi tim Ratis jika perlu bantuan.'
+            : 'Pesanan dibatalkan dan bersifat final. Hubungi tim Lapaku jika perlu bantuan.'
 
   async function handleConfirmProcess({ notifyWhatsApp }: OrderConfirmResult) {
     if (!order) return
@@ -1023,7 +1023,7 @@ export default function OwnerOrderDetailPage() {
 
                 <p className="mt-3 flex items-start gap-1.5 text-[9.5px] leading-relaxed text-slate-500">
                   <Info className="mt-0.5 size-3.5 shrink-0" />
-                  Sesuai PRD Ratis, transaksi dilakukan di luar sistem payment gateway.
+                  Sesuai PRD Lapaku, transaksi dilakukan di luar sistem payment gateway.
                   Verifikasi saldo masuk pada mutasi m-banking Anda sebelum mengonfirmasi
                   pesanan.
                 </p>
@@ -1283,7 +1283,7 @@ export default function OwnerOrderDetailPage() {
             </h2>
             <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
               Jika pelanggan tidak kunjung membayar atau mengonfirmasi hingga 3 jam
-              setelah pemesanan (17:00 WIB), hubungi tim Bantuan Ratis untuk pendampingan
+              setelah pemesanan (17:00 WIB), hubungi tim Bantuan Lapaku untuk pendampingan
               verifikasi pesanan.
             </p>
             <Link

@@ -455,7 +455,7 @@ export default function OwnerAddStaffModal({
                 <p className="mt-1 text-[10.5px] font-medium text-red-500">{errors.email}</p>
               ) : (
                 <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-500">
-                  Digunakan staf login ke Web Kasir POS atau Aplikasi Staf Ratis.
+                  Digunakan staf login ke Web Kasir POS atau Aplikasi Staf Lapaku.
                 </p>
               )}
             </div>
@@ -502,7 +502,7 @@ export default function OwnerAddStaffModal({
                 </p>
               ) : (
                 <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-500">
-                  Untuk pengiriman tautan aktivasi instan via pesan WhatsApp resmi Ratis.
+                  Untuk pengiriman tautan aktivasi instan via pesan WhatsApp resmi Lapaku.
                 </p>
               )}
             </div>
@@ -715,7 +715,7 @@ export default function OwnerAddStaffModal({
               />
               <span className="min-w-0">
                 <span className="block text-[11px] font-semibold text-ink">
-                  Saya menyetujui Kebijakan Privasi &amp; Data Pribadi Ratis
+                  Saya menyetujui Kebijakan Privasi &amp; Data Pribadi Lapaku
                 </span>
                 <span className="mt-0.5 block text-[10px] leading-relaxed text-slate-500">
                   Data staf hanya digunakan untuk operasional toko dan tidak dibagikan ke pihak

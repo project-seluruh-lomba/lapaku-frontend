@@ -280,7 +280,7 @@ export default function OwnerStaffEditPage() {
             className="flex items-center gap-1.5 transition hover:text-primary"
           >
             <Home className="size-3.5" />
-            Ratis Bisnis
+            Lapaku Bisnis
           </Link>
           <span className="text-slate-300">/</span>
           <Link to="/owner/pengaturan-usaha" className="transition hover:text-primary">
@@ -384,7 +384,7 @@ export default function OwnerStaffEditPage() {
             <FormSection
               icon={<User className="size-[18px]" />}
               title="Identitas & Kontak Staf"
-              subtitle="Informasi biodata operasional terdaftar pada sistem kasir Ratis."
+              subtitle="Informasi biodata operasional terdaftar pada sistem kasir Lapaku."
               step="Bagian 1 dari 4"
             >
               <div className="space-y-4">
@@ -446,7 +446,7 @@ export default function OwnerStaffEditPage() {
                   </span>
                   <span className="mt-1.5 flex items-start gap-1.5 text-[10px] leading-relaxed text-slate-500">
                     <Info className="mt-0.5 size-3 shrink-0 text-slate-400" />
-                    Email login terhubung dengan akun autentikasi sistem Ratis dan tidak dapat
+                    Email login terhubung dengan akun autentikasi sistem Lapaku dan tidak dapat
                     diubah sembarangan demi keamanan riwayat audit.
                   </span>
                 </label>
@@ -721,7 +721,7 @@ export default function OwnerStaffEditPage() {
                 </div>
               </div>
               <p className="mt-3 text-[10px] leading-relaxed text-slate-500">
-                Sesuai kebijakan keamanan Ratis UMKM, penggantian kata sandi staf dikelola
+                Sesuai kebijakan keamanan Lapaku UMKM, penggantian kata sandi staf dikelola
                 pada modul keamanan terpisah untuk mencegah kebocoran kredensial dan menjaga
                 kepatuhan audit.
               </p>

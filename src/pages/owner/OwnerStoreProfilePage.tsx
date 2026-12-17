@@ -285,7 +285,7 @@ export default function OwnerStoreProfilePage() {
 
   async function handleCopySlug() {
     try {
-      await navigator.clipboard.writeText(`ratis.id/toko/${slug}`)
+      await navigator.clipboard.writeText(`lapaku.id/toko/${slug}`)
       showToast('Tautan storefront toko disalin ke papan klip.')
     } catch {
       showToast('Gagal menyalin otomatis. Salin tautan dari alamat halaman.', 'info')
@@ -381,7 +381,7 @@ export default function OwnerStoreProfilePage() {
                     onClick={handleCopySlug}
                     className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-line bg-white px-2 py-1 text-[8.5px] font-medium text-slate-500 transition hover:text-primary"
                   >
-                    <span className="truncate">ratis.id/toko/{slug}</span>
+                    <span className="truncate">lapaku.id/toko/{slug}</span>
                     <Copy className="size-2.5 shrink-0" />
                   </button>
                 </div>
@@ -435,7 +435,7 @@ export default function OwnerStoreProfilePage() {
               {storeStatus === 'aktif' &&
                 'Pembaruan informasi operasional (jam buka, kontak WhatsApp, deskripsi kuliner, dan foto display) dapat langsung diperbarui tanpa menunggu persetujuan admin. Slug tautan toko bersifat permanen demi menjaga SEO pelanggan Anda.'}
               {storeStatus === 'pending' &&
-                'Profil dapat diubah setelah admin meninjau atau menolak toko. Tim Ratis sedang memeriksa kelengkapan data usaha Anda.'}
+                'Profil dapat diubah setelah admin meninjau atau menolak toko. Tim Lapaku sedang memeriksa kelengkapan data usaha Anda.'}
               {storeStatus === 'ditolak' &&
                 `Pengajuan sebelumnya ditolak sementara. Alasan admin: ${rejectionReason}`}
               {storeStatus === 'nonaktif' &&
@@ -483,7 +483,7 @@ export default function OwnerStoreProfilePage() {
               type="button"
               onClick={() =>
                 showToast(
-                  'Permintaan aktivasi dikirim ke tim admin Ratis. Anda akan dihubungi melalui email terdaftar.',
+                  'Permintaan aktivasi dikirim ke tim admin Lapaku. Anda akan dihubungi melalui email terdaftar.',
                   'info',
                 )
               }
@@ -782,7 +782,7 @@ export default function OwnerStoreProfilePage() {
             <CardHeader
               icon={ShieldCheck}
               title="Riwayat Verifikasi Toko"
-              subtitle="Log audit & catatan hasil keputusan Ratis"
+              subtitle="Log audit & catatan hasil keputusan Lapaku"
               right={
                 <span className="inline-flex items-center gap-1 text-[8.5px] font-semibold text-[#15803d]">
                   <span className="size-1.5 rounded-full bg-emerald-500" />
@@ -882,14 +882,14 @@ export default function OwnerStoreProfilePage() {
               type="button"
               onClick={() =>
                 showToast(
-                  'Chat dengan Tim Pendamping UMKM Ratis dimulai. Rata-rata balasan 5 menit.',
+                  'Chat dengan Tim Pendamping UMKM Lapaku dimulai. Rata-rata balasan 5 menit.',
                   'info',
                 )
               }
               className="mt-1.5 inline-flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-white/70 px-3 text-[10px] font-semibold text-slate-700 transition hover:bg-white"
             >
               <MessageCircle className="size-3.5 text-primary" />
-              Chat Tim Pendamping UMKM Ratis
+              Chat Tim Pendamping UMKM Lapaku
             </button>
           </section>
         </aside>

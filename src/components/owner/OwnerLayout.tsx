@@ -35,6 +35,7 @@ import {
 } from '../../lib/owner-auth'
 import { ownerNotifications, ownerStatusMeta } from '../../lib/owner-dashboard-data'
 import { ownerApi } from '../../lib/api/services'
+import { BrandWordmark } from '../BrandLogo'
 
 const navigation = [
   { label: 'Dashboard', to: '/owner/dashboard', icon: LayoutDashboard, end: true },
@@ -112,13 +113,8 @@ function SidebarContent({
           drawer ? 'pr-14' : ''
         }`}
       >
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0b3b3a] text-lg font-extrabold text-white">
-          R
-        </div>
         <div className="min-w-0">
-          <p className="truncate text-[17px] font-extrabold leading-none tracking-tight text-ink">
-            Ratis<span className="text-primary">Bisnis</span>
-          </p>
+          <BrandWordmark className="h-8 w-auto" />
           <p className="mt-1.5 text-[10px] font-medium text-muted">Platform UMKM</p>
         </div>
       </div>
@@ -127,7 +123,7 @@ function SidebarContent({
         <Link
           to="/owner/toko"
           onClick={onNavigate}
-          className="flex items-center justify-between gap-2 rounded-xl bg-[#f1f5f9] px-3 py-2.5 transition hover:bg-slate-200/70"
+          className="flex items-center justify-between gap-2 rounded-xl bg-[#F5F0E4] px-3 py-2.5 transition hover:bg-[#EFE7D3]"
         >
           <div className="min-w-0">
             <p className="truncate text-xs font-bold text-ink">{session.storeName}</p>
@@ -156,7 +152,7 @@ function SidebarContent({
                   className={({ isActive }) =>
                     `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition ${
                       isActive
-                        ? 'bg-[#d8f5ec] font-semibold text-primary'
+                        ? 'bg-primary-soft font-semibold text-primary'
                         : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-ink'
                     }`
                   }
@@ -185,7 +181,7 @@ function SidebarContent({
                 className={({ isActive }) =>
                   `flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13.5px] transition ${
                     isActive
-                      ? 'bg-[#d8f5ec] font-semibold text-primary'
+                      ? 'bg-primary-soft font-semibold text-primary'
                       : 'font-medium text-slate-600 hover:bg-slate-50 hover:text-ink'
                   }`
                 }
@@ -199,15 +195,15 @@ function SidebarContent({
       </nav>
 
       <div className="shrink-0 border-t border-line p-3">
-        <div className="rounded-xl bg-[#eef2ff] p-3.5">
+        <div className="rounded-xl bg-[#F5F0E4] p-3.5">
           <div className="flex items-center gap-2">
-            <span className="flex size-7 items-center justify-center rounded-full bg-white text-[#3b5bdb]">
+            <span className="flex size-7 items-center justify-center rounded-full bg-white text-primary">
               <Headphones className="size-4" />
             </span>
             <p className="text-[12px] font-bold text-ink">Bantuan CS</p>
           </div>
           <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-600">
-            Kendala operasional toko? Tim Ratis siap mendampingi.
+            Kendala operasional toko? Tim Lapaku siap mendampingi.
           </p>
           <Link
             to="/owner/bantuan"
@@ -322,7 +318,7 @@ export default function OwnerLayout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f8fc]">
+    <div className="owner-theme min-h-screen bg-[#FAF7F1]">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[264px] flex-col border-r border-line bg-white lg:flex">
         <SidebarContent session={session} chatUnread={chatUnread} />
       </aside>
@@ -341,7 +337,7 @@ export default function OwnerLayout() {
 
             <div className="hidden shrink-0 lg:block">
               <nav className="flex items-center gap-2 text-xs">
-                <span className="font-semibold text-ink">Ratis Bisnis</span>
+                <span className="font-semibold text-ink">Lapaku Bisnis</span>
                 <span className="text-slate-300">/</span>
                 {showDashboardCrumb && (
                   <>
@@ -380,7 +376,7 @@ export default function OwnerLayout() {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Cari pesanan, produk..."
-                className="h-10 w-full rounded-xl border border-line bg-[#f7f9fc] pl-10 pr-14 text-xs text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                className="h-10 w-full rounded-xl border border-line bg-[#FAF7F1] pl-10 pr-14 text-xs text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-white px-1.5 py-0.5 text-[9px] font-semibold text-slate-400 sm:block">
                 ⌘K

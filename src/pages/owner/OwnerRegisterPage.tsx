@@ -22,6 +22,7 @@ import {
   User,
 } from 'lucide-react'
 import { AuthError } from '../../lib/auth'
+import { BrandIcon, BrandWordmark } from '../../components/BrandLogo'
 import { registerOwner, saveOwnerSession } from '../../lib/owner-auth'
 
 type FormState = {
@@ -293,16 +294,13 @@ export default function OwnerRegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f7fb]">
+    <div className="owner-theme flex min-h-screen flex-col bg-[#FAF7F1]">
       <header className="border-b border-line bg-white">
         <div className="flex h-[76px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-[#0b3b3a] text-lg font-extrabold text-white">
-              R
-            </div>
             <div className="leading-tight">
-              <p className="text-[22px] font-extrabold tracking-tight text-ink">Ratis</p>
-              <p className="text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
+              <BrandWordmark className="h-9 w-auto" />
+              <p className="mt-1 text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
             </div>
           </div>
 
@@ -321,9 +319,9 @@ export default function OwnerRegisterPage() {
       </header>
 
       <main className="flex flex-1 flex-col lg:flex-row">
-        <aside className="relative hidden overflow-hidden bg-[#0d7a70] lg:flex lg:w-[36%] lg:flex-col">
+        <aside className="relative hidden overflow-hidden bg-[#0B3B34] lg:flex lg:w-[36%] lg:flex-col">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0f857a] via-[#0d7a70] to-[#0a655d]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#115E59] via-[#0B3B34] to-[#082C27]" />
             <div
               className="absolute inset-0"
               style={{
@@ -338,12 +336,10 @@ export default function OwnerRegisterPage() {
 
           <div className="relative z-10 px-10 py-10 xl:px-12 xl:py-12">
             <div className="flex items-center gap-3.5">
-              <div className="flex size-12 items-center justify-center rounded-2xl bg-white text-primary shadow-sm">
-                <span className="text-xl font-extrabold">R</span>
-              </div>
+              <BrandIcon className="h-11 w-11" />
               <div>
                 <p className="text-[22px] font-extrabold leading-none tracking-tight text-white">
-                  RatisBisnis
+                  Lapaku
                 </p>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
                   Ekosistem UMKM Mandiri
@@ -361,14 +357,14 @@ export default function OwnerRegisterPage() {
             </h1>
 
             <p className="mt-4 max-w-[390px] text-sm leading-relaxed text-white/75">
-              Bergabunglah bersama ribuan mitra UMKM Ratis. Kelola pesanan, stok, dan pembukuan
+              Bergabunglah bersama ribuan mitra UMKM Lapaku. Kelola pesanan, stok, dan pembukuan
               dalam satu aplikasi terintegrasi.
             </p>
 
             <ul className="mt-7 space-y-3.5">
               {benefits.map((benefit) => (
                 <li key={benefit} className="flex items-start gap-3 text-[13px] font-medium text-white/90">
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#0a9c8c] text-white">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#115E59] text-white">
                     <Check className="size-3" strokeWidth={3} />
                   </span>
                   {benefit}
@@ -858,7 +854,7 @@ export default function OwnerRegisterPage() {
                   <span>
                     Saya menyetujui{' '}
                     <span className="font-semibold text-ink">Ketentuan Layanan</span> dan{' '}
-                    <span className="font-semibold text-ink">Kebijakan Privasi</span> Ratis UMKM.
+                    <span className="font-semibold text-ink">Kebijakan Privasi</span> Lapaku UMKM.
                   </span>
                 </label>
                 {fieldErrors.terms && (
@@ -913,7 +909,7 @@ export default function OwnerRegisterPage() {
 
       <footer className="border-t border-line bg-[#f5f7fb]">
         <div className="flex flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
-          <p>© 2024 Ratis Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
+          <p>© 2026 Lapaku Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <span>Kebijakan Privasi</span>
             <span>Syarat &amp; Ketentuan</span>

@@ -251,9 +251,9 @@ const statusBannerCopy: Record<OwnerStoreStatus, string> = {
   ditolak:
     'Perbaiki data yang diminta admin, lalu ajukan ulang verifikasi. Pengajuan sebelumnya tetap tercatat pada riwayat verifikasi toko.',
   pending:
-    'Profil dapat diubah setelah admin meninjau atau menolak toko. Tim Ratis sedang memeriksa kelengkapan data usaha Anda.',
+    'Profil dapat diubah setelah admin meninjau atau menolak toko. Tim Lapaku sedang memeriksa kelengkapan data usaha Anda.',
   nonaktif:
-    'Profil hanya dapat dibaca. Hubungi admin Ratis untuk mengaktifkan kembali toko sebelum melakukan perubahan data.',
+    'Profil hanya dapat dibaca. Hubungi admin Lapaku untuk mengaktifkan kembali toko sebelum melakukan perubahan data.',
 }
 
 export default function OwnerStoreEditPage() {
@@ -339,7 +339,7 @@ export default function OwnerStoreEditPage() {
 
   function copySlug() {
     navigator.clipboard
-      .writeText(`ratis.id/toko/${slug}`)
+      .writeText(`lapaku.id/toko/${slug}`)
       .then(() => showToast('Tautan storefront toko disalin ke papan klip.'))
       .catch(() =>
         showToast('Gagal menyalin otomatis. Salin tautan dari alamat halaman.', 'info'),
@@ -769,7 +769,7 @@ export default function OwnerStoreEditPage() {
                 <FieldLabel>Tautan URL Toko (Slug)</FieldLabel>
                 <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-3 py-2">
                   <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-500">
-                    <span className="text-slate-400">https://</span>ratis.id/toko/{slug}
+                    <span className="text-slate-400">https://</span>lapaku.id/toko/{slug}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[8px] font-semibold text-slate-400">
                     <Lock className="size-2.5" />
@@ -885,7 +885,7 @@ export default function OwnerStoreEditPage() {
                   />
                   <FieldError>{errors.email}</FieldError>
                   <p className="mt-1 text-[8.5px] leading-relaxed text-slate-400">
-                    Untuk login atau rekomendasi harian dan tagihan platform Ratis.
+                    Untuk login atau rekomendasi harian dan tagihan platform Lapaku.
                   </p>
                 </div>
               </div>
@@ -1109,7 +1109,7 @@ export default function OwnerStoreEditPage() {
                 <Info className="mt-px size-3 shrink-0 text-slate-400" />
                 <p className="text-[8.5px] leading-relaxed text-slate-500">
                   Jika Anda mengelola data badan usaha (perubahan menjadi PT atau CV), Anda dapat
-                  mengajukan pembaruan data legal ke Tim Legal Ratis melalui menu Bantuan CS.
+                  mengajukan pembaruan data legal ke Tim Legal Lapaku melalui menu Bantuan CS.
                 </p>
               </div>
             </SectionCard>
@@ -1259,14 +1259,14 @@ export default function OwnerStoreEditPage() {
               </span>
               <h2 className="mt-2.5 text-[12px] font-bold text-ink">Butuh Bantuan?</h2>
               <p className="mt-1 text-[9px] leading-relaxed text-slate-600">
-                Tim Pendamping UMKM Ratis siap membantu perubahan data legal, rekening, atau
+                Tim Pendamping UMKM Lapaku siap membantu perubahan data legal, rekening, atau
                 kendala unggah foto.
               </p>
               <button
                 type="button"
                 onClick={() =>
                   showToast(
-                    'Chat dengan Tim Pendamping UMKM Ratis dimulai. Rata-rata balasan 5 menit.',
+                    'Chat dengan Tim Pendamping UMKM Lapaku dimulai. Rata-rata balasan 5 menit.',
                     'info',
                   )
                 }

@@ -130,7 +130,7 @@ function DetailBreadcrumb({ name }: { name?: string }) {
           className="flex items-center gap-1.5 transition hover:text-primary"
         >
           <Home className="size-3.5" />
-          Ratis Bisnis
+          Lapaku Bisnis
         </Link>
         <span className="text-slate-300">/</span>
         <Link to="/owner/pengaturan-usaha" className="transition hover:text-primary">
@@ -437,7 +437,7 @@ function DeactivateStaffModal({
       <div className="mt-4 flex items-center justify-between gap-3 border-t border-line bg-[#f8fafc] px-3.5 py-2.5 -mx-5 -mb-5 rounded-b-2xl sm:-mx-6 sm:-mb-6">
         <p className="flex items-center gap-1.5 text-[9px] font-medium text-slate-500">
           <LockKeyhole className="size-3 shrink-0" />
-          Sistem Autentikasi Enkripsi POS Ratis
+          Sistem Autentikasi Enkripsi POS Lapaku
         </p>
         <p className="shrink-0 text-[9px] font-semibold text-slate-500">
           Audit ID: <span className="font-mono">{auditId}</span>
@@ -1168,7 +1168,7 @@ export default function OwnerStaffDetailPage() {
               <ShieldCheck className="size-5" />
             </span>
             <h2 className="mt-3 text-[13px] font-bold text-ink">
-              Integritas Audit Trail Ratis
+              Integritas Audit Trail Lapaku
             </h2>
             <p className="mt-1.5 text-[10.5px] leading-relaxed text-slate-600">
               Jejak audit dan aktivitas operasional staf dienkripsi secara digital dan tidak

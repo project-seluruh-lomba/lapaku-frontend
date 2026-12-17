@@ -18,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { AuthError } from '../../lib/auth'
+import { BrandIcon, BrandWordmark } from '../../components/BrandLogo'
 import {
   getOwnerSession,
   loginOwner,
@@ -139,16 +140,13 @@ export default function OwnerLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f5f7fb]">
+    <div className="owner-theme flex min-h-screen flex-col bg-[#FAF7F1]">
       <header className="border-b border-line bg-white">
         <div className="flex h-[76px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
           <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-xl bg-[#0b3b3a] text-lg font-extrabold text-white">
-              R
-            </div>
             <div className="leading-tight">
-              <p className="text-[22px] font-extrabold tracking-tight text-ink">Ratis</p>
-              <p className="text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
+              <BrandWordmark className="h-9 w-auto" />
+              <p className="mt-1 text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
             </div>
           </div>
 
@@ -157,7 +155,7 @@ export default function OwnerLoginPage() {
               type="button"
               onClick={() =>
                 setNotice(
-                  'Koneksi Ratis dilindungi enkripsi SSL 256-bit. Data toko Anda tidak dibagikan tanpa izin.',
+                  'Koneksi Lapaku dilindungi enkripsi SSL 256-bit. Data toko Anda tidak dibagikan tanpa izin.',
                 )
               }
               className="flex items-center gap-2 transition hover:text-primary"
@@ -179,9 +177,9 @@ export default function OwnerLoginPage() {
       </header>
 
       <main className="flex flex-1 flex-col lg:flex-row">
-        <aside className="relative hidden overflow-hidden bg-[#0d7a70] lg:flex lg:w-[45%] lg:flex-col lg:justify-between">
+        <aside className="relative hidden overflow-hidden bg-[#0B3B34] lg:flex lg:w-[45%] lg:flex-col lg:justify-between">
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0f857a] via-[#0d7a70] to-[#0a655d]" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#115E59] via-[#0B3B34] to-[#082C27]" />
             <div
               className="absolute inset-0"
               style={{
@@ -201,12 +199,10 @@ export default function OwnerLoginPage() {
             </span>
 
             <div className="mt-7 flex items-center gap-3.5">
-              <div className="flex size-12 items-center justify-center rounded-2xl bg-white text-[#0d7a70] shadow-sm">
-                <Store className="size-6" />
-              </div>
+              <BrandIcon className="h-11 w-11" />
               <div>
                 <p className="text-[22px] font-extrabold leading-none tracking-tight text-white">
-                  RatisBisnis
+                  Lapaku
                 </p>
                 <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60">
                   Solusi Ekosistem Dagang
@@ -270,7 +266,7 @@ export default function OwnerLoginPage() {
                 Masuk ke Akun Usaha
               </h1>
               <p className="mt-1.5 text-sm leading-relaxed text-slate-500">
-                Masukkan email dan kata sandi yang terdaftar di Ratis.
+                Masukkan email dan kata sandi yang terdaftar di Lapaku.
               </p>
 
               {notice && (
@@ -434,18 +430,18 @@ export default function OwnerLoginPage() {
 
       <footer className="border-t border-line bg-[#f5f7fb]">
         <div className="flex flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
-          <p>© 2024 Ratis Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
+          <p>© 2026 Lapaku Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <button
               type="button"
-              onClick={() => setNotice('Kebijakan privasi Ratis akan tersedia pada rilis berikutnya.')}
+              onClick={() => setNotice('Kebijakan privasi Lapaku akan tersedia pada rilis berikutnya.')}
               className="transition hover:text-primary"
             >
               Kebijakan Privasi
             </button>
             <button
               type="button"
-              onClick={() => setNotice('Syarat dan ketentuan Ratis akan tersedia pada rilis berikutnya.')}
+              onClick={() => setNotice('Syarat dan ketentuan Lapaku akan tersedia pada rilis berikutnya.')}
               className="transition hover:text-primary"
             >
               Syarat &amp; Ketentuan

@@ -276,7 +276,7 @@ export default function OwnerProductFormPage() {
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500">
             <Link to="/owner/dashboard" className="transition hover:text-primary">
-              Ratis Bisnis
+              Lapaku Bisnis
             </Link>
             <span className="text-slate-300">/</span>
             <Link to="/owner/produk" className="transition hover:text-primary">
@@ -609,7 +609,7 @@ export default function OwnerProductFormPage() {
                 <div className="flex items-start gap-2.5 rounded-xl border border-[#e2e8f0] bg-[#f4f7fb] p-3.5">
                   <Info className="mt-0.5 size-4 shrink-0 text-primary" />
                   <p className="text-[10.5px] leading-relaxed text-slate-600">
-                    <span className="font-semibold text-ink">Pengingat Otomatisasi Ratis:</span>{' '}
+                    <span className="font-semibold text-ink">Pengingat Otomatisasi Lapaku:</span>{' '}
                     Stok akan terpotong otomatis jika pembeli menyelesaikan pembayaran pesanan, dan
                     otomatis dikembalikan ke inventaris jika pesanan dibatalkan.
                   </p>
@@ -910,7 +910,7 @@ export default function OwnerProductFormPage() {
               </div>
 
               <p className="mt-3 text-[9.5px] leading-relaxed text-slate-500">
-                Pratinjau tampilan kartu di smartphone pembeli atau POS kasir Ratis.
+                Pratinjau tampilan kartu di smartphone pembeli atau POS kasir Lapaku.
               </p>
             </section>
 
@@ -964,7 +964,7 @@ export default function OwnerProductFormPage() {
               <div className="flex items-center gap-2">
                 <Lightbulb className="size-4 text-[#f0a52b]" />
                 <h2 className="text-[12.5px] font-extrabold tracking-tight text-ink">
-                  Tips Menjual di Ratis
+                  Tips Menjual di Lapaku
                 </h2>
               </div>
               <p className="mt-2 text-[10.5px] leading-relaxed text-slate-600">
