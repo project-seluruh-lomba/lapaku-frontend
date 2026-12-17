@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Foto produk 2">
+  <rect width="400" height="400" fill="#F1F5F9"/>
+  <rect x="70" y="100" width="260" height="200" rx="16" fill="#FFFFFF" stroke="#64748B" stroke-width="8"/>
+  <rect x="100" y="130" width="200" height="140" rx="8" fill="#CCFBF1" stroke="#0F766E" stroke-width="6"/>
+  <rect x="170" y="105" width="60" height="18" rx="6" fill="#0F766E"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" role="img" aria-label="Foto produk 3">
+  <rect width="400" height="400" fill="#DBEAFE"/>
+  <circle cx="200" cy="190" r="90" fill="#FFFFFF" stroke="#2563EB" stroke-width="8"/>
+  <path d="M200 120 L200 190 L250 220" fill="none" stroke="#2563EB" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

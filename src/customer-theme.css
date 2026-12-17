@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap');
+
+/* Tema khusus pelanggan — Warm Marketplace (v2.3). Sengaja terpisah dari tema global
+   supaya panel admin/pemilik/staf tidak terpengaruh. */
+.ratis-customer {
+  --cust-bg: #faf7f1;
+  --cust-hero: #f1e8d8;
+  --cust-ink: #17231f;
+  --cust-muted: #68766e;
+  --cust-line: #e6dccb;
+  --cust-accent: #c05621;
+  --cust-anchor: #0b3b34;
+  --cust-primary: #0f766e;
+  --cust-primary-hover: #115e59;
+  background: var(--cust-bg);
+  color: var(--cust-ink);
+  font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+.ratis-customer .font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.01em;
+}
+
+.ratis-customer ::selection {
+  background: #ccfbf1;
+}
+
+/* ------------------------------------------------------------------ */
+/* Transisi Login <-> Register: tirai kertas hijau Ratis + isi form   */
+/* yang naik bergantian. "forward" = Login -> Register (ke kiri),    */
+/* "backward" = Register -> Login (ke kanan). Durasi curtain-in di    */
+/* sini harus sama dengan AUTH_CURTAIN_EXIT_MS di useAuthTransition.ts. */
+/* ------------------------------------------------------------------ */
+.ratis-customer {
+  --auth-stagger-base: 90ms;
+}
+.ratis-customer.ratis-auth-entering {
+  --auth-stagger-base: 340ms;
+}
+
+/* Isi form muncul bergantian dari atas ke bawah */
+.ratis-auth-stagger > * {
+  animation: ratis-auth-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--auth-stagger-base) + var(--auth-i, 0) * 65ms);
+}
+.ratis-auth-stagger > *:nth-child(1) { --auth-i: 0; }
+.ratis-auth-stagger > *:nth-child(2) { --auth-i: 1; }
+.ratis-auth-stagger > *:nth-child(3) { --auth-i: 2; }
+.ratis-auth-stagger > *:nth-child(4) { --auth-i: 3; }
+.ratis-auth-stagger > *:nth-child(5) { --auth-i: 4; }
+.ratis-auth-stagger > *:nth-child(6) { --auth-i: 5; }
+.ratis-auth-stagger > *:nth-child(7) { --auth-i: 6; }
+.ratis-auth-stagger > *:nth-child(8) { --auth-i: 7; }
+.ratis-auth-stagger > *:nth-child(9) { --auth-i: 8; }
+
+@keyframes ratis-auth-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form lama meluncur pergi searah tirai */
+.ratis-auth-leaving-forward .ratis-auth-form-inner {
+  animation: ratis-auth-exit-forward 0.42s ease-in both;
+}
+.ratis-auth-leaving-backward .ratis-auth-form-inner {
+  animation: ratis-auth-exit-backward 0.42s ease-in both;
+}
+.ratis-auth-leaving-forward main,
+.ratis-auth-leaving-backward main {
+  pointer-events: none;
+}
+
+@keyframes ratis-auth-exit-forward {
+  to {
+    opacity: 0;
+    transform: translateX(-30px);
+    filter: blur(2px);
+  }
+}
+@keyframes ratis-auth-exit-backward {
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+    filter: blur(2px);
+  }
+}
+
+/* Panel gambar "menghela napas" pelan saat halaman baru terbuka */
+.ratis-auth-entering .ratis-auth-preview {
+  animation: ratis-auth-preview-enter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes ratis-auth-preview-enter {
+  from {
+    opacity: 0.55;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tirai: menyapu masuk, lalu tersibak keluar searah gerakannya */
+.ratis-auth-curtain {
+  will-change: transform;
+}
+.ratis-auth-curtain--leaving-forward {
+  animation: ratis-auth-curtain-in-forward 0.62s cubic-bezier(0.76, 0, 0.24, 1) both;
+  pointer-events: auto;
+}
+.ratis-auth-curtain--leaving-backward {
+  animation: ratis-auth-curtain-in-backward 0.62s cubic-bezier(0.76, 0, 0.24, 1) both;
+  pointer-events: auto;
+}
+.ratis-auth-curtain--entering-forward {
+  animation: ratis-auth-curtain-out-forward 0.68s cubic-bezier(0.76, 0, 0.24, 1) 0.05s both;
+  pointer-events: none;
+}
+.ratis-auth-curtain--entering-backward {
+  animation: ratis-auth-curtain-out-backward 0.68s cubic-bezier(0.76, 0, 0.24, 1) 0.05s both;
+  pointer-events: none;
+}
+
+@keyframes ratis-auth-curtain-in-forward {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+@keyframes ratis-auth-curtain-in-backward {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes ratis-auth-curtain-out-forward {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+@keyframes ratis-auth-curtain-out-backward {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+/* Garis aksen menempel di tepi belakang tirai (tepi yang datang terakhir) */
+.ratis-auth-curtain--forward .ratis-auth-curtain-accent { right: 0; }
+.ratis-auth-curtain--forward .ratis-auth-curtain-accent-soft { right: 10px; }
+@media (min-width: 640px) {
+  .ratis-auth-curtain--forward .ratis-auth-curtain-accent-soft { right: 12px; }
+}
+.ratis-auth-curtain--backward .ratis-auth-curtain-accent { left: 0; }
+.ratis-auth-curtain--backward .ratis-auth-curtain-accent-soft { left: 10px; }
+@media (min-width: 640px) {
+  .ratis-auth-curtain--backward .ratis-auth-curtain-accent-soft { left: 12px; }
+}
+
+/* Logo & coretan di tirai */
+.ratis-auth-curtain-content {
+  animation: ratis-auth-curtain-content-in 0.45s ease-out 0.15s both;
+}
+.ratis-auth-curtain--entering .ratis-auth-curtain-content {
+  animation-delay: 0s;
+}
+.ratis-auth-curtain-squiggle path {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: ratis-auth-draw 0.5s ease-out 0.3s both;
+}
+
+@keyframes ratis-auth-curtain-content-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ratis-auth-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Animasi pemrosesan pasca login/register (ala Shopee/Tokopedia) */
+.ratis-auth-processing-bar {
+  animation: ratis-auth-processing-slide 1.1s ease-in-out infinite;
+}
+.ratis-auth-processing-logo {
+  animation: ratis-auth-processing-pulse 1.1s ease-in-out infinite;
+}
+@keyframes ratis-auth-processing-slide {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(340%); }
+}
+@keyframes ratis-auth-processing-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* Toast keranjang di kanan atas (muncul setiap produk ditambahkan) */
+.ratis-cart-toast {
+  animation: ratis-cart-toast-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ratis-cart-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Animasi keluar sesaat sebelum toast dicabut (sinkron timer 300ms di CustomerShell). */
+.ratis-cart-toast--leaving {
+  animation: ratis-cart-toast-out 0.3s ease-in both;
+}
+
+.ratis-cart-toast--leaving .ratis-cart-toast-bar {
+  animation-play-state: paused;
+}
+
+@keyframes ratis-cart-toast-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+/* Notifikasi checkout saat alamat kosong: turun dari atas tengah layar. */
+.ratis-checkout-notice {
+  animation: ratis-checkout-notice-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ratis-checkout-notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Halaman konfirmasi pesanan: kartu masuk halus + medali sukses memantul ringan. */
+.ratis-success-enter {
+  animation: ratis-success-enter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ratis-success-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ratis-success-icon {
+  animation: ratis-success-icon 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ratis-success-icon {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Gelombang sonar lembut yang menyebar dari medali (denyut melingkar berkala). */
+.ratis-success-icon::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: rgb(16 185 129 / 0.32);
+  animation: ratis-success-ripple 2.2s cubic-bezier(0, 0, 0.2, 1) 0.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes ratis-success-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+/* Detak jantung halus pada lingkaran centang: dua denyut lembut per siklus. */
+.ratis-success-heartbeat {
+  animation: ratis-success-heartbeat 1.9s ease-in-out 0.5s infinite;
+}
+
+@keyframes ratis-success-heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.07);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.04);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+
+/* Garis loading di dasar toast: menyusut selama 5 detik sampai toast hilang. */
+.ratis-cart-toast-bar {
+  animation: ratis-cart-toast-bar 5s linear forwards;
+  transform-origin: left;
+}
+
+@keyframes ratis-cart-toast-bar {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Panel notifikasi pelanggan: kotak kanan meluncur dari tepi kanan. */
+.ratis-notif-panel {
+  animation: ratis-notif-panel-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ratis-notif-backdrop {
+  animation: ratis-notif-backdrop-in 0.2s ease-out both;
+}
+
+@keyframes ratis-notif-panel-in {
+  from {
+    opacity: 0.6;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes ratis-notif-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Badge hero beranda mengapung pelan seperti awan. */
+.ratis-hero-float {
+  animation: ratis-hero-float 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ratis-hero-float-slow {
+  animation: ratis-hero-float 9.5s ease-in-out 1.2s infinite;
+  will-change: transform;
+}
+
+@keyframes ratis-hero-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(7px, -6px, 0) rotate(-1deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(0.6deg);
+  }
+  75% {
+    transform: translate3d(-7px, -5px, 0) rotate(-0.4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ratis-auth-curtain,
+  .ratis-hero-float,
+  .ratis-hero-float-slow,
+  .ratis-auth-stagger > *,
+  .ratis-auth-leaving-forward .ratis-auth-form-inner,
+  .ratis-auth-leaving-backward .ratis-auth-form-inner,
+  .ratis-auth-entering .ratis-auth-preview,
+  .ratis-auth-curtain-content,
+  .ratis-auth-curtain-squiggle path,
+  .ratis-auth-processing-bar,
+  .ratis-auth-processing-logo,
+  .ratis-cart-toast,
+  .ratis-cart-toast--leaving,
+  .ratis-cart-toast-bar,
+  .ratis-notif-panel,
+  .ratis-notif-backdrop,
+  .ratis-checkout-notice,
+  .ratis-success-enter,
+  .ratis-success-icon,
+  .ratis-success-heartbeat {
+    animation: none;
+  }
+  .ratis-success-icon::after {
+    animation: none;
+  }
+  .ratis-auth-curtain {
+    display: none;
+  }
+}

@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #0f766e;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #ccfbf1;
+  --color-ink: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-modal-in: modal-in 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drawer-in: drawer-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-drawer-out: drawer-out 0.22s cubic-bezier(0.3, 0, 1, 1) both;
+  --animate-fade-out: fade-out 0.22s ease-in both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes drawer-out {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+body {
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+}
+
+/* Tema Portal Staf/Kasir mengikuti palet halaman pelanggan:
+   latar krem, tombol utama hijau tua, aksen hangat. */
+.staff-theme {
+  --color-primary: #0b3b34;
+  --color-primary-hover: #115e59;
+  --color-primary-soft: #dce8dc;
+  --color-ink: #17231f;
+  --color-muted: #68766e;
+  --color-line: #e6dccb;
+}
