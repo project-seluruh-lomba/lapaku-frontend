@@ -4,7 +4,7 @@ import { getOwnerSession } from './owner-auth'
 export type StoreVerificationEntry = { id: string; title: string; date: string; description: string; actor: string; tone: 'success' | 'danger' | 'neutral'; current?: boolean; isReason?: boolean }
 export type StoreProfilePhoto = { id: string; label: string; caption: string; visual: 'kitchen' | 'front' | 'pickup' }
 export type StoreProfileData = {
-  name: string; slug: string; category: string; tagline: string; description: string; registeredAt: string; updatedAt: string; photoUrl: string | null;
+  name: string; slug: string; category: string; tagline: string; description: string; logoUrl: string; registeredAt: string; updatedAt: string; photoUrl: string | null;
   whatsapp: string; email: string; address: string; addressNote: string; coordinates: string; mapUrl: string; mapEmbedUrl: string;
   operationalHours: { label: string; value: string }[]; deliveryServices: { label: string; description: string }[];
   nib: string; nibRegistration: string; pirt: { value: string; issuer: string; validity: string; status: string };
@@ -13,7 +13,7 @@ export type StoreProfileData = {
 }
 
 const base: StoreProfileData = {
-  name: 'Toko', slug: 'toko', category: 'UMKM', tagline: '', description: '', registeredAt: '-', updatedAt: '-', photoUrl: null,
+  name: 'Toko', slug: 'toko', category: 'UMKM', tagline: '', description: '', logoUrl: '', registeredAt: '-', updatedAt: '-', photoUrl: null,
   whatsapp: '-', email: '-', address: '-', addressNote: '', coordinates: '-6.2,106.8', mapUrl: 'https://www.google.com/maps',
   mapEmbedUrl: 'https://maps.google.com/maps?q=-6.2,106.8&z=16&hl=id&output=embed',
   operationalHours: [{ label: 'Senin - Sabtu', value: '08.00 - 17.00 WIB' }], deliveryServices: [],
@@ -34,7 +34,7 @@ export function mapShopToStoreProfile(shop: any, fallbackName?: string): StorePr
   const mapQuery = address || coords || 'Indonesia'
   return {
     ...base,
-    name, slug: shop?.slug ?? toSlug(name), category: pd.category ?? base.category, tagline: pd.tagline || '-', description: shop?.description ?? '', photoUrl: typeof shop?.photoUrl === 'string' && shop.photoUrl.startsWith('http') ? shop.photoUrl : null,
+    name, slug: shop?.slug ?? toSlug(name), category: pd.category ?? base.category, tagline: pd.tagline || '-', description: shop?.description ?? '', logoUrl: pd.logoUrl ?? '', photoUrl: typeof shop?.photoUrl === 'string' && shop.photoUrl.startsWith('http') ? shop.photoUrl : null,
     registeredAt: shop?.createdAt ? new Date(shop.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '-',
     updatedAt: shop?.updatedAt ? new Date(shop.updatedAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '-',
     whatsapp: pd.whatsapp ?? shop?.phone ?? '-', email: shop?.email ?? '-', address: shop?.address ?? '-', addressNote: shop?.addressNote ?? pd.addressNote ?? '',

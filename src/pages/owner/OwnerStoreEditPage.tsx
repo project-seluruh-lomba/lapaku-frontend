@@ -266,7 +266,8 @@ export default function OwnerStoreEditPage() {
   const [bannerPhoto, setBannerPhoto] = useState<string | null>(profile.photoUrl)
   const [bannerSize, setBannerSize] = useState(profile.photoUrl ? 'Foto tersimpan' : 'JPG · 640 KB')
   const [bannerUploading, setBannerUploading] = useState(false)
-  const [logoPhoto, setLogoPhoto] = useState<string | null>(null)
+  const [logoPhoto, setLogoPhoto] = useState<string | null>(profile.logoUrl || null)
+  const [logoUploading, setLogoUploading] = useState(false)
   const [errors, setErrors] = useState<FormErrors>({})
   const [toast, setToast] = useState<Toast | null>(null)
   const [saving, setSaving] = useState(false)
@@ -287,10 +288,7 @@ export default function OwnerStoreEditPage() {
     )
   }
 
-  function handlePhoto(
-    event: ChangeEvent<HTMLInputElement>,
-    apply: (dataUrl: string, sizeLabel: string) => void,
-  ) {
+  async function handleLogoPhoto(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
@@ -305,14 +303,16 @@ export default function OwnerStoreEditPage() {
       return
     }
 
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result !== 'string') return
-      apply(reader.result, formatKilobytes(file.size))
-      showToast('Foto siap dipakai. Tekan Simpan Perubahan untuk menerapkan.', 'info')
+    setLogoUploading(true)
+    try {
+      const url = await uploadOwnerShopPhoto(file)
+      setLogoPhoto(url)
+      showToast('Logo baru siap. Tekan Simpan Perubahan untuk menerapkan.', 'info')
+    } catch (error: any) {
+      showToast(error?.message || 'Gagal mengunggah logo toko.', 'danger')
+    } finally {
+      setLogoUploading(false)
     }
-    reader.onerror = () => showToast('Foto gagal dibaca. Coba unggah ulang.', 'danger')
-    reader.readAsDataURL(file)
   }
 
   async function handleBannerPhoto(event: ChangeEvent<HTMLInputElement>) {
@@ -427,7 +427,7 @@ export default function OwnerStoreEditPage() {
         name: name.trim(), category, tagline: tagline.trim(), description: description.trim(),
         whatsapp: `+62 ${localWhatsapp}`, email: email.trim(), address: address.trim(), addressNote: addressNote.trim(),
         coordinates: coordinates.trim(), nib: onlyDigits(nib), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(),
-        internalNote: internalNote.trim(), schedule, ...(bannerPhoto !== profile.photoUrl ? { photoUrl: bannerPhoto ?? '' } : {}), profileData: { category, tagline: tagline.trim(), whatsapp: `+62 ${localWhatsapp}`, addressNote: addressNote.trim(), coordinates: coordinates.trim(), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(), internalNote: internalNote.trim(), schedule },
+        internalNote: internalNote.trim(), schedule, ...(bannerPhoto !== profile.photoUrl ? { photoUrl: bannerPhoto ?? '' } : {}), profileData: { category, tagline: tagline.trim(), logoUrl: logoPhoto ?? '', whatsapp: `+62 ${localWhatsapp}`, addressNote: addressNote.trim(), coordinates: coordinates.trim(), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(), internalNote: internalNote.trim(), schedule },
       })
       await fetchOwnerStoreProfile()
       updateOwnerStoreName(name.trim())
@@ -693,10 +693,15 @@ export default function OwnerStoreEditPage() {
                   <button
                     type="button"
                     onClick={() => logoInputRef.current?.click()}
-                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-white px-2 text-[9px] font-semibold text-slate-600 transition hover:text-primary"
+                    disabled={logoUploading}
+                    className="inline-flex h-8 items-center gap-1 rounded-lg border border-line bg-white px-2 text-[9px] font-semibold text-slate-600 transition hover:text-primary disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    <Upload className="size-3" />
-                    Unggah Logo Baru
+                    {logoUploading ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <Upload className="size-3" />
+                    )}
+                    {logoUploading ? 'Mengunggah...' : 'Unggah Logo Baru'}
                   </button>
                   <button
                     type="button"
@@ -712,9 +717,7 @@ export default function OwnerStoreEditPage() {
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 className="hidden"
-                onChange={(event) =>
-                  handlePhoto(event, (dataUrl) => setLogoPhoto(dataUrl))
-                }
+                onChange={handleLogoPhoto}
               />
             </SectionCard>
 

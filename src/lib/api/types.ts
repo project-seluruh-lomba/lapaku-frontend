@@ -41,6 +41,7 @@ export type PublicShop = {
   slug: string;
   description: string | null;
   photoUrl: string | null;
+  logoUrl?: string | null;
   productCount: number;
 };
 
@@ -79,6 +80,7 @@ export type PublicShopDetail = {
   description: string | null;
   address?: string | null;
   photoUrl?: string | null;
+  logoUrl?: string | null;
   products: PublicShopProduct[];
 };
 

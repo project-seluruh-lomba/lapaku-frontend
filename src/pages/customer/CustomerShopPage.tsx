@@ -142,7 +142,7 @@ export default function CustomerShopPage() {
     );
   }
 
-  const shopImage = shop.photoUrl ?? `https://picsum.photos/seed/${shop.slug}/700/700`;
+  const shopImage = shop.logoUrl ?? shop.photoUrl ?? `https://picsum.photos/seed/${shop.slug}/700/700`;
 
   return (
     <CustomerShell>
