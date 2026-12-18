@@ -34,9 +34,9 @@ import { type OwnerOrder } from '../../lib/owner-order-data'
 import {
   fetchOwnerProducts,
   getProductStockStatus,
-  productCategories,
   type OwnerProduct,
 } from '../../lib/owner-product-data'
+import { useOwnerProductCategories } from '../../lib/owner-categories'
 import { ownerApi } from '../../lib/api/services'
 
 type OrderType = 'dine-in' | 'takeaway' | 'delivery'
@@ -144,6 +144,7 @@ function escapeHtml(value: string) {
 }
 
 export default function OwnerPosPage() {
+  const categoryOptions = useOwnerProductCategories()
   const [session] = useState(() => getOwnerSession())
   const [now] = useState(() => new Date())
   const [products, setProducts] = useState<OwnerProduct[]>([])
@@ -198,13 +199,13 @@ export default function OwnerPosPage() {
   const categoryChips = useMemo(() => {
     return [
       { id: 'semua', label: 'Semua Menu', count: sellableProducts.length },
-      ...productCategories.map((item) => ({
+      ...categoryOptions.map((item) => ({
         id: item,
         label: item,
         count: sellableProducts.filter((product) => product.category === item).length,
       })),
     ]
-  }, [sellableProducts])
+  }, [sellableProducts, categoryOptions])
 
   const filteredProducts = useMemo(() => {
     const keyword = query.trim().toLowerCase()

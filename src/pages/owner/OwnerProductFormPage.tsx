@@ -19,7 +19,8 @@ import {
   X,
 } from 'lucide-react'
 import { getOwnerSession } from '../../lib/owner-auth'
-import { addOwnerProduct, productCategories, type OwnerProduct } from '../../lib/owner-product-data'
+import { addOwnerProduct, type OwnerProduct } from '../../lib/owner-product-data'
+import { useOwnerProductCategories } from '../../lib/owner-categories'
 import { ownerApi } from '../../lib/api/services'
 
 type FormErrors = {
@@ -133,6 +134,7 @@ function Label({
 export default function OwnerProductFormPage() {
   const navigate = useNavigate()
   const [session] = useState(getOwnerSession)
+  const categoryOptions = useOwnerProductCategories()
   const fileInputRef = useRef<HTMLInputElement>(null)
   const extraInputRef = useRef<HTMLInputElement>(null)
 
@@ -240,7 +242,7 @@ export default function OwnerProductFormPage() {
       // Backend menyimpan harga normal + persen diskon Flash Sale (P20):
       // harga coret menjadi harga normal, harga jual menjadi harga diskon.
       const payload = {
-        name: name.trim(), category: category || productCategories[0],
+        name: name.trim(), category: category || categoryOptions[0],
         price: discountActive ? comparePriceNumber : priceNumber,
         discountPercent: discountActive ? Math.min(99, Math.max(1, derivedDiscountPercent)) : null,
         flashSaleEndsAt:
@@ -376,7 +378,7 @@ export default function OwnerProductFormPage() {
                       } ${category ? 'text-ink' : 'text-slate-400'}`}
                     >
                       <option value="">Pilih kategori produk</option>
-                      {productCategories.map((item) => (
+                      {categoryOptions.map((item) => (
                         <option key={item} value={item}>
                           {item}
                         </option>

@@ -37,11 +37,11 @@ import {
   addOwnerProduct,
   fetchOwnerProducts,
   getProductStockStatus,
-  productCategories,
   stockStatusMeta,
   updateOwnerProduct,
   type OwnerProduct,
 } from '../../lib/owner-product-data'
+import { useOwnerProductCategories } from '../../lib/owner-categories'
 
 type ChipKey = 'semua' | 'aktif' | 'menipis' | 'habis' | 'nonaktif'
 type ToastTone = 'success' | 'info' | 'danger'
@@ -249,6 +249,7 @@ function TextField({
 
 export default function OwnerProductStockPage() {
   const navigate = useNavigate()
+  const categoryOptions = useOwnerProductCategories()
   const [searchParams, setSearchParams] = useSearchParams()
   const [session] = useState(getOwnerSession)
   const [products, setProducts] = useState<OwnerProduct[]>([])
@@ -637,7 +638,7 @@ export default function OwnerProductStockPage() {
                 className="h-11 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3.5 pr-9 text-[11.5px] font-medium text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               >
                 <option value="semua">Semua Kategori</option>
-                {productCategories.map((item) => (
+                {categoryOptions.map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
@@ -1297,9 +1298,10 @@ function ProductFormModal({
   onClose: () => void
   onSave: (values: ProductFormValues) => void
 }) {
+  const categoryOptions = useOwnerProductCategories()
   const [values, setValues] = useState<ProductFormValues>({
     name: product?.name ?? '',
-    category: product?.category ?? productCategories[0],
+    category: product?.category ?? categoryOptions[0],
     price: product ? String(product.price) : '',
     stock: product ? String(product.stock) : '',
     minStock: product ? String(product.minStock) : '5',
@@ -1390,7 +1392,7 @@ function ProductFormModal({
                 onChange={(event) => update('category', event.target.value)}
                 className="h-11 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3.5 pr-10 text-[12px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               >
-                {productCategories.map((item) => (
+                {categoryOptions.map((item) => (
                   <option key={item} value={item}>
                     {item}
                   </option>
