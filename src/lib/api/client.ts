@@ -63,8 +63,19 @@ api.interceptors.response.use(
         } else if (path.startsWith('/pelanggan') || path.startsWith('/profil')) {
           clearCustomerSession();
           window.location.assign(`/masuk?next=${encodeURIComponent(path)}`);
-        } else if (path === '/' || path.startsWith('/toko') || path.startsWith('/keranjang') || path.startsWith('/kategori') || path.startsWith('/masuk') || path.startsWith('/daftar')) {
-          // Halaman publik/auth pelanggan: jangan redirect paksa (401 login/register ditangani halaman).
+        } else if (
+          path === '/' ||
+          path.startsWith('/toko') ||
+          path.startsWith('/keranjang') ||
+          path.startsWith('/kategori') ||
+          path.startsWith('/masuk') ||
+          path.startsWith('/daftar') ||
+          path.startsWith('/pencarian') ||
+          path.startsWith('/checkout')
+        ) {
+          // Halaman publik pelanggan: sesi basi (akun dihapus/nonaktif) dibersihkan
+          // tanpa redirect paksa; 401 dari login/register sudah dikecualikan di atas.
+          clearCustomerSession();
         } else if (path.startsWith('/owner') || path.startsWith('/pemilikUMKM')) {
           clearOwnerSession();
           if (path !== '/pemilikUMKM-login') window.location.assign('/pemilikUMKM-login');

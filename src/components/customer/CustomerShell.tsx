@@ -14,6 +14,8 @@ import { BrandIcon, BrandWordmark } from '../BrandLogo';
 import '../../customer-theme.css';
 import {
   CUSTOMER_MANUAL_AVATAR_URL,
+  clearCustomerSession,
+  fetchCustomerProfile,
   getCustomerAvatarUrl,
   getCustomerSession,
 } from '../../lib/customer-auth';
@@ -54,12 +56,30 @@ export default function CustomerShell({ children }: { children: ReactNode }) {
     queryFn: async () => mapPublicCategories(await publicStorefrontApi.categories()),
   });
   const categories = categoriesQuery.data ?? [];
-  const [customerSession] = useState(() => getCustomerSession());
+  const [customerSession, setCustomerSession] = useState(() => getCustomerSession());
   const [cartCount, setCartCount] = useState(() => getCustomerCartCount());
   const [cartToast, setCartToast] = useState<
     (CustomerCartAddedDetail & { key: number }) | null
   >(null);
   const [cartToastLeaving, setCartToastLeaving] = useState(false);
+
+  // Validasi sesi tersimpan ke server: akun yang sudah dihapus/dinonaktifkan
+  // dibersihkan agar header tidak menampilkan identitas basi.
+  useEffect(() => {
+    if (!customerSession) return;
+    let cancelled = false;
+    fetchCustomerProfile().catch((error: unknown) => {
+      if (cancelled) return;
+      const status = (error as { statusCode?: number }).statusCode;
+      if (status === 401 || status === 403) {
+        clearCustomerSession();
+        setCustomerSession(null);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [customerSession]);
 
   // Badge keranjang + toast mengikuti cart store (event dari addCustomerToCart).
   useEffect(() => {
