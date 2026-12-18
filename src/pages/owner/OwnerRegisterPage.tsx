@@ -24,7 +24,7 @@ import {
 } from 'lucide-react'
 import { AuthError } from '../../lib/auth'
 import { BrandIcon, BrandWordmark } from '../../components/BrandLogo'
-import { registerOwner, requestOwnerRegisterOtp, saveOwnerSession } from '../../lib/owner-auth'
+import { registerOwner, requestOwnerRegisterOtp, saveOwnerSession, uploadOwnerShopPhoto } from '../../lib/owner-auth'
 
 type FormState = {
   ownerName: string
@@ -34,6 +34,7 @@ type FormState = {
   confirmPassword: string
   storeName: string
   description: string
+  tagline: string
   address: string
   nib: string
 }
@@ -46,6 +47,7 @@ const initialForm: FormState = {
   confirmPassword: '',
   storeName: '',
   description: '',
+  tagline: '',
   address: '',
   nib: '',
 }
@@ -339,6 +341,17 @@ export default function OwnerRegisterPage() {
     setOtpError(null)
 
     try {
+      let photoUrl: string | undefined
+      if (photo) {
+        try {
+          photoUrl = await uploadOwnerShopPhoto(photo)
+        } catch (uploadError) {
+          setFormError(
+            `Foto usaha gagal diunggah: ${uploadError instanceof Error ? uploadError.message : 'coba lagi.'} Pendaftaran dibatalkan agar foto tidak hilang — silakan coba lagi.`,
+          )
+          return
+        }
+      }
       const session = await registerOwner({
         ownerName: form.ownerName,
         email: form.email,
@@ -347,8 +360,10 @@ export default function OwnerRegisterPage() {
         confirmPassword: form.confirmPassword,
         storeName: form.storeName,
         storeDescription: form.description,
+        tagline: form.tagline,
         storeAddress: form.address,
         nib: form.nib,
+        photoUrl,
         otpCode,
       })
       saveOwnerSession(session, true)
@@ -821,6 +836,33 @@ export default function OwnerRegisterPage() {
                     />
                     {fieldErrors.description && (
                       <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors.description}</p>
+                    )}
+                  </div>
+
+                  <div>
+                    <div className="mb-1.5 flex items-center justify-between gap-3">
+                      <label htmlFor="tagline" className="block text-[13px] font-semibold text-slate-700">
+                        Slogan &amp; Keunikan Merek
+                      </label>
+                      <span className="text-xs tabular-nums text-slate-400">
+                        {form.tagline.length}/160
+                      </span>
+                    </div>
+                    <input
+                      id="tagline"
+                      type="text"
+                      maxLength={160}
+                      placeholder="Contoh: Kue lapis legit resep keluarga sejak 1998"
+                      value={form.tagline}
+                      onChange={(event) => updateField('tagline', event.target.value)}
+                      aria-invalid={Boolean(fieldErrors.tagline)}
+                      className={inputClass(Boolean(fieldErrors.tagline))}
+                    />
+                    <p className="mt-1.5 text-xs text-slate-500">
+                      Opsional — tampil di profil toko. Dapat dilengkapi nanti.
+                    </p>
+                    {fieldErrors.tagline && (
+                      <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors.tagline}</p>
                     )}
                   </div>
 

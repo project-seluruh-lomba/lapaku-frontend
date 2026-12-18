@@ -17,6 +17,8 @@ export const authApi = {
   register: (body: any) => api.post<any>('/auth/register-owner', body).then((r) => r.data),
   requestOwnerRegisterOtp: (body: { phone: string }) =>
     api.post<any>('/auth/register-owner/request-otp', body).then((r) => r.data),
+  signOwnerShopPhoto: () =>
+    api.post<CloudinarySign>('/auth/register-owner/photo/sign').then((r) => r.data),
   me: () => api.get<any>('/auth/me').then((r) => r.data),
 };
 

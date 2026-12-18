@@ -112,7 +112,38 @@ export type RegisterOwnerInput = {
   storeDescription: string
   storeAddress: string
   nib: string
+  tagline?: string
+  photoUrl?: string
   otpCode: string
+}
+
+/** Unggah foto usaha langsung ke Cloudinary (signed upload); mengembalikan secure_url. */
+export async function uploadOwnerShopPhoto(file: File): Promise<string> {
+  const sign = await authApi.signOwnerShopPhoto()
+  const form = new FormData()
+  form.append('file', file)
+  form.append('api_key', sign.apiKey)
+  form.append('timestamp', String(sign.timestamp))
+  form.append('signature', sign.signature)
+  form.append('folder', sign.folder)
+
+  let response: Response
+  try {
+    response = await fetch(
+      `https://api.cloudinary.com/v1_1/${sign.cloudName}/image/upload`,
+      { method: 'POST', body: form },
+    )
+  } catch {
+    throw new Error('Gagal mengunggah foto usaha. Periksa koneksi lalu coba lagi.')
+  }
+  const payload = (await response.json().catch(() => null)) as {
+    secure_url?: string
+    error?: { message?: string }
+  } | null
+  if (!response.ok || !payload?.secure_url) {
+    throw new Error(payload?.error?.message || 'Gagal mengunggah foto usaha ke Cloudinary.')
+  }
+  return payload.secure_url
 }
 
 export type OwnerRegisterOtpResult = {
@@ -155,6 +186,8 @@ export async function registerOwner(input: RegisterOwnerInput): Promise<OwnerSes
       description: input.storeDescription.trim(),
       address: input.storeAddress.trim(),
       nib: input.nib?.trim() || undefined,
+      tagline: input.tagline?.trim() || undefined,
+      photoUrl: input.photoUrl || undefined,
       otpCode: input.otpCode.trim(),
     })
     const user = result.user ?? result

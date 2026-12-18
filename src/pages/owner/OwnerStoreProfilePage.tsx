@@ -41,6 +41,7 @@ import {
 } from '../../lib/owner-auth'
 import { ownerStatusMeta } from '../../lib/owner-dashboard-data'
 import {
+   fetchOwnerStoreProfile,
    getOwnerStoreProfile,
   getStoreSlug,
   type StoreProfilePhoto,
@@ -262,7 +263,21 @@ export default function OwnerStoreProfilePage() {
     return message ? { message, tone: 'success' } : null
   })
 
-  const [profile] = useState(() => getOwnerStoreProfile(session?.storeName))
+  const [profile, setProfile] = useState(() => getOwnerStoreProfile(session?.storeName))
+
+  useEffect(() => {
+    let cancelled = false
+    fetchOwnerStoreProfile()
+      .then((fresh) => {
+        if (!cancelled) setProfile(fresh)
+      })
+      .catch(() => {
+        // Tetap tampilkan data cache/sesi bila API tidak terjangkau.
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
   const storeName = profile.name
   const slug = getStoreSlug(storeName)
   const statusMeta = ownerStatusMeta[storeStatus]
@@ -328,7 +343,15 @@ export default function OwnerStoreProfilePage() {
 
       <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
         <div className="relative h-[172px] sm:h-[224px]">
-          <StoreProfileCoverArt />
+          {profile.photoUrl ? (
+            <img
+              src={profile.photoUrl}
+              alt={`Foto sampul ${storeName}`}
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          ) : (
+            <StoreProfileCoverArt />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#1b0f09]/60 via-transparent to-black/5" />
 
           <div className="absolute right-3 top-3 flex items-center gap-2">
