@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -13,6 +14,24 @@ import { publicStorefrontApi } from '../../lib/api/services';
 import { mapShopProduct } from '../../lib/customer/public-catalog';
 import { useShopFollowing } from '../../lib/customer/useShopFollowing';
 import { apiErrorMessage, apiErrorStatus } from '../../lib/customer/api-error';
+
+const VISITOR_KEY = 'ratis.visitor.id';
+
+/** UUID browser untuk deduplikasi kunjungan di server (bukan identitas pribadi). */
+function getVisitorId() {
+  try {
+    const existing = localStorage.getItem(VISITOR_KEY);
+    if (existing) return existing;
+    const id =
+      typeof crypto !== 'undefined' && 'randomUUID' in crypto
+        ? crypto.randomUUID()
+        : `v-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    localStorage.setItem(VISITOR_KEY, id);
+    return id;
+  } catch {
+    return `v-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  }
+}
 
 /**
  * Halaman Toko (`/toko/:slug`, P4): profil satu toko aktif dan semua produk
@@ -41,6 +60,20 @@ export default function CustomerShopPage() {
       )
     : [];
   const shopErrorStatus = apiErrorStatus(shopQuery.error);
+
+  // Catat kunjungan storefront sekali per sesi tab; server juga melakukan
+  // deduplikasi 30 menit per browser sehingga angka statistik pemilik akurat.
+  useEffect(() => {
+    if (!slug || !shop) return;
+    const sessionKey = `ratis.visit.${slug}`;
+    try {
+      if (sessionStorage.getItem(sessionKey)) return;
+      sessionStorage.setItem(sessionKey, '1');
+    } catch {
+      // sessionStorage diblokir: tetap kirim, deduplikasi dilakukan server.
+    }
+    publicStorefrontApi.recordVisit(slug, getVisitorId()).catch(() => undefined);
+  }, [slug, shop]);
 
   if (shopQuery.isLoading) {
     return (

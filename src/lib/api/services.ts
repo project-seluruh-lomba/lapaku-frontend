@@ -61,7 +61,11 @@ export const ownerApi = {
   me: () => api.get<any>('/owner/me').then((r) => r.data),
   dashboard: (range: '7d' | '30d') => api.get<any>('/owner/dashboard', { params: { range } }).then((r) => r.data),
   shop: () => api.get<any>('/owner/shop').then((r) => r.data),
+  storefrontPreview: () => api.get<any>('/owner/storefront-preview').then((r) => r.data),
+  storefrontVisits: () => api.get<any>('/owner/storefront-visits').then((r) => r.data),
   updateShop: (body: any) => api.patch<any>('/owner/shop', body).then((r) => r.data),
+  updateShopPhoto: (photoUrl: string) =>
+    api.patch<any>('/owner/shop/photo', { photoUrl }).then((r) => r.data),
   resubmitShop: (body: any) => api.post<any>('/owner/shop/resubmit', body).then((r) => r.data),
 
   products: (params?: any) => api.get<any>('/owner/products', { params }).then((r) => r.data),
@@ -150,6 +154,10 @@ export const publicStorefrontApi = {
   products: (params?: { q?: string; category?: string; page?: number; limit?: number }) =>
     api.get<Paginated<PublicProduct>>('/public/products', { params }).then((r) => r.data),
   categories: () => api.get<PublicCategory[]>('/public/categories').then((r) => r.data),
+  recordVisit: (slug: string, visitorId: string) =>
+    api
+      .post(`/public/shops/${encodeURIComponent(slug)}/visit`, { visitorId })
+      .then((r) => r.data),
 };
 
 /** Pesanan customer: checkout membuat satu pesanan per toko lewat `POST /orders`. */

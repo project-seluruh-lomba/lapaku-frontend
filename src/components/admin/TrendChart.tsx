@@ -79,8 +79,8 @@ export default function TrendChart({ data }: TrendChartProps) {
       >
         <defs>
           <linearGradient id="trendAreaFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0f766e" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0b3b34" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -108,7 +108,7 @@ export default function TrendChart({ data }: TrendChartProps) {
           strokeWidth="1.75"
           strokeLinecap="round"
         />
-        <path d={omzetPath} fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinecap="round" />
+        <path d={omzetPath} fill="none" stroke="#0b3b34" strokeWidth="2.5" strokeLinecap="round" />
 
         {showMarkers &&
           omzetPoints.slice(0, -1).map((point, index) => (
@@ -118,7 +118,7 @@ export default function TrendChart({ data }: TrendChartProps) {
               cy={point.y}
               r="4"
               fill="#ffffff"
-              stroke="#0f766e"
+              stroke="#0b3b34"
               strokeWidth="2"
             />
           ))}
@@ -128,7 +128,7 @@ export default function TrendChart({ data }: TrendChartProps) {
           cx={lastPoint.x}
           cy={lastPoint.y}
           r="4.5"
-          fill="#0f766e"
+          fill="#0b3b34"
           stroke="#ffffff"
           strokeWidth="2"
         />

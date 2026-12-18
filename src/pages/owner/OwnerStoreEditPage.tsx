@@ -17,6 +17,7 @@ import {
   Globe,
   Image as ImageIcon,
   Info,
+  Loader2,
   Lock,
   Mail,
   MapPin,
@@ -35,6 +36,7 @@ import StoreProfileCoverArt from '../../components/owner/StoreProfileCoverArt'
 import {
   getOwnerSession,
   updateOwnerStoreName,
+  uploadOwnerShopPhoto,
   type OwnerStoreStatus,
 } from '../../lib/owner-auth'
 import { ownerStatusMeta } from '../../lib/owner-dashboard-data'
@@ -177,11 +179,18 @@ function SectionCard({
 
 function CoordinatesMap({
   coordinates,
+  address,
   onAdjust,
 }: {
   coordinates: string
+  address: string
   onAdjust: () => void
 }) {
+  const coordinatePattern = /^-?\d+(\.\d+)?,\s*-?\d+(\.\d+)?$/
+  const mapQuery = coordinatePattern.test(coordinates.trim())
+    ? coordinates.trim()
+    : address.trim() || 'Indonesia'
+
   return (
     <div className="mt-2.5 overflow-hidden rounded-xl border border-line">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-3 py-2">
@@ -199,46 +208,19 @@ function CoordinatesMap({
         </button>
       </div>
 
-      <div className="relative h-[136px] bg-[#eaf2e6]">
-        <svg
-          viewBox="0 0 620 160"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 h-full w-full"
-          aria-hidden
-        >
-          <rect width="620" height="160" fill="#eef3ea" />
-          <rect x="24" y="18" width="120" height="46" rx="7" fill="#dce8dc" />
-          <rect x="470" y="14" width="132" height="56" rx="7" fill="#d8e8d2" />
-          <rect x="170" y="100" width="120" height="52" rx="7" fill="#e5ead8" />
-          <rect x="356" y="94" width="96" height="60" rx="7" fill="#dce8dc" />
-          <path
-            d="M0 114 C100 100 180 134 280 118 S470 94 620 106 L620 160 L0 160 Z"
-            fill="#e6dccb"
-            opacity="0.7"
-          />
-          <path d="M-10 70 H630" stroke="#ffffff" strokeWidth="11" />
-          <path d="M140 -10 V170" stroke="#ffffff" strokeWidth="11" />
-          <path d="M420 -10 V170" stroke="#ffffff" strokeWidth="9" />
-          <path d="M-10 16 H630" stroke="#f8faf7" strokeWidth="5" />
-          <path d="M300 -10 L380 170" stroke="#f8faf7" strokeWidth="6" />
-          <text x="44" y="44" fontSize="8" fontWeight="600" fill="#7f9475">
-            Kramat Pela
-          </text>
-          <text x="478" y="42" fontSize="8" fontWeight="600" fill="#7f9475">
-            Kebayoran
-          </text>
-          <text x="182" y="128" fontSize="8" fontWeight="600" fill="#7f9475">
-            Gandaria
-          </text>
-        </svg>
+      <div className="relative h-[150px] bg-[#eaf2e6]">
+        <iframe
+          title={`Peta lokasi ${mapQuery}`}
+          src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&hl=id&output=embed`}
+          className="absolute inset-0 h-full w-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
 
-        <span className="absolute left-1/2 top-1/2 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-primary text-white shadow-lg">
-          <MapPin className="size-3.5" />
-        </span>
-
-        <span className="absolute inset-x-2 bottom-2 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-[8.5px] font-medium text-slate-600 shadow-sm backdrop-blur">
+        <span className="pointer-events-none absolute inset-x-2 bottom-2 flex items-center gap-1.5 rounded-lg bg-white/95 px-2.5 py-1.5 text-[8.5px] font-medium text-slate-600 shadow-sm backdrop-blur">
           <MapPin className="size-3 shrink-0 text-slate-400" />
-          {coordinates}
+          {coordinates.trim() || 'Titik koordinat belum diatur'}
         </span>
       </div>
     </div>
@@ -281,8 +263,9 @@ export default function OwnerStoreEditPage() {
     schedule.every((entry) => entry.open),
   )
   const [internalNote, setInternalNote] = useState('')
-  const [bannerPhoto, setBannerPhoto] = useState<string | null>(null)
-  const [bannerSize, setBannerSize] = useState('JPG · 640 KB')
+  const [bannerPhoto, setBannerPhoto] = useState<string | null>(profile.photoUrl)
+  const [bannerSize, setBannerSize] = useState(profile.photoUrl ? 'Foto tersimpan' : 'JPG · 640 KB')
+  const [bannerUploading, setBannerUploading] = useState(false)
   const [logoPhoto, setLogoPhoto] = useState<string | null>(null)
   const [errors, setErrors] = useState<FormErrors>({})
   const [toast, setToast] = useState<Toast | null>(null)
@@ -332,6 +315,33 @@ export default function OwnerStoreEditPage() {
     reader.readAsDataURL(file)
   }
 
+  async function handleBannerPhoto(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    if (!acceptedPhotoTypes.includes(file.type)) {
+      showToast('Format foto harus JPG, PNG, atau WebP.', 'danger')
+      return
+    }
+    if (file.size > maxPhotoSize) {
+      showToast('Ukuran foto melebihi 2 MB. Kompres foto terlebih dahulu.', 'danger')
+      return
+    }
+
+    setBannerUploading(true)
+    try {
+      const url = await uploadOwnerShopPhoto(file)
+      setBannerPhoto(url)
+      setBannerSize(formatKilobytes(file.size))
+      showToast('Foto sampul baru siap. Tekan Simpan Perubahan untuk menerapkan.', 'info')
+    } catch (error: any) {
+      showToast(error?.message || 'Gagal mengunggah foto sampul.', 'danger')
+    } finally {
+      setBannerUploading(false)
+    }
+  }
+
   function activateEveryDay() {
     setOpenEveryDay(true)
     setSchedule((current) => current.map((entry) => ({ ...entry, open: true })))
@@ -339,7 +349,7 @@ export default function OwnerStoreEditPage() {
 
   function copySlug() {
     navigator.clipboard
-      .writeText(`lapaku.id/toko/${slug}`)
+      .writeText(`lapaku.vercel.app/toko/${slug}`)
       .then(() => showToast('Tautan storefront toko disalin ke papan klip.'))
       .catch(() =>
         showToast('Gagal menyalin otomatis. Salin tautan dari alamat halaman.', 'info'),
@@ -417,7 +427,7 @@ export default function OwnerStoreEditPage() {
         name: name.trim(), category, tagline: tagline.trim(), description: description.trim(),
         whatsapp: `+62 ${localWhatsapp}`, email: email.trim(), address: address.trim(), addressNote: addressNote.trim(),
         coordinates: coordinates.trim(), nib: onlyDigits(nib), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(),
-        internalNote: internalNote.trim(), schedule, profileData: { category, tagline: tagline.trim(), whatsapp: `+62 ${localWhatsapp}`, addressNote: addressNote.trim(), coordinates: coordinates.trim(), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(), internalNote: internalNote.trim(), schedule },
+        internalNote: internalNote.trim(), schedule, ...(bannerPhoto !== profile.photoUrl ? { photoUrl: bannerPhoto ?? '' } : {}), profileData: { category, tagline: tagline.trim(), whatsapp: `+62 ${localWhatsapp}`, addressNote: addressNote.trim(), coordinates: coordinates.trim(), pirtValue: pirtValue.trim(), halalValue: halalValue.trim(), internalNote: internalNote.trim(), schedule },
       })
       await fetchOwnerStoreProfile()
       updateOwnerStoreName(name.trim())
@@ -603,10 +613,15 @@ export default function OwnerStoreEditPage() {
                   <button
                     type="button"
                     onClick={() => bannerInputRef.current?.click()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur-sm transition hover:bg-black/45"
+                    disabled={bannerUploading}
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-black/30 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur-sm transition hover:bg-black/45 disabled:cursor-not-allowed disabled:opacity-70"
                   >
-                    <Upload className="size-3" />
-                    Ganti Sampul
+                    {bannerUploading ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <Upload className="size-3" />
+                    )}
+                    {bannerUploading ? 'Mengunggah...' : 'Ganti Sampul'}
                   </button>
                   <button
                     type="button"
@@ -624,7 +639,7 @@ export default function OwnerStoreEditPage() {
 
                 <div className="absolute inset-x-2.5 bottom-2 flex flex-wrap items-center gap-1.5">
                   <span className="rounded bg-black/40 px-2 py-1 text-[8px] font-bold text-white backdrop-blur-sm">
-                    {bannerPhoto ? 'BANNER BARU' : 'BANNER AKTIF'}
+                    {bannerPhoto && bannerPhoto !== profile.photoUrl ? 'BANNER BARU' : 'BANNER AKTIF'}
                   </span>
                   <span className="rounded bg-black/40 px-2 py-1 text-[8px] font-semibold text-white backdrop-blur-sm">
                     1200×480 piksel · {bannerSize}
@@ -636,12 +651,7 @@ export default function OwnerStoreEditPage() {
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 className="hidden"
-                onChange={(event) =>
-                  handlePhoto(event, (dataUrl, sizeLabel) => {
-                    setBannerPhoto(dataUrl)
-                    setBannerSize(sizeLabel)
-                  })
-                }
+                onChange={handleBannerPhoto}
               />
               <p className="mt-1.5 text-[8.5px] leading-relaxed text-slate-400">
                 Format JPG, WebP, PNG maksimal 2MB. Rasio ideal 1200×400 piksel untuk tampilan
@@ -769,7 +779,7 @@ export default function OwnerStoreEditPage() {
                 <FieldLabel>Tautan URL Toko (Slug)</FieldLabel>
                 <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-[#faf7f1] px-3 py-2">
                   <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-500">
-                    <span className="text-slate-400">https://</span>lapaku.id/toko/{slug}
+                    <span className="text-slate-400">https://</span>lapaku.vercel.app/toko/{slug}
                   </span>
                   <span className="inline-flex shrink-0 items-center gap-1 rounded bg-white px-1.5 py-0.5 text-[8px] font-semibold text-slate-400">
                     <Lock className="size-2.5" />
@@ -927,6 +937,7 @@ export default function OwnerStoreEditPage() {
 
               <CoordinatesMap
                 coordinates={coordinates}
+                address={address}
                 onAdjust={() =>
                   showToast(
                     'Silakan geser pin pada peta untuk menyesuaikan titik koordinat GPS dapur.',

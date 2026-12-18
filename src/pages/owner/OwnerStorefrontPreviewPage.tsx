@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import {
+  ArrowDownRight,
   ArrowRight,
   ArrowUpRight,
   AtSign,
@@ -28,7 +29,6 @@ import {
   SlidersHorizontal,
   Smartphone,
   Soup,
-  Star,
   Store,
   TrendingUp,
   XCircle,
@@ -36,20 +36,24 @@ import {
 } from 'lucide-react'
 import { getOwnerSession, type OwnerStoreStatus } from '../../lib/owner-auth'
 import { ownerStatusMeta } from '../../lib/owner-dashboard-data'
-import {
-  storefrontCategories,
-  storefrontProducts,
-  type StorefrontCategoryId,
-  type StorefrontProduct,
-  type StorefrontVisual,
-} from '../../lib/owner-storefront-data'
+import { ownerApi } from '../../lib/api/services'
 
 type DeviceMode = 'desktop' | 'mobile'
 type SortMode = 'popular' | 'price-asc' | 'price-desc'
+type StorefrontVisual = 'cake' | 'cookie' | 'soup' | 'package'
+
+type StorefrontProduct = {
+  id: string
+  name: string
+  category: string
+  price: number
+  stock: number
+  minStock: number
+  unit: string
+}
 
 type StorefrontSettings = {
   showOutOfStock: boolean
-  showReviews: boolean
   showWhatsApp: boolean
 }
 
@@ -73,11 +77,6 @@ const settingsRows: {
     key: 'showOutOfStock',
     title: 'Tampilkan Produk Stok Habis',
     description: 'Tetap tampilkan item sold-out dengan label penanda',
-  },
-  {
-    key: 'showReviews',
-    title: 'Bintang & Ulasan Pelanggan',
-    description: 'Tampilkan rating rata-rata di bagian header',
   },
   {
     key: 'showWhatsApp',
@@ -119,16 +118,33 @@ const storeStatusLabels: Record<OwnerStoreStatus, string> = {
   nonaktif: 'Toko Nonaktif',
 }
 
-const visitorValues = [6, 10, 8, 14, 12, 20, 18, 24, 22, 28, 31, 34]
-const visitorMax = Math.max(...visitorValues)
-const visitorLine = visitorValues
-  .map((value, index) => {
-    const x = (index / (visitorValues.length - 1)) * 100
-    const y = 34 - (value / visitorMax) * 28
-    return `${index === 0 ? 'M' : 'L'} ${x} ${y}`
-  })
-  .join(' ')
-const visitorArea = `${visitorLine} L 100 34 L 0 34 Z`
+const visitorChartHeight = 34
+const visitorChartPadding = 28
+
+/** Ubah deret angka kunjungan menjadi path SVG garis + area untuk sparkline. */
+function buildVisitorChart(values: number[]) {
+  const max = Math.max(...values, 1)
+  const points = values.map((value, index) => ({
+    x: values.length > 1 ? (index / (values.length - 1)) * 100 : 100,
+    y: visitorChartHeight - (value / max) * visitorChartPadding,
+  }))
+  const line = points
+    .map((point, index) => `${index === 0 ? 'M' : 'L'} ${point.x} ${point.y}`)
+    .join(' ')
+  const end = points[points.length - 1] ?? { x: 100, y: visitorChartHeight }
+  return {
+    line,
+    area: `${line} L 100 ${visitorChartHeight} L 0 ${visitorChartHeight} Z`,
+    end,
+  }
+}
+
+type StorefrontVisits = {
+  todayTotal: number
+  yesterdayTotal: number
+  changePercent: number
+  series: { label: string; count: number }[]
+}
 
 function formatRupiah(value: number) {
   return `Rp ${new Intl.NumberFormat('id-ID').format(value)}`
@@ -172,9 +188,16 @@ function SettingToggle({
   )
 }
 
-function StorefrontCover() {
+function StorefrontCover({ photoUrl }: { photoUrl?: string | null }) {
   return (
     <div className="relative h-[220px] overflow-hidden sm:h-[270px]">
+      {photoUrl ? (
+        <img
+          src={photoUrl}
+          alt="Foto sampul toko"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : (
       <svg
         viewBox="0 0 960 290"
         preserveAspectRatio="xMidYMid slice"
@@ -247,6 +270,7 @@ function StorefrontCover() {
         </g>
         <rect width="960" height="290" fill="#2b160d" opacity="0.06" />
       </svg>
+      )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#1b0f09]/55 via-transparent to-black/10" />
       <span className="absolute right-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9.5px] font-semibold text-white backdrop-blur-sm sm:right-4 sm:top-4">
         <ShieldCheck className="size-3.5" />
@@ -256,14 +280,19 @@ function StorefrontCover() {
   )
 }
 
+function productVisual(product: StorefrontProduct): StorefrontVisual {
+  const category = product.category.toLowerCase()
+  if (category.includes('minum')) return 'soup'
+  if (category.includes('makan') || category.includes('kue') || category.includes('kuliner')) return 'cake'
+  if (category.includes('kerajinan') || category.includes('kriya') || category.includes('fashion')) return 'package'
+  return 'cookie'
+}
+
 function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
-  const visual = productVisuals[product.visual]
+  const visual = productVisuals[productVisual(product)]
   const Icon = visual.icon
   const isOutOfStock = product.stock === 0
-  const isLowStock = product.stock > 0 && product.stock <= 5
-  const discount = product.originalPrice
-    ? Math.round((1 - product.price / product.originalPrice) * 100)
-    : 0
+  const isLowStock = product.stock > 0 && product.stock <= Math.max(product.minStock, 1)
 
   return (
     <article className="overflow-hidden rounded-xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
@@ -285,11 +314,6 @@ function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
           strokeWidth={1.35}
         />
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
-          {discount > 0 && (
-            <span className="rounded bg-[#dc2626] px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
-              -{discount}%
-            </span>
-          )}
           {isOutOfStock ? (
             <span className="rounded bg-[#dc2626] px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
               Stok Habis
@@ -303,23 +327,15 @@ function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
       </div>
 
       <div className="p-2.5">
-        <div className="flex items-center justify-between gap-1 text-[9px] text-slate-500">
-          <span className="inline-flex items-center gap-0.5 font-semibold text-[#b45309]">
-            <Star className="size-2.5 fill-current" />
-            {product.rating}
-          </span>
-          <span>{product.sold} terjual</span>
-        </div>
-        <p className="mt-1 line-clamp-2 min-h-[30px] text-[11px] font-semibold leading-snug text-ink">
+        <p className="truncate text-[8.5px] font-semibold uppercase tracking-wide text-slate-400">
+          {product.category}
+        </p>
+        <p className="mt-0.5 line-clamp-2 min-h-[30px] text-[11px] font-semibold leading-snug text-ink">
           {product.name}
         </p>
         <div className="mt-1.5 flex flex-wrap items-end gap-x-1.5 gap-y-0.5">
           <p className="text-[12px] font-extrabold text-ink">{formatRupiah(product.price)}</p>
-          {product.originalPrice && (
-            <p className="text-[9px] text-slate-400 line-through">
-              {formatRupiah(product.originalPrice)}
-            </p>
-          )}
+          <p className="text-[9px] text-slate-400">/ {product.unit}</p>
         </div>
         <p
           className={`mt-1 text-[9px] font-medium ${
@@ -330,9 +346,7 @@ function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
                 : 'text-slate-400'
           }`}
         >
-          {isOutOfStock
-            ? 'Stok habis'
-            : `Sisa stok ${product.stock} ${product.unit}`}
+          {isOutOfStock ? 'Stok habis' : `Sisa stok ${product.stock} ${product.unit}`}
         </p>
       </div>
     </article>
@@ -342,15 +356,67 @@ function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
 export default function OwnerStorefrontPreviewPage() {
   const [session] = useState(getOwnerSession)
   const [device, setDevice] = useState<DeviceMode>('desktop')
-  const [category, setCategory] = useState<StorefrontCategoryId>('semua')
+  const [category, setCategory] = useState('semua')
   const [query, setQuery] = useState('')
   const [sort, setSort] = useState<SortMode>('popular')
   const [settings, setSettings] = useState<StorefrontSettings>({
     showOutOfStock: true,
-    showReviews: true,
     showWhatsApp: true,
   })
   const [toast, setToast] = useState<Toast | null>(null)
+  const [shop, setShop] = useState<any>(null)
+  const [products, setProducts] = useState<StorefrontProduct[]>([])
+  const [loadingProducts, setLoadingProducts] = useState(true)
+  const [visits, setVisits] = useState<StorefrontVisits | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    const load = () => {
+      ownerApi
+        .storefrontVisits()
+        .then((res) => {
+          if (!cancelled) setVisits((res?.data ?? res) as StorefrontVisits)
+        })
+        .catch(() => undefined)
+    }
+    load()
+    const timer = window.setInterval(load, 30000)
+    return () => {
+      cancelled = true
+      window.clearInterval(timer)
+    }
+  }, [])
+
+  useEffect(() => {
+    let cancelled = false
+    ownerApi
+      .storefrontPreview()
+      .then((res) => {
+        if (cancelled) return
+        const data = res?.data ?? res
+        setShop(data?.shop ?? null)
+        setProducts(
+          Array.isArray(data?.products)
+            ? data.products.map((product: any) => ({
+                id: String(product.id),
+                name: String(product.name ?? '-'),
+                category: String(product.category ?? '-'),
+                price: Number(product.price ?? 0),
+                stock: Number(product.stock ?? 0),
+                minStock: Number(product.minStock ?? 0),
+                unit: String(product.stockUnit ?? 'pcs'),
+              }))
+            : [],
+        )
+      })
+      .catch(() => undefined)
+      .finally(() => {
+        if (!cancelled) setLoadingProducts(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   useEffect(() => {
     if (!toast) return
@@ -358,11 +424,21 @@ export default function OwnerStorefrontPreviewPage() {
     return () => window.clearTimeout(timer)
   }, [toast])
 
+  const categories = useMemo(() => {
+    const labels = Array.from(
+      new Set(products.map((product) => product.category).filter((label) => label && label !== '-')),
+    )
+    return [
+      { id: 'semua', label: 'Semua Produk' },
+      ...labels.map((label) => ({ id: label, label })),
+    ]
+  }, [products])
+
   const visibleProducts = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase()
 
-    return storefrontProducts
-      .filter((product) => category === 'semua' || product.categoryId === category)
+    return products
+      .filter((product) => category === 'semua' || product.category === category)
       .filter((product) => settings.showOutOfStock || product.stock > 0)
       .filter(
         (product) =>
@@ -371,23 +447,30 @@ export default function OwnerStorefrontPreviewPage() {
       .sort((first, second) => {
         if (sort === 'price-asc') return first.price - second.price
         if (sort === 'price-desc') return second.price - first.price
-        return second.sold - first.sold
+        return second.stock - first.stock
       })
-  }, [category, query, settings.showOutOfStock, sort])
+  }, [category, products, query, settings.showOutOfStock, sort])
 
   if (!session) {
     return <Navigate to="/pemilikUMKM-login" replace />
   }
 
   const isActive = session.storeStatus === 'aktif'
-  const storeName = session.storeName
+  const storeName = shop?.name ?? session.storeName
   const statusMeta = ownerStatusMeta[session.storeStatus]
-  const slug = slugify(session.storeName) || 'toko-lapaku'
-  const publicUrl = `https://lapaku.id/${slug}`
+  const slug = shop?.slug ?? slugify(storeName) ?? 'toko-lapaku'
+  const publicUrl = `https://lapaku.vercel.app/toko/${slug}`
   const whatsappHandle = `@${slug.replace(/-/g, '')}`
-  const totalProducts = storefrontProducts.length
-  const readyProducts = storefrontProducts.filter((product) => product.stock > 0).length
+  const totalProducts = products.length
+  const readyProducts = products.filter((product) => product.stock > 0).length
   const outOfStockProducts = totalProducts - readyProducts
+  const todayVisits = visits?.todayTotal ?? 0
+  const visitChange = visits?.changePercent ?? 0
+  const visitorChart = buildVisitorChart(
+    visits?.series?.length
+      ? visits.series.map((point) => point.count)
+      : Array.from({ length: 12 }, () => 0),
+  )
   const BannerIcon = isActive
     ? Store
     : session.storeStatus === 'pending'
@@ -407,9 +490,9 @@ export default function OwnerStorefrontPreviewPage() {
     setToast({ message, tone })
   }
 
-  function categoryCount(id: StorefrontCategoryId) {
+  function categoryCount(id: string) {
     if (id === 'semua') return totalProducts
-    return storefrontProducts.filter((product) => product.categoryId === id).length
+    return products.filter((product) => product.category === id).length
   }
 
   function toggleSetting(key: keyof StorefrontSettings) {
@@ -640,7 +723,7 @@ export default function OwnerStorefrontPreviewPage() {
 
               <div className="bg-[#f8fafc]">
                 <div className="relative">
-                  <StorefrontCover />
+                  <StorefrontCover photoUrl={shop?.photoUrl} />
 
                   <div className="relative z-10 -mt-16 px-3 sm:px-5">
                     <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.45)] sm:p-5">
@@ -656,32 +739,33 @@ export default function OwnerStorefrontPreviewPage() {
 
                         <div className="min-w-0 flex-1">
                           <h2 className="truncate text-[18px] font-extrabold tracking-tight text-ink sm:text-[20px]">
-                            {session.storeName}
+                            {storeName}
                           </h2>
                           <span className="mt-1 inline-flex rounded-md bg-[#dce8dc] px-1.5 py-0.5 text-[9px] font-bold text-primary">
                             Toko Asli UMKM
                           </span>
                           <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
-                            Kue Tradisional &amp; Pastry Rumahan Asli Mentega Wijsman
+                            {shop?.description || 'Belum ada deskripsi toko.'}
                           </p>
 
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[9.5px] text-slate-500">
-                            {settings.showReviews && (
-                              <span className="inline-flex items-center gap-1">
-                                <Star className="size-3 fill-amber-400 text-amber-400" />
-                                <span className="font-semibold text-slate-700">4.9</span>
-                                (128 ulasan)
-                                <span className="ml-1 size-1 rounded-full bg-slate-300" />
+                            <span className="inline-flex items-center gap-1">
+                              <MapPin className="size-3 shrink-0 text-slate-400" />
+                              <span className="line-clamp-1">
+                                {shop?.address || 'Alamat toko belum diisi'}
                               </span>
-                            )}
-                            <span className="inline-flex items-center gap-1">
-                              <MapPin className="size-3 text-slate-400" />
-                              Kebayoran Baru, Jakarta Selatan
                             </span>
-                            <span className="inline-flex items-center gap-1">
-                              <Clock3 className="size-3 text-slate-400" />
-                              Buka • 08.00 - 17.00 WIB
-                            </span>
+                            {Array.isArray(shop?.operationalHours) &&
+                              shop.operationalHours.length > 0 && (
+                                <span className="inline-flex items-center gap-1">
+                                  <Clock3 className="size-3 shrink-0 text-slate-400" />
+                                  <span className="line-clamp-1">
+                                    {shop.operationalHours
+                                      .map((entry: any) => `${entry.label} ${entry.value}`)
+                                      .join(' • ')}
+                                  </span>
+                                </span>
+                              )}
                           </div>
                         </div>
 
@@ -741,7 +825,7 @@ export default function OwnerStorefrontPreviewPage() {
                     </div>
 
                     <div className="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                      {storefrontCategories.map((item) => {
+                      {categories.map((item) => {
                         const isSelected = category === item.id
                         return (
                           <button
@@ -760,7 +844,32 @@ export default function OwnerStorefrontPreviewPage() {
                       })}
                     </div>
 
-                    {visibleProducts.length > 0 ? (
+                    {loadingProducts ? (
+                      <div className="mt-3 flex items-center justify-center gap-2 rounded-xl border border-dashed border-line bg-white px-4 py-10 text-[10.5px] font-medium text-slate-500">
+                        <RefreshCw className="size-3.5 animate-spin" />
+                        Memuat produk toko...
+                      </div>
+                    ) : products.length === 0 ? (
+                      <div className="mt-3 flex flex-col items-center justify-center rounded-xl border border-dashed border-line bg-white px-4 py-10 text-center">
+                        <span className="flex size-11 items-center justify-center rounded-full bg-primary-soft/50 text-primary">
+                          <Package className="size-5" />
+                        </span>
+                        <p className="mt-3 text-xs font-semibold text-ink">
+                          Toko belum menambahkan produk
+                        </p>
+                        <p className="mt-1 max-w-[260px] text-[10px] leading-relaxed text-slate-500">
+                          Tambahkan produk pertama Anda agar etalase ini menampilkan
+                          katalog asli toko, bukan contoh.
+                        </p>
+                        <Link
+                          to="/owner/produk"
+                          className="mt-3 inline-flex h-8 items-center gap-1 rounded-lg bg-primary px-3 text-[10px] font-semibold text-white transition hover:bg-primary-hover"
+                        >
+                          Tambah Produk
+                          <ArrowRight className="size-3" />
+                        </Link>
+                      </div>
+                    ) : visibleProducts.length > 0 ? (
                       <div
                         className={`mt-3 grid gap-2.5 ${
                           device === 'mobile'
@@ -1000,11 +1109,20 @@ export default function OwnerStorefrontPreviewPage() {
 
             <div className="mt-3 flex flex-wrap items-end gap-2">
               <p className="text-[28px] font-extrabold leading-none tracking-tight text-ink">
-                142
+                {todayVisits.toLocaleString('id-ID')}
               </p>
-              <p className="flex items-center pb-0.5 text-[9.5px] font-semibold text-[#16a34a]">
-                <ArrowUpRight className="size-3.5" />
-                +18.5% dibanding kemarin
+              <p
+                className={`flex items-center pb-0.5 text-[9.5px] font-semibold ${
+                  visitChange < 0 ? 'text-[#dc2626]' : 'text-[#16a34a]'
+                }`}
+              >
+                {visitChange < 0 ? (
+                  <ArrowDownRight className="size-3.5" />
+                ) : (
+                  <ArrowUpRight className="size-3.5" />
+                )}
+                {visitChange > 0 ? '+' : ''}
+                {visitChange.toLocaleString('id-ID')}% dibanding kemarin
               </p>
             </div>
 
@@ -1020,21 +1138,32 @@ export default function OwnerStorefrontPreviewPage() {
                   <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
                 </linearGradient>
               </defs>
-              <path d={visitorArea} fill="url(#visitorArea)" />
+              <path d={visitorChart.area} fill="url(#visitorArea)" />
               <path
-                d={visitorLine}
+                d={visitorChart.line}
                 fill="none"
                 stroke="#0b3b34"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="100" cy="6" r="2.4" fill="#0b3b34" />
+              <circle
+                cx={visitorChart.end.x}
+                cy={visitorChart.end.y}
+                r="2.4"
+                fill="#0b3b34"
+              />
             </svg>
 
+            <div className="mt-1 flex justify-between text-[8px] font-medium text-slate-400">
+              <span>00.00</span>
+              <span>12.00</span>
+              <span>24.00 WIB</span>
+            </div>
+
             <p className="mt-2 text-[9.5px] leading-relaxed text-slate-500">
-              Paling banyak diakses via link Instagram Story dan chat broadcast WhatsApp
-              pelanggan setia.
+              Dihitung otomatis dari kunjungan halaman toko publik, dikelompokkan per 2
+              jam (WIB) dan diperbarui tiap 30 detik.
             </p>
           </section>
         </div>

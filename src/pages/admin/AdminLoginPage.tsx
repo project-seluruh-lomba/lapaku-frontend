@@ -8,7 +8,6 @@ import {
   Clock3,
   Eye,
   EyeOff,
-  House,
   Loader2,
   Lock,
   Mail,
@@ -16,6 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { AuthError, getAdminSession, loginAdmin, saveAdminSession } from '../../lib/auth'
+import { BrandIcon, BrandWordmark } from '../../components/BrandLogo'
 
 type FieldErrors = {
   email?: string
@@ -131,10 +131,10 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50">
+    <div className="admin-theme flex min-h-screen bg-[#FAF7F1]">
       <aside className="relative hidden min-h-screen flex-col justify-between overflow-hidden px-12 py-10 text-white lg:flex lg:w-[45%] xl:px-14">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0f8078] via-[#0f766e] to-[#0a4b46]" />
+          <div className="absolute inset-0 bg-gradient-to-br from-[#115E59] via-[#0B3B34] to-[#082C27]" />
           <div className="absolute -left-52 top-[16%] size-[620px] rounded-full border border-white/10" />
           <div className="absolute -left-24 top-[28%] size-[420px] rounded-full border border-white/10" />
           <div className="absolute -bottom-44 -right-32 size-[520px] rounded-full border border-white/10" />
@@ -148,13 +148,11 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="relative z-10 flex items-center gap-6">
-          <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-2xl border border-white/30 bg-white/10">
-              <House className="size-5" />
-            </div>
+          <div className="flex items-center gap-3.5">
+            <BrandIcon className="h-11 w-11" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-2xl font-extrabold tracking-tight">Ratis</span>
+                <span className="text-2xl font-extrabold tracking-tight">Lapaku</span>
                 <span className="rounded-md bg-white/95 px-2 py-0.5 text-[11px] font-bold text-primary">
                   Admin
                 </span>
@@ -197,18 +195,16 @@ export default function AdminLoginPage() {
         </div>
 
         <div className="relative z-10 flex flex-col gap-2 border-t border-white/15 pt-5 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Platform Ratis UMKM Indonesia.</p>
+          <p>© 2026 Platform Lapaku UMKM Indonesia.</p>
         </div>
       </aside>
 
       <div className="flex min-h-screen flex-1 flex-col">
         <header className="flex items-center justify-between px-6 py-6 lg:justify-end lg:px-10 lg:py-8">
           <div className="flex items-center gap-2.5 lg:hidden">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-white">
-              <House className="size-4" />
-            </div>
-            <span className="text-lg font-extrabold tracking-tight text-ink">
-              Ratis <span className="ml-1 rounded bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold text-primary">Admin</span>
+            <BrandWordmark className="h-8 w-auto" />
+            <span className="rounded bg-primary-soft px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-primary">
+              Admin
             </span>
           </div>
         </header>
@@ -224,7 +220,7 @@ export default function AdminLoginPage() {
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-slate-500">
               Gunakan akun resmi dengan role <span className="font-bold text-ink">ADMIN</span>{' '}
-              yang telah terdaftar di platform Ratis.
+              yang telah terdaftar di platform Lapaku.
             </p>
 
             <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50/80 p-4 text-sm leading-relaxed text-amber-900">
@@ -268,7 +264,7 @@ export default function AdminLoginPage() {
                     inputMode="email"
                     autoComplete="email"
                     autoFocus
-                    placeholder="nama@ratis.id"
+                    placeholder="nama@lapaku.id"
                     value={email}
                     onChange={(event) => handleEmailChange(event.target.value)}
                     aria-invalid={Boolean(fieldErrors.email)}

@@ -2,7 +2,6 @@
 import {
   Boxes,
   History,
-  House,
   LayoutDashboard,
   ShoppingBag,
   Store,
@@ -11,6 +10,7 @@ import {
 } from 'lucide-react'
 import { useQuery } from '@tanstack/react-query'
 import { shopsApi } from '../../lib/api/services'
+import { BrandWordmark } from '../BrandLogo'
 
 type AdminSidebarProps = {
   open: boolean
@@ -43,16 +43,13 @@ function SidebarContent({
           drawer ? 'pr-14' : ''
         }`}
       >
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
-          <House className="size-5" />
-        </div>
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 text-lg font-extrabold leading-none tracking-tight text-ink">
-            Ratis
+          <div className="flex items-center gap-2">
+            <BrandWordmark className="h-8 w-auto shrink-0" />
             <span className="rounded bg-primary-soft px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">
               Admin
             </span>
-          </p>
+          </div>
           <p className="mt-1.5 truncate text-[10px] font-medium text-muted">
             Portal Pengawasan &amp; Kurasi UMKM
           </p>

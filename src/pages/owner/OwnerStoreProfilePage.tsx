@@ -1,10 +1,11 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
   ArrowUpRight,
   BadgeCheck,
   Building2,
   Cake,
+  Camera,
   Check,
   Clock3,
   CookingPot,
@@ -14,6 +15,7 @@ import {
   FileText,
   Landmark,
   LifeBuoy,
+  Loader2,
   Lock,
   Mail,
   MapPin,
@@ -37,8 +39,10 @@ import {
 import StoreProfileCoverArt from '../../components/owner/StoreProfileCoverArt'
 import {
   getOwnerSession,
+  uploadOwnerShopPhoto,
   type OwnerStoreStatus,
 } from '../../lib/owner-auth'
+import { ownerApi } from '../../lib/api/services'
 import { ownerStatusMeta } from '../../lib/owner-dashboard-data'
 import {
    fetchOwnerStoreProfile,
@@ -139,63 +143,36 @@ function CardHeader({
   )
 }
 
-function StoreMapEmbed({ mapUrl, coordinates }: { mapUrl: string; coordinates: string }) {
+function StoreMapEmbed({
+  embedUrl,
+  mapUrl,
+  coordinates,
+}: {
+  embedUrl: string
+  mapUrl: string
+  coordinates: string
+}) {
   return (
     <div className="relative mt-2.5 overflow-hidden rounded-xl border border-line">
-      <div className="relative h-[158px] bg-[#eaf2e6]">
-        <svg
-          viewBox="0 0 620 180"
-          preserveAspectRatio="xMidYMid slice"
-          className="absolute inset-0 h-full w-full"
-          aria-hidden
-        >
-          <rect width="620" height="180" fill="#eef3ea" />
-          <rect x="24" y="20" width="120" height="52" rx="7" fill="#dce8dc" />
-          <rect x="470" y="16" width="132" height="62" rx="7" fill="#d8e8d2" />
-          <rect x="170" y="112" width="120" height="58" rx="7" fill="#e5ead8" />
-          <rect x="356" y="104" width="96" height="66" rx="7" fill="#dce8dc" />
-          <path
-            d="M0 128 C100 112 180 150 280 132 S470 104 620 118 L620 180 L0 180 Z"
-            fill="#e6dccb"
-            opacity="0.75"
-          />
-          <path d="M-10 78 H630" stroke="#ffffff" strokeWidth="11" />
-          <path d="M140 -10 V190" stroke="#ffffff" strokeWidth="11" />
-          <path d="M420 -10 V190" stroke="#ffffff" strokeWidth="9" />
-          <path d="M-10 18 H630" stroke="#f8faf7" strokeWidth="5" />
-          <path d="M300 -10 L380 190" stroke="#f8faf7" strokeWidth="6" />
-          <path
-            d="M140 78 H300 L380 118 H420"
-            stroke="#0b3b34"
-            strokeWidth="2.5"
-            strokeDasharray="5 5"
-            opacity="0.45"
-            fill="none"
-          />
-          <text x="44" y="50" fontSize="8" fontWeight="600" fill="#7f9475">
-            Kramat Pela
-          </text>
-          <text x="478" y="46" fontSize="8" fontWeight="600" fill="#7f9475">
-            Kebayoran
-          </text>
-          <text x="182" y="142" fontSize="8" fontWeight="600" fill="#7f9475">
-            Gandaria
-          </text>
-        </svg>
+      <div className="relative h-[190px] bg-[#eaf2e6]">
+        <iframe
+          title="Peta lokasi dapur & pengiriman"
+          src={embedUrl}
+          className="absolute inset-0 h-full w-full border-0"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
 
-        <span className="absolute left-1/2 top-[43%] flex size-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-[3px] border-white bg-primary text-white shadow-lg">
-          <MapPin className="size-4" />
-        </span>
-
-        <div className="absolute inset-x-2 bottom-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur">
+        <div className="pointer-events-none absolute inset-x-2 bottom-2 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/95 px-2.5 py-1.5 shadow-sm backdrop-blur">
           <span className="text-[8.5px] font-medium text-slate-500">
-            Koordinat: {coordinates}
+            {coordinates ? `Koordinat: ${coordinates}` : 'Lokasi dapur produksi'}
           </span>
           <a
             href={mapUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[8.5px] font-bold text-primary transition hover:text-primary-hover"
+            className="pointer-events-auto inline-flex items-center gap-1 text-[8.5px] font-bold text-primary transition hover:text-primary-hover"
           >
             Buka Google Maps
             <ExternalLink className="size-2.5" />
@@ -264,6 +241,8 @@ export default function OwnerStoreProfilePage() {
   })
 
   const [profile, setProfile] = useState(() => getOwnerStoreProfile(session?.storeName))
+  const coverInputRef = useRef<HTMLInputElement>(null)
+  const [uploadingCover, setUploadingCover] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -300,10 +279,43 @@ export default function OwnerStoreProfilePage() {
 
   async function handleCopySlug() {
     try {
-      await navigator.clipboard.writeText(`lapaku.id/toko/${slug}`)
+      await navigator.clipboard.writeText(`lapaku.vercel.app/toko/${slug}`)
       showToast('Tautan storefront toko disalin ke papan klip.')
     } catch {
       showToast('Gagal menyalin otomatis. Salin tautan dari alamat halaman.', 'info')
+    }
+  }
+
+  async function handleCoverChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+      showToast('Format foto sampul harus JPG, PNG, atau WebP.', 'danger')
+      return
+    }
+    if (file.size > 2 * 1024 * 1024) {
+      showToast('Ukuran foto sampul melebihi 2 MB. Kompres terlebih dahulu.', 'danger')
+      return
+    }
+
+    setUploadingCover(true)
+    try {
+      const photoUrl = await uploadOwnerShopPhoto(file)
+      await ownerApi.updateShopPhoto(photoUrl)
+      setProfile((current) => ({ ...current, photoUrl }))
+      fetchOwnerStoreProfile().then(setProfile).catch(() => {})
+      showToast('Foto sampul toko berhasil diperbarui.')
+    } catch (error: any) {
+      showToast(
+        error?.response?.data?.message ||
+          error?.message ||
+          'Gagal mengunggah foto sampul.',
+        'danger',
+      )
+    } finally {
+      setUploadingCover(false)
     }
   }
 
@@ -361,6 +373,21 @@ export default function OwnerStoreProfilePage() {
             </span>
             <button
               type="button"
+              onClick={() => coverInputRef.current?.click()}
+              disabled={uploadingCover}
+              aria-label="Unggah foto sampul toko"
+              title="Unggah foto sampul toko"
+              className="inline-flex items-center gap-1 rounded-lg border border-white/25 bg-black/25 px-2 py-1 text-[9px] font-semibold text-white backdrop-blur-sm transition hover:bg-black/40 disabled:cursor-not-allowed disabled:opacity-70"
+            >
+              {uploadingCover ? (
+                <Loader2 className="size-3.5 animate-spin" />
+              ) : (
+                <Camera className="size-3.5" />
+              )}
+              {uploadingCover ? 'Mengunggah...' : profile.photoUrl ? 'Ganti Sampul' : 'Unggah Sampul'}
+            </button>
+            <button
+              type="button"
               onClick={handleCopySlug}
               aria-label="Bagikan tautan toko"
               title="Bagikan tautan toko"
@@ -369,6 +396,13 @@ export default function OwnerStoreProfilePage() {
               <Share2 className="size-3.5" />
             </button>
           </div>
+          <input
+            ref={coverInputRef}
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            className="hidden"
+            onChange={handleCoverChange}
+          />
         </div>
 
         <div className="px-4 pb-4 sm:px-5">
@@ -404,7 +438,7 @@ export default function OwnerStoreProfilePage() {
                     onClick={handleCopySlug}
                     className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-line bg-white px-2 py-1 text-[8.5px] font-medium text-slate-500 transition hover:text-primary"
                   >
-                    <span className="truncate">lapaku.id/toko/{slug}</span>
+                    <span className="truncate">lapaku.vercel.app/toko/{slug}</span>
                     <Copy className="size-2.5 shrink-0" />
                   </button>
                 </div>
@@ -555,7 +589,7 @@ export default function OwnerStoreProfilePage() {
                 Slogan &amp; Keunikan Merek
               </p>
               <p className="mt-1 text-[11px] font-semibold italic leading-relaxed text-ink">
-                {profile.tagline}
+                {profile.description || profile.tagline || '-'}
               </p>
             </div>
 
@@ -647,7 +681,11 @@ export default function OwnerStoreProfilePage() {
               </p>
             </div>
 
-            <StoreMapEmbed mapUrl={profile.mapUrl} coordinates={profile.coordinates} />
+            <StoreMapEmbed
+              embedUrl={profile.mapEmbedUrl}
+              mapUrl={profile.mapUrl}
+              coordinates={profile.coordinates}
+            />
 
             <div className="mt-3">
               <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-slate-400">

@@ -34,7 +34,7 @@ export default function AdminLayout() {
   if (!session) return <Navigate to="/admin/login" replace />
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="admin-theme min-h-screen bg-[#FAF7F1]">
       <AdminSidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
       <div className="lg:pl-[264px]">
         <AdminTopbar

@@ -901,7 +901,7 @@ export default function AdminUserManagementPage() {
                   type="checkbox"
                   checked={confirmed}
                   onChange={(event) => setConfirmed(event.target.checked)}
-                  className="mt-0.5 size-3.5 shrink-0 cursor-pointer accent-[#0f766e]"
+                  className="mt-0.5 size-3.5 shrink-0 cursor-pointer accent-[#0b3b34]"
                 />
                 <span className="text-[9px] leading-relaxed text-slate-600">
                   Saya yakin menonaktifkan akun ini dan memahami dampaknya terhadap pengguna.

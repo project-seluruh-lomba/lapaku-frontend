@@ -731,7 +731,7 @@ export default function AdminMonitoringOrderPage() {
                         aria-selected={isSelected}
                         className={`cursor-pointer transition focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 ${
                           isSelected
-                            ? 'bg-primary-soft/25 shadow-[inset_2px_0_0_0_#0f766e]'
+                            ? 'bg-primary-soft/25 shadow-[inset_2px_0_0_0_#0b3b34]'
                             : 'hover:bg-slate-50/70'
                         }`}
                       >
