@@ -113,7 +113,7 @@ export default function CustomerLoginPage() {
       ]}
     >
       <div className="flex items-center justify-between gap-4">
-        <BrandWordmark className="h-11 w-auto shrink-0 sm:h-12" />
+        <BrandWordmark className="h-10 w-auto shrink-0" />
         <p className="text-sm text-[#5E554A]">
           Belum punya akun?{' '}
           <Link
