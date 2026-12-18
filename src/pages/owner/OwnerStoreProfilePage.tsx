@@ -589,7 +589,7 @@ export default function OwnerStoreProfilePage() {
                 Slogan &amp; Keunikan Merek
               </p>
               <p className="mt-1 text-[11px] font-semibold italic leading-relaxed text-ink">
-                {profile.description || profile.tagline || '-'}
+                {profile.tagline || '-'}
               </p>
             </div>
 

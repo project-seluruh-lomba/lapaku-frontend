@@ -34,7 +34,7 @@ export function mapShopToStoreProfile(shop: any, fallbackName?: string): StorePr
   const mapQuery = address || coords || 'Indonesia'
   return {
     ...base,
-    name, slug: shop?.slug ?? toSlug(name), category: pd.category ?? base.category, tagline: pd.tagline || shop?.description || '-', description: shop?.description ?? '', photoUrl: typeof shop?.photoUrl === 'string' && shop.photoUrl.startsWith('http') ? shop.photoUrl : null,
+    name, slug: shop?.slug ?? toSlug(name), category: pd.category ?? base.category, tagline: pd.tagline || '-', description: shop?.description ?? '', photoUrl: typeof shop?.photoUrl === 'string' && shop.photoUrl.startsWith('http') ? shop.photoUrl : null,
     registeredAt: shop?.createdAt ? new Date(shop.createdAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '-',
     updatedAt: shop?.updatedAt ? new Date(shop.updatedAt).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}) : '-',
     whatsapp: pd.whatsapp ?? shop?.phone ?? '-', email: shop?.email ?? '-', address: shop?.address ?? '-', addressNote: shop?.addressNote ?? pd.addressNote ?? '',
