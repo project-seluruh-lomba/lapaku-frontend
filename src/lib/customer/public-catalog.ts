@@ -34,6 +34,8 @@ type PublicProductLike = {
   effectivePrice?: number | null;
   ratingAvg?: number | null;
   ratingCount?: number | null;
+  imageUrl?: string | null;
+  images?: string[] | null;
   category?: { id: string; name: string; slug: string } | null;
 };
 
@@ -41,7 +43,11 @@ function toDemoProduct(
   product: PublicProductLike,
   shop: { id: string; name: string; slug: string },
 ): DemoProduct {
-  const image = placeholderImage(product.id);
+  const uploaded = [
+    ...(product.imageUrl ? [product.imageUrl] : []),
+    ...(Array.isArray(product.images) ? product.images : []),
+  ].filter((url): url is string => typeof url === 'string' && url.length > 0);
+  const image = uploaded[0] ?? placeholderImage(product.id);
   return {
     id: product.id,
     shopId: shop.id,
@@ -61,11 +67,14 @@ function toDemoProduct(
     soldCount: product.sold ?? 0,
     ratingDistribution: [0, 0, 0, 0, 0],
     image,
-    gallery: [
-      image,
-      placeholderImage(`${product.id}-b`),
-      placeholderImage(`${product.id}-c`),
-    ],
+    gallery:
+      uploaded.length > 0
+        ? uploaded
+        : [
+            image,
+            placeholderImage(`${product.id}-b`),
+            placeholderImage(`${product.id}-c`),
+          ],
     description: product.description ?? '',
   };
 }

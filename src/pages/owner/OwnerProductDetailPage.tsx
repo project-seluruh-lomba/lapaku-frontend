@@ -379,12 +379,20 @@ export default function OwnerProductDetailPage() {
             <div className="grid gap-5 lg:grid-cols-[240px_minmax(0,1fr)]">
               <div>
                 <div className="relative aspect-square overflow-hidden rounded-xl border border-line bg-gradient-to-br from-[#f7e8d2] via-[#eed7b7] to-[#dcc09b]">
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a5a2b]">
-                    <span className="text-[34px] font-extrabold tracking-tight text-[#7a4a1d]/70">
-                      {getInitials(product.name)}
-                    </span>
-                    <ImageIcon className="size-4 opacity-60" />
-                  </div>
+                  {product.imageUrl ? (
+                    <img
+                      src={product.imageUrl}
+                      alt={`Foto utama ${product.name}`}
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a5a2b]">
+                      <span className="text-[34px] font-extrabold tracking-tight text-[#7a4a1d]/70">
+                        {getInitials(product.name)}
+                      </span>
+                      <ImageIcon className="size-4 opacity-60" />
+                    </div>
+                  )}
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-semibold text-ink shadow-sm">
                     Foto Utama
                   </span>
@@ -393,18 +401,23 @@ export default function OwnerProductDetailPage() {
                   </span>
                 </div>
                 <div className="mt-2.5 flex items-center gap-2">
-                  {[0, 1].map((index) => (
+                  {(product.images ?? []).slice(0, 3).map((source, index) => (
                     <span
-                      key={index}
-                      className="flex size-16 items-center justify-center rounded-lg border border-line bg-gradient-to-br from-[#f7e8d2] to-[#e6cba8] text-[10px] font-bold text-[#8a5a2b]"
+                      key={`${source.slice(0, 24)}-${index}`}
+                      className="flex size-16 items-center justify-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-[#f7e8d2] to-[#e6cba8] text-[10px] font-bold text-[#8a5a2b]"
                     >
-                      {getInitials(product.name).slice(0, 1)}
-                      {index + 1}
+                      <img
+                        src={source}
+                        alt={`Foto tambahan ${index + 1}`}
+                        className="size-full object-cover"
+                      />
                     </span>
                   ))}
-                  <span className="flex size-16 items-center justify-center rounded-lg border border-dashed border-[#e6dccb] bg-[#faf7f1] text-slate-400">
-                    <ImageIcon className="size-4" />
-                  </span>
+                  {1 + (product.images?.length ?? 0) < 3 && (
+                    <span className="flex size-16 items-center justify-center rounded-lg border border-dashed border-[#e6dccb] bg-[#faf7f1] text-slate-400">
+                      <ImageIcon className="size-4" />
+                    </span>
+                  )}
                 </div>
               </div>
 

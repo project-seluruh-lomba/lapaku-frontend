@@ -54,6 +54,7 @@ export type PublicShopProduct = {
   sold?: number;
   category?: { id: string; name: string; slug: string } | null;
   imageUrl?: string | null;
+  images?: string[] | null;
   originalPrice?: number | null;
   discountPercent?: number | null;
   /** Batas akhir Flash Sale (ISO); null/kosong = tanpa batas waktu. */
@@ -94,6 +95,8 @@ export type PublicProduct = {
   sold?: number;
   stockUnit: string;
   minStock: number;
+  imageUrl?: string | null;
+  images?: string[] | null;
   /** Persen diskon Flash Sale dari server (P20); null = tidak flash sale. `price` tetap harga normal. */
   discountPercent?: number | null;
   /** Batas akhir Flash Sale (ISO); null/kosong = tanpa batas waktu. */

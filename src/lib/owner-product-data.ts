@@ -8,6 +8,8 @@ export type OwnerProduct = {
   etalase: ProductEtalaseStatus; description?: string; favorite?: boolean; seasonal?: boolean; isActive?: boolean;
   /** Diskon Flash Sale persen (P20); `price` adalah harga normal, harga jual efektif dihitung server. */
   discountPercent?: number | null; flashSaleEndsAt?: string | null;
+  /** Foto produk: gambar utama + galeri tambahan (URL Cloudinary). */
+  imageUrl?: string | null; images?: string[];
 }
 export const productCategories = ['Makanan', 'Kerajinan'] as const
 export const stockAdjustReasons = ['Restock produksi', 'Koreksi stok opname', 'Produk rusak / kedaluwarsa', 'Pesanan offline', 'Retur pelanggan'] as const
@@ -23,6 +25,7 @@ function normalizeProduct(p: any): OwnerProduct {
     etalase: (p.etalase ?? p.etalaseStatus ?? 'aktif') as ProductEtalaseStatus, description: p.description ?? undefined,
     favorite: !!p.favorite, seasonal: !!p.seasonal, isActive: p.isActive !== false,
     discountPercent: p.discountPercent ?? null, flashSaleEndsAt: p.flashSaleEndsAt ?? null,
+    imageUrl: p.imageUrl ?? null, images: Array.isArray(p.images) ? p.images : [],
   }
 }
 

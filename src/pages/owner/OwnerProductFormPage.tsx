@@ -18,7 +18,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
-import { getOwnerSession } from '../../lib/owner-auth'
+import { getOwnerSession, uploadOwnerShopPhoto } from '../../lib/owner-auth'
 import { addOwnerProduct, type OwnerProduct } from '../../lib/owner-product-data'
 import { useOwnerProductCategories } from '../../lib/owner-categories'
 import { ownerApi } from '../../lib/api/services'
@@ -151,6 +151,8 @@ export default function OwnerProductFormPage() {
   const [featured, setFeatured] = useState(false)
   const [photo, setPhoto] = useState<string | null>(null)
   const [extraPhotos, setExtraPhotos] = useState<string[]>([])
+  const [photoUploading, setPhotoUploading] = useState(false)
+  const [photoError, setPhotoError] = useState<string | null>(null)
   const [errors, setErrors] = useState<FormErrors>({})
   const [lastSaved] = useState(formatClock)
 
@@ -192,13 +194,27 @@ export default function OwnerProductFormPage() {
     return <Navigate to="/pemilikUMKM-login" replace />
   }
 
-  function readPhoto(event: ChangeEvent<HTMLInputElement>, onLoad: (value: string) => void) {
+  async function uploadPhoto(
+    event: ChangeEvent<HTMLInputElement>,
+    onUploaded: (url: string) => void,
+  ) {
     const file = event.target.files?.[0]
-    if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => onLoad(String(reader.result))
-    reader.readAsDataURL(file)
     event.target.value = ''
+    if (!file) return
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setPhotoError('Format foto harus JPG, PNG, atau WebP.')
+      return
+    }
+    setPhotoUploading(true)
+    setPhotoError(null)
+    try {
+      const url = await uploadOwnerShopPhoto(file)
+      onUploaded(url)
+    } catch (error: any) {
+      setPhotoError(error?.message || 'Gagal mengunggah foto produk.')
+    } finally {
+      setPhotoUploading(false)
+    }
   }
 
   function validate(publish: boolean) {
@@ -250,6 +266,7 @@ export default function OwnerProductFormPage() {
         stock: stockNumber,
         stockUnit, minStock: minStockNumber, detail: `per ${stockUnit}`, description: description.trim() || undefined,
         etalase: publish && active ? 'aktif' : 'nonaktif', favorite: featured,
+        imageUrl: photo ?? undefined, images: extraPhotos,
       }
       const res: any = await ownerApi.createProduct(payload)
       const saved = res?.data ?? res
@@ -637,7 +654,7 @@ export default function OwnerProductFormPage() {
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   className="hidden"
-                  onChange={(event) => readPhoto(event, (value) => setPhoto(value))}
+                  onChange={(event) => uploadPhoto(event, (value) => setPhoto(value))}
                 />
                 <input
                   ref={extraInputRef}
@@ -645,7 +662,7 @@ export default function OwnerProductFormPage() {
                   accept="image/png,image/jpeg,image/webp"
                   className="hidden"
                   onChange={(event) =>
-                    readPhoto(event, (value) =>
+                    uploadPhoto(event, (value) =>
                       setExtraPhotos((current) =>
                         current.length >= maxPhotos - 1 ? current : [...current, value],
                       ),
@@ -753,6 +770,15 @@ export default function OwnerProductFormPage() {
                     </span>
                   </button>
                 </div>
+
+                {photoUploading && (
+                  <p className="mt-2 text-[10px] font-semibold text-primary">
+                    Mengunggah foto ke server…
+                  </p>
+                )}
+                {photoError && (
+                  <p className="mt-2 text-[10px] font-semibold text-red-600">{photoError}</p>
+                )}
 
                 <div className="mt-4 space-y-1.5 text-[10px] text-slate-500">
                   <p className="flex items-center gap-1.5">
