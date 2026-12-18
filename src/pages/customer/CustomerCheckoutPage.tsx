@@ -331,8 +331,12 @@ export default function CustomerCheckoutPage() {
             paymentMethod: serverPaymentMethod,
           });
         } catch (error) {
+          // Pakai pesan ramah dari interceptor API (userMessage) — message
+          // bawaan axios hanya "Request failed with status code 500".
+          const serverMessage = (error as { userMessage?: string })?.userMessage;
           const message =
-            error instanceof Error ? error.message : 'Gagal membuat pesanan. Coba lagi.';
+            serverMessage ||
+            (error instanceof Error ? error.message : 'Gagal membuat pesanan. Coba lagi.');
           setCheckoutError(
             created.length > 0
               ? `Pesanan ${created.map((order) => order.code).join(', ')} berhasil dibuat, tetapi pesanan ${group.shopName} gagal: ${message} Muat ulang halaman sebelum mencoba lagi agar tidak terjadi pesanan ganda.`
