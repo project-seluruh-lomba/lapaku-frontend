@@ -89,7 +89,10 @@ export const shops: DemoShop[] = [
   },
 ];
 
-const img = (seed: string) => `https://picsum.photos/seed/${seed}/700/700`;
+// Tanpa foto contoh acak: data demo lama tidak lagi memuat URL foto acak
+// (foto jalanan & lain-lain yang tidak relevan dengan produk). Komponen
+// menampilkan placeholder netral bila URL kosong.
+const img = (_seed: string) => '';
 
 export const products: DemoProduct[] = [
   {

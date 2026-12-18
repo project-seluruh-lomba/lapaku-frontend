@@ -117,9 +117,23 @@ export type RegisterOwnerInput = {
   otpCode: string
 }
 
-/** Unggah foto usaha langsung ke Cloudinary (signed upload); mengembalikan secure_url. */
-export async function uploadOwnerShopPhoto(file: File): Promise<string> {
-  const sign = await authApi.signOwnerShopPhoto()
+const MAX_OWNER_PHOTO_BYTES = 2 * 1024 * 1024
+
+function ownerPhotoError(error: any, fallback: string): string {
+  const message = error?.response?.data?.message || error?.userMessage || error?.message
+  if (typeof message === 'string' && message.trim()) return message
+  if (Array.isArray(message) && message.length) return message.join(' ')
+  return fallback
+}
+
+async function uploadFileToCloudinary(
+  file: File,
+  sign: { cloudName: string; apiKey: string; timestamp: number; signature: string; folder: string },
+  label: string,
+): Promise<string> {
+  if (file.size > MAX_OWNER_PHOTO_BYTES) {
+    throw new Error(`Ukuran ${label} maksimal 2 MB. Pilih foto yang lebih kecil.`)
+  }
   const form = new FormData()
   form.append('file', file)
   form.append('api_key', sign.apiKey)
@@ -134,16 +148,52 @@ export async function uploadOwnerShopPhoto(file: File): Promise<string> {
       { method: 'POST', body: form },
     )
   } catch {
-    throw new Error('Gagal mengunggah foto usaha. Periksa koneksi lalu coba lagi.')
+    throw new Error(`Gagal mengunggah ${label}. Periksa koneksi lalu coba lagi.`)
   }
   const payload = (await response.json().catch(() => null)) as {
     secure_url?: string
     error?: { message?: string }
   } | null
   if (!response.ok || !payload?.secure_url) {
-    throw new Error(payload?.error?.message || 'Gagal mengunggah foto usaha ke Cloudinary.')
+    throw new Error(payload?.error?.message || `Gagal mengunggah ${label} ke Cloudinary.`)
   }
   return payload.secure_url
+}
+
+/** Unggah foto usaha langsung ke Cloudinary (signed upload); mengembalikan secure_url. */
+export async function uploadOwnerShopPhoto(file: File): Promise<string> {
+  let sign
+  try {
+    sign = await authApi.signOwnerShopPhoto()
+  } catch (error: any) {
+    throw new Error(ownerPhotoError(error, 'Gagal menyiapkan unggahan foto usaha. Coba lagi.'))
+  }
+  return uploadFileToCloudinary(file, sign, 'foto usaha')
+}
+
+/**
+ * Unggah foto produk langsung ke Cloudinary (folder ratis/products lewat
+ * endpoint owner). Bila backend lama belum punya endpoint itu (404),
+ * mundur ke penanda foto toko lama agar form tetap bisa menyimpan foto.
+ */
+export async function uploadOwnerProductPhoto(file: File): Promise<string> {
+  try {
+    const sign = await ownerApi.signProductPhoto()
+    return await uploadFileToCloudinary(file, sign, 'foto produk')
+  } catch (productError: any) {
+    const status = productError?.response?.status ?? productError?.statusCode
+    if (status !== 404) {
+      throw new Error(ownerPhotoError(productError, 'Gagal menyiapkan unggahan foto produk. Coba lagi.'))
+    }
+    try {
+      const sign = await authApi.signOwnerShopPhoto()
+      return await uploadFileToCloudinary(file, sign, 'foto produk')
+    } catch (fallbackError: any) {
+      throw new Error(
+        ownerPhotoError(fallbackError, 'Gagal menyiapkan unggahan foto produk. Coba lagi.'),
+      )
+    }
+  }
 }
 
 export type OwnerRegisterOtpResult = {

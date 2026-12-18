@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BadgeCheck, Loader2, Star, Store, Tag, TicketPercent } from 'lucide-react';
+import { BadgeCheck, ImageOff, Loader2, Star, Store, Tag, TicketPercent } from 'lucide-react';
 import type { DemoCategory, DemoProduct, DemoShop } from '../../lib/customer/demo-data';
 import { addCustomerToCart } from '../../lib/customer/cart';
 
@@ -145,35 +145,50 @@ function formatSoldCount(count: number) {
   return count.toLocaleString('id-ID');
 }
 
+/**
+ * Foto produk/toko. Tanpa URL (atau URL gagal dimuat) tampilkan placeholder
+ * netral "Foto belum tersedia" — TIDAK PERNAH foto acak dari layanan luar,
+ * agar foto jalanan/orang lain tidak muncul menggantikan foto produk asli.
+ * Prop `seed` dipertahankan untuk kompatibilitas pemanggil lama, tidak dipakai.
+ */
 export function ProductImage({
   src,
   alt,
-  seed,
+  seed: _seed,
   className,
 }: {
-  src: string;
+  src?: string | null;
   alt: string;
-  seed: string;
+  seed?: string;
   className?: string;
 }) {
-  const [current, setCurrent] = useState(src);
+  // Ingat URL yang gagal dimuat; URL lain (mis. thumbnail galeri diklik)
+  // tidak ikut dianggap gagal tanpa perlu sinkronisasi effect.
+  const [failedUrl, setFailedUrl] = useState('');
+  const failed = Boolean(src) && failedUrl === src;
 
-  // Sinkronkan saat `src` berganti (mis. thumbnail galeri diklik) — tanpa ini
-  // state awal terus dipakai dan gambar tidak pernah berubah.
-  useEffect(() => {
-    setCurrent(src);
-  }, [src]);
+  if (!src || failed) {
+    return (
+      <span
+        role="img"
+        aria-label={alt ? `Foto belum tersedia: ${alt}` : 'Foto belum tersedia'}
+        className={`flex items-center justify-center bg-[#F6F1E7] text-[#9AA79D] ${className ?? ''}`}
+      >
+        <span className="flex flex-col items-center gap-1 px-2 text-center">
+          <ImageOff className="size-6 shrink-0" aria-hidden="true" />
+          <span className="text-[10px] leading-tight font-semibold">Foto belum tersedia</span>
+        </span>
+      </span>
+    );
+  }
 
   return (
     <img
-      src={current}
+      src={src}
       alt={alt}
       loading="lazy"
       className={className}
-      onError={() => {
-        const fallback = `https://picsum.photos/seed/${seed}/700/700`;
-        if (current !== fallback) setCurrent(fallback);
-      }}
+      onError={() => setFailedUrl(src)}
     />
   );
 }

@@ -68,9 +68,13 @@ export const ownerApi = {
     api.patch<any>('/owner/shop/photo', { photoUrl }).then((r) => r.data),
   resubmitShop: (body: any) => api.post<any>('/owner/shop/resubmit', body).then((r) => r.data),
 
+  signProductPhoto: () =>
+    api.post<CloudinarySign>('/owner/products/photo/sign').then((r) => r.data),
   products: (params?: any) => api.get<any>('/owner/products', { params }).then((r) => r.data),
   categories: () => api.get<any>('/owner/categories').then((r) => r.data),
   productDetail: (id: string) => api.get<any>(`/owner/products/${id}`).then((r) => r.data),
+  stockMovements: (id: string, params?: any) =>
+    api.get<any>(`/owner/products/${id}/stock-movements`, { params }).then((r) => r.data),
   createProduct: (body: any) => api.post<any>('/owner/products', body).then((r) => r.data),
   updateProduct: (id: string, body: any) => api.patch<any>(`/owner/products/${id}`, body).then((r) => r.data),
   adjustProductStock: (id: string, body: any) => api.patch<any>(`/owner/products/${id}/stock`, body).then((r) => r.data),

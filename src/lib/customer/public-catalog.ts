@@ -12,13 +12,12 @@ import type { DemoCategory, DemoProduct, DemoShop } from './demo-data';
  * `DemoProduct`/`DemoShop`/`DemoCategory` yang sudah dipakai komponen
  * customer (`ProductCard`, halaman detail, keranjang, checkout).
  *
- * Backend tidak menyimpan foto produk — foto diisi placeholder
- * deterministik supaya komponen lama tetap aman. Harga (termasuk diskon
- * Flash Sale P20), rating/ulasan agregat (P18), stok, dan satuan selalu
- * berasal dari backend.
+ * Foto produk memakai URL Cloudinary asli dari backend (`imageUrl`/`images`).
+ * Produk tanpa foto memakai string kosong — komponen customer menampilkan
+ * placeholder netral "Foto belum tersedia", bukan foto acak layanan luar.
+ * Harga (termasuk diskon Flash Sale P20), rating/ulasan agregat (P18), stok,
+ * dan satuan selalu berasal dari backend.
  */
-
-const placeholderImage = (seed: string) => `https://picsum.photos/seed/${seed}/700/700`;
 
 type PublicProductLike = {
   id: string;
@@ -47,7 +46,7 @@ function toDemoProduct(
     ...(product.imageUrl ? [product.imageUrl] : []),
     ...(Array.isArray(product.images) ? product.images : []),
   ].filter((url): url is string => typeof url === 'string' && url.length > 0);
-  const image = uploaded[0] ?? placeholderImage(product.id);
+  const image = uploaded[0] ?? '';
   return {
     id: product.id,
     shopId: shop.id,
@@ -67,14 +66,8 @@ function toDemoProduct(
     soldCount: product.sold ?? 0,
     ratingDistribution: [0, 0, 0, 0, 0],
     image,
-    gallery:
-      uploaded.length > 0
-        ? uploaded
-        : [
-            image,
-            placeholderImage(`${product.id}-b`),
-            placeholderImage(`${product.id}-c`),
-          ],
+    // Galeri hanya berisi foto asli unggahan pemilik — tanpa tambahan acak.
+    gallery: uploaded,
     description: product.description ?? '',
   };
 }
@@ -97,7 +90,7 @@ export function mapPublicShop(shop: PublicShop): DemoShop {
     slug: shop.slug,
     description: shop.description ?? '',
     productCount: shop.productCount,
-    image: shop.photoUrl ?? placeholderImage(shop.slug),
+    image: shop.photoUrl ?? '',
   };
 }
 

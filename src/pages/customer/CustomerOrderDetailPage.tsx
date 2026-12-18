@@ -154,7 +154,9 @@ export default function CustomerOrderDetailPage() {
           item.productId,
           item.quantity,
           item.name,
-          `https://picsum.photos/seed/${item.productId}/700/700`,
+          // Respons pesan ulang tidak membawa URL foto — toast keranjang
+          // menampilkan placeholder netral, bukan foto acak.
+          '',
           item.stock,
         );
         addedIds.push(item.productId);
@@ -506,8 +508,8 @@ export default function CustomerOrderDetailPage() {
                 return (
                   <li key={`${item.id}-${index}`} className="flex gap-3 py-4">
                     <ProductImage
-                      src={`https://picsum.photos/seed/${item.productId ?? item.id}/700/700`}
-                      alt=""
+                      src=""
+                      alt={item.name}
                       seed={item.productId ?? item.id}
                       className="h-16 w-16 shrink-0 rounded-lg object-cover ring-1 ring-[#E6DCCB] sm:h-20 sm:w-20"
                     />

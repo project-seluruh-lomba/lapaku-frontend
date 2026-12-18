@@ -320,8 +320,10 @@ export default function CustomerProductDetailPage() {
       ? reviewMeta.distribution
       : (product?.ratingDistribution ?? [0, 0, 0, 0, 0]);
   const totalDistribution = displayDistribution.reduce((sum, value) => sum + value, 0);
+  // Hanya foto asli unggahan pemilik (tanpa URL kosong/acak). Bila produk
+  // belum punya foto, galeri kosong dan area utama menampilkan placeholder.
   const gallery = product
-    ? [product.image, ...product.gallery.filter((src) => src !== product.image)]
+    ? [...new Set([product.image, ...product.gallery].filter((src) => Boolean(src)))]
     : [];
   const outOfStock = product ? product.stock === 0 : true;
   const flashSale = product ? getFlashSale(product) : undefined;
@@ -488,7 +490,7 @@ export default function CustomerProductDetailPage() {
           <div>
             <div className="relative overflow-hidden rounded-[24px] bg-[#F6F1E7] ring-1 ring-[#E6DCCB]">
               <ProductImage
-                src={gallery[galleryIndex]}
+                src={gallery[Math.min(galleryIndex, gallery.length - 1)] ?? ''}
                 alt={product.name}
                 seed={`${product.id}-${galleryIndex}`}
                 className="aspect-square w-full object-cover"
@@ -504,6 +506,7 @@ export default function CustomerProductDetailPage() {
                 )}
               </span>
             </div>
+            {gallery.length > 0 ? (
             <div className="mt-3 flex w-full gap-3">
               {gallery.map((src, index) => (
                 <button
@@ -520,6 +523,7 @@ export default function CustomerProductDetailPage() {
                 </button>
               ))}
             </div>
+            ) : null}
           </div>
 
           {/* Info produk */}

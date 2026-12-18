@@ -33,7 +33,7 @@ import {
   X,
 } from 'lucide-react'
 import StockAdjustModal from '../../components/owner/StockAdjustModal'
-import { getOwnerSession, uploadOwnerShopPhoto } from '../../lib/owner-auth'
+import { getOwnerSession, uploadOwnerProductPhoto } from '../../lib/owner-auth'
 import { ownerApi } from '../../lib/api/services'
 import {
   addOwnerProduct,
@@ -1326,28 +1326,49 @@ function ProductFormModal({
   const mainPhotoInputRef = useRef<HTMLInputElement>(null)
   const extraPhotoInputRef = useRef<HTMLInputElement>(null)
 
+  /**
+   * Unggah foto produk ke Cloudinary (bisa banyak berkas untuk galeri).
+   * Kegagalan ditampilkan dan memblokir simpan sampai diabaikan secara
+   * sadar, supaya foto tidak hilang diam-diam dari produk yang disimpan.
+   */
   async function uploadProductPhoto(
     event: ChangeEvent<HTMLInputElement>,
-    onUploaded: (url: string) => void,
+    mode: 'main' | 'extra',
   ) {
-    const file = event.target.files?.[0]
+    const files = Array.from(event.target.files ?? [])
     event.target.value = ''
-    if (!file) return
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-      setPhotoError('Format foto harus JPG, PNG, atau WebP.')
-      return
-    }
+    if (!files.length || uploadingPhoto) return
+    const slots = mode === 'main' ? 1 : Math.max(0, 4 - extraImages.length)
+    const queue = files.slice(0, Math.max(slots, 0))
+    if (!queue.length) return
+    const invalid = queue.filter(
+      (file) => !['image/png', 'image/jpeg', 'image/webp'].includes(file.type),
+    )
+    const valid = queue.filter((file) => !invalid.includes(file))
     setUploadingPhoto(true)
     setPhotoError(null)
-    try {
-      const url = await uploadOwnerShopPhoto(file)
-      onUploaded(url)
-    } catch (error: any) {
-      setPhotoError(error?.message || 'Gagal mengunggah foto produk.')
-    } finally {
-      setUploadingPhoto(false)
+    const failures: string[] = invalid.map(
+      (file) => `${file.name}: format harus JPG, PNG, atau WebP.`,
+    )
+    for (const file of valid) {
+      try {
+        const url = await uploadOwnerProductPhoto(file)
+        if (mode === 'main') {
+          setImageUrl(url)
+        } else {
+          setExtraImages((current) => (current.length >= 4 ? current : [...current, url]))
+        }
+      } catch (error: any) {
+        failures.push(
+          `${file.name}: ${error?.message || 'Gagal mengunggah foto produk ke Cloudinary.'}`,
+        )
+      }
     }
+    if (failures.length) setPhotoError(failures.join(' '))
+    setUploadingPhoto(false)
   }
+
+  const photoBlocked = uploadingPhoto || Boolean(photoError)
 
   function update(field: keyof ProductFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
@@ -1356,6 +1377,7 @@ function ProductFormModal({
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (photoBlocked) return
     const nextErrors: ProductFormErrors = {}
     const name = values.name.trim()
     const price = Number(values.price)
@@ -1465,7 +1487,7 @@ function ProductFormModal({
                   className="flex size-20 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#e6dccb] bg-[#faf7f1] text-slate-500 transition hover:border-primary/40"
                 >
                   <Plus className="size-4" />
-                  <span className="text-[9px] font-semibold">Tambah</span>
+                  <span className="text-[9px] font-semibold">Tambah (bisa banyak)</span>
                 </button>
               )}
             </div>
@@ -1483,26 +1505,37 @@ function ProductFormModal({
               type="file"
               accept="image/png,image/jpeg,image/webp"
               className="hidden"
-              onChange={(event) => uploadProductPhoto(event, setImageUrl)}
+              onChange={(event) => uploadProductPhoto(event, 'main')}
             />
             <input
               ref={extraPhotoInputRef}
               type="file"
               accept="image/png,image/jpeg,image/webp"
+              multiple
               className="hidden"
-              onChange={(event) =>
-                uploadProductPhoto(event, (url) =>
-                  setExtraImages((current) => (current.length >= 4 ? current : [...current, url])),
-                )
-              }
+              onChange={(event) => uploadProductPhoto(event, 'extra')}
             />
             {uploadingPhoto && (
               <p className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold text-primary">
                 <Loader2 className="size-3 animate-spin" />
-                Mengunggah foto…
+                Mengunggah foto ke Cloudinary…
               </p>
             )}
-            {photoError && <p className="mt-1.5 text-[10px] text-red-600">{photoError}</p>}
+            {photoError && (
+              <div className="mt-2 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3">
+                <p className="flex-1 text-[11px] leading-relaxed font-semibold text-red-700">
+                  Foto gagal diunggah dan BELUM tersimpan: {photoError} Coba unggah lagi —
+                  tombol simpan nonaktif agar foto tidak hilang diam-diam.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setPhotoError(null)}
+                  className="shrink-0 rounded-lg border border-red-200 bg-white px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100"
+                >
+                  Abaikan
+                </button>
+              </div>
+            )}
           </div>
 
           <label className="block">
@@ -1611,10 +1644,16 @@ function ProductFormModal({
           </button>
           <button
             type="submit"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[11.5px] font-semibold text-white transition hover:bg-primary-hover"
+            disabled={photoBlocked}
+            title={photoBlocked ? 'Selesaikan unggahan foto terlebih dahulu' : undefined}
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-[11.5px] font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Check className="size-4" />
-            {product ? 'Simpan Perubahan' : 'Simpan Produk'}
+            {uploadingPhoto
+              ? 'Mengunggah Foto…'
+              : product
+                ? 'Simpan Perubahan'
+                : 'Simpan Produk'}
           </button>
         </div>
       </form>

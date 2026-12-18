@@ -50,6 +50,7 @@ type StorefrontProduct = {
   stock: number
   minStock: number
   unit: string
+  imageUrl?: string | null
 }
 
 type StorefrontSettings = {
@@ -301,18 +302,32 @@ function StorefrontProductCard({ product }: { product: StorefrontProduct }) {
           isOutOfStock ? 'opacity-65' : ''
         }`}
       >
-        <span
-          aria-hidden
-          className={`absolute -right-7 -top-7 size-24 rounded-full ${visual.accentClassName}`}
-        />
-        <span
-          aria-hidden
-          className="absolute -bottom-8 -left-5 size-20 rounded-full bg-white/20"
-        />
-        <Icon
-          className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm"
-          strokeWidth={1.35}
-        />
+        {product.imageUrl ? (
+          <img
+            src={product.imageUrl}
+            alt={product.name}
+            className="absolute inset-0 size-full object-cover"
+            loading="lazy"
+            onError={(event) => {
+              event.currentTarget.style.display = 'none'
+            }}
+          />
+        ) : (
+          <>
+            <span
+              aria-hidden
+              className={`absolute -right-7 -top-7 size-24 rounded-full ${visual.accentClassName}`}
+            />
+            <span
+              aria-hidden
+              className="absolute -bottom-8 -left-5 size-20 rounded-full bg-white/20"
+            />
+            <Icon
+              className="absolute left-1/2 top-1/2 size-12 -translate-x-1/2 -translate-y-1/2 drop-shadow-sm"
+              strokeWidth={1.35}
+            />
+          </>
+        )}
         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
           {isOutOfStock ? (
             <span className="rounded bg-[#dc2626] px-1.5 py-0.5 text-[9px] font-bold text-white shadow-sm">
@@ -405,6 +420,7 @@ export default function OwnerStorefrontPreviewPage() {
                 stock: Number(product.stock ?? 0),
                 minStock: Number(product.minStock ?? 0),
                 unit: String(product.stockUnit ?? 'pcs'),
+                imageUrl: product.imageUrl ?? null,
               }))
             : [],
         )

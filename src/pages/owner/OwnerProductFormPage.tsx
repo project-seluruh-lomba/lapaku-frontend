@@ -18,7 +18,7 @@ import {
   Upload,
   X,
 } from 'lucide-react'
-import { getOwnerSession, uploadOwnerShopPhoto } from '../../lib/owner-auth'
+import { getOwnerSession, uploadOwnerProductPhoto } from '../../lib/owner-auth'
 import { addOwnerProduct, type OwnerProduct } from '../../lib/owner-product-data'
 import { useOwnerProductCategories } from '../../lib/owner-categories'
 import { ownerApi } from '../../lib/api/services'
@@ -194,28 +194,56 @@ export default function OwnerProductFormPage() {
     return <Navigate to="/pemilikUMKM-login" replace />
   }
 
+  /**
+   * Unggah foto ke Cloudinary. Mode 'extra' menerima banyak berkas sekaligus
+   * (mis. 3 foto mie) dan mengunggahnya berurutan; kegagalan satu berkas
+   * ditampilkan jelas dan MEMBLOKIR simpan sampai dicoba lagi/diabaikan —
+   * foto tidak boleh hilang diam-diam seperti sebelumnya.
+   */
   async function uploadPhoto(
     event: ChangeEvent<HTMLInputElement>,
-    onUploaded: (url: string) => void,
+    mode: 'main' | 'extra',
   ) {
-    const file = event.target.files?.[0]
+    const files = Array.from(event.target.files ?? [])
     event.target.value = ''
-    if (!file) return
-    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-      setPhotoError('Format foto harus JPG, PNG, atau WebP.')
-      return
-    }
+    if (!files.length || photoUploading) return
+    const slots =
+      mode === 'main'
+        ? 1
+        : Math.max(0, maxPhotos - 1 - extraPhotos.length)
+    const queue = files.slice(0, Math.max(slots, 0))
+    if (!queue.length) return
+    const invalid = queue.filter(
+      (file) => !['image/png', 'image/jpeg', 'image/webp'].includes(file.type),
+    )
+    const valid = queue.filter((file) => !invalid.includes(file))
     setPhotoUploading(true)
     setPhotoError(null)
-    try {
-      const url = await uploadOwnerShopPhoto(file)
-      onUploaded(url)
-    } catch (error: any) {
-      setPhotoError(error?.message || 'Gagal mengunggah foto produk.')
-    } finally {
-      setPhotoUploading(false)
+    const failures: string[] = invalid.map(
+      (file) => `${file.name}: format harus JPG, PNG, atau WebP.`,
+    )
+    for (const file of valid) {
+      try {
+        const url = await uploadOwnerProductPhoto(file)
+        if (mode === 'main') {
+          setPhoto(url)
+        } else {
+          setExtraPhotos((current) =>
+            current.length >= maxPhotos - 1 ? current : [...current, url],
+          )
+        }
+      } catch (error: any) {
+        failures.push(
+          `${file.name}: ${error?.message || 'Gagal mengunggah foto produk ke Cloudinary.'}`,
+        )
+      }
     }
+    if (failures.length) setPhotoError(failures.join(' '))
+    setPhotoUploading(false)
   }
+
+  /** Foto yang gagal diunggah belum tersimpan — tombol simpan nonaktif sampai error ini diabaikan secara sadar. */
+  const photoBlocked = photoUploading || Boolean(photoError)
 
   function validate(publish: boolean) {
     const nextErrors: FormErrors = {}
@@ -253,6 +281,7 @@ export default function OwnerProductFormPage() {
   }
 
   async function save(publish: boolean) {
+    if (photoBlocked) return
     if (!validate(publish)) return
     try {
       // Backend menyimpan harga normal + persen diskon Flash Sale (P20):
@@ -336,10 +365,12 @@ export default function OwnerProductFormPage() {
               </button>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
+                disabled={photoBlocked}
+                title={photoBlocked ? 'Selesaikan unggahan foto terlebih dahulu' : undefined}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Upload className="size-4" />
-                Simpan &amp; Publikasikan
+                {photoUploading ? 'Mengunggah Foto…' : 'Simpan & Publikasikan'}
               </button>
             </div>
 
@@ -643,7 +674,7 @@ export default function OwnerProductFormPage() {
                 subtitle="Tampilan foto hidangan yang menarik selalu meningkatkan konversi pesanan"
                 badge={
                   <span className="w-fit rounded-full bg-[#f5f0e4] px-2.5 py-1 text-[10px] font-semibold text-slate-500">
-                    {1 + extraPhotos.length}/{maxPhotos} Terunggah
+                    {(photo ? 1 : 0) + extraPhotos.length}/{maxPhotos} Terunggah
                   </span>
                 }
               />
@@ -654,20 +685,15 @@ export default function OwnerProductFormPage() {
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
                   className="hidden"
-                  onChange={(event) => uploadPhoto(event, (value) => setPhoto(value))}
+                  onChange={(event) => uploadPhoto(event, 'main')}
                 />
                 <input
                   ref={extraInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/webp"
+                  multiple
                   className="hidden"
-                  onChange={(event) =>
-                    uploadPhoto(event, (value) =>
-                      setExtraPhotos((current) =>
-                        current.length >= maxPhotos - 1 ? current : [...current, value],
-                      ),
-                    )
-                  }
+                  onChange={(event) => uploadPhoto(event, 'extra')}
                 />
 
                 <div className="grid gap-3 sm:grid-cols-3">
@@ -749,35 +775,32 @@ export default function OwnerProductFormPage() {
                         Tambah Foto Tambahan
                       </span>
                       <span className="text-[9.5px] leading-relaxed text-slate-500">
-                        Sudut kemasan atau potongan
+                        Boleh pilih beberapa foto sekaligus (maks. 2 MB/foto)
                       </span>
                     </button>
                   )}
 
-                  <button
-                    type="button"
-                    onClick={() => extraInputRef.current?.click()}
-                    className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#e6dccb] bg-[#faf7f1] p-4 text-center transition hover:border-primary/40 hover:bg-[#f1e8d8]"
-                  >
-                    <span className="flex size-10 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm">
-                      <ClipboardList className="size-5" />
-                    </span>
-                    <span className="text-[11px] font-semibold text-ink">
-                      Foto Varian / Detail
-                    </span>
-                    <span className="text-[9.5px] leading-relaxed text-slate-500">
-                      Opsional (Maks 2MB)
-                    </span>
-                  </button>
                 </div>
 
                 {photoUploading && (
                   <p className="mt-2 text-[10px] font-semibold text-primary">
-                    Mengunggah foto ke server…
+                    Mengunggah foto ke Cloudinary…
                   </p>
                 )}
                 {photoError && (
-                  <p className="mt-2 text-[10px] font-semibold text-red-600">{photoError}</p>
+                  <div className="mt-3 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 p-3">
+                    <p className="flex-1 text-[11px] leading-relaxed font-semibold text-red-700">
+                      Foto gagal diunggah dan BELUM tersimpan: {photoError} Coba unggah lagi
+                      — tombol simpan nonaktif agar foto tidak hilang diam-diam.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setPhotoError(null)}
+                      className="shrink-0 rounded-lg border border-red-200 bg-white px-2 py-1 text-[10px] font-semibold text-red-700 transition hover:bg-red-100"
+                    >
+                      Abaikan
+                    </button>
+                  </div>
                 )}
 
                 <div className="mt-4 space-y-1.5 text-[10px] text-slate-500">
@@ -1028,16 +1051,19 @@ export default function OwnerProductFormPage() {
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
               <button
                 type="button"
+                disabled={photoBlocked}
                 onClick={() => save(false)}
-                className="inline-flex h-10 items-center justify-center rounded-xl border border-line bg-white px-4 text-[11.5px] font-semibold text-slate-700 transition hover:bg-slate-50"
+                className="inline-flex h-10 items-center justify-center rounded-xl border border-line bg-white px-4 text-[11.5px] font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Simpan sebagai Draft
               </button>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
+                disabled={photoBlocked}
+                title={photoBlocked ? 'Selesaikan unggahan foto terlebih dahulu' : undefined}
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
-                Terbitkan Produk Sekarang
+                {photoUploading ? 'Mengunggah Foto…' : 'Terbitkan Produk Sekarang'}
                 <ArrowUpRight className="size-4" />
               </button>
             </div>

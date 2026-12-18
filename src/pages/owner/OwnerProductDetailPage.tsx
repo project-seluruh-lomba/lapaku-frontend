@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -42,6 +42,8 @@ type StockLog = {
   time: string
   type: string
   delta: number
+  before: number
+  after: number
   category: LogCategory
   reference: string
   note: string[]
@@ -58,63 +60,104 @@ const logFilters: { key: LogFilter; label: string }[] = [
   { key: 'penyesuaian', label: 'Penyesuaian' },
 ]
 
-const baseLogs: Omit<StockLog, 'id'>[] = [
-  {
-    date: '23 Nov 2026',
-    time: '10.15 WIB',
-    type: 'Pesanan Baru',
-    delta: -2,
-    category: 'penjualan',
-    reference: '#RTS-20261123-001',
-    note: ['Pelanggan: Siti Rahmawati', '(Alokasi Antar)'],
-    actor: 'Sistem Toko',
-    actorRole: 'Otomatis',
-  },
-  {
-    date: '22 Nov 2026',
-    time: '08.30 WIB',
-    type: 'Produksi Masuk',
-    delta: 10,
-    category: 'restock',
-    reference: 'Batch Produksi Pagi',
-    note: ['Kloter Wisman #B-044', '(Lolos Uji Wangi)'],
-    actor: 'Bu Sari',
-    actorRole: 'Pemilik',
-  },
-  {
-    date: '20 Nov 2026',
-    time: '16.45 WIB',
-    type: 'Kasir Toko (POS)',
-    delta: -11,
-    category: 'penjualan',
-    reference: '#RTS-20261120-004',
-    note: ['Pembelian langsung', 'tunai di outlet'],
-    actor: 'Rina',
-    actorRole: 'Kasir',
-  },
-  {
-    date: '19 Nov 2026',
-    time: '14.00 WIB',
-    type: 'Quality Check',
-    delta: -1,
-    category: 'penyesuaian',
-    reference: 'Tester & Display Etalase',
-    note: ['Pemotongan tester', 'cicip tamu pameran'],
-    actor: 'Bu Sari',
-    actorRole: 'Pemilik',
-  },
-  {
-    date: '18 Nov 2026',
-    time: '09.00 WIB',
-    type: 'Restorasi Batal',
-    delta: 2,
-    category: 'penyesuaian',
-    reference: '#RTS-20261118-009',
-    note: ['Dibatalkan pembeli via', 'WhatsApp Toko'],
-    actor: 'Sistem Toko',
-    actorRole: 'Otomatis',
-  },
-]
+/** Bentuk mutasi stok asli dari `GET /owner/products/:id/stock-movements`. */
+type ApiStockMovement = {
+  id: string
+  type: string
+  kind?: string | null
+  delta: number
+  stockBefore: number
+  stockAfter: number
+  reason?: string | null
+  note?: string | null
+  actor?: { id: string; name: string; role?: string | null } | null
+  actorRole?: string | null
+  orderId?: string | null
+  orderCode?: string | null
+  createdAt: string
+}
+
+/**
+ * Kategori filter mengikuti `kind` backend; bila backend lama belum
+ * mengirimnya, hitung dari orderId/delta/type (logika sama dengan backend).
+ */
+function categorizeMovement(movement: ApiStockMovement): LogCategory {
+  if (
+    movement.kind === 'penjualan' ||
+    movement.kind === 'restock' ||
+    movement.kind === 'penyesuaian'
+  ) {
+    return movement.kind
+  }
+  if (movement.orderId) return movement.delta < 0 ? 'penjualan' : 'penyesuaian'
+  return movement.type === 'IN' ? 'restock' : 'penyesuaian'
+}
+
+function movementTypeLabel(movement: ApiStockMovement, category: LogCategory): string {
+  const reason = movement.reason?.trim() ?? ''
+  if (reason.startsWith('Pesanan ')) return 'Pesanan Baru'
+  if (reason.startsWith('Pembatalan ')) return 'Stok Kembali — Batal'
+  if (reason.startsWith('Pembayaran kedaluwarsa')) return 'Stok Kembali — Kedaluwarsa'
+  if (reason === 'Stok awal') return 'Stok Awal'
+  if (category === 'restock') return 'Restock Masuk'
+  if (category === 'penjualan') return 'Penjualan'
+  return 'Penyesuaian Stok'
+}
+
+function formatLogDateTime(iso: string): { date: string; time: string } {
+  const parsed = new Date(iso)
+  if (Number.isNaN(parsed.getTime())) return { date: '-', time: '' }
+  const date = new Intl.DateTimeFormat('id-ID', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'Asia/Jakarta',
+  }).format(parsed)
+  const time = new Intl.DateTimeFormat('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Asia/Jakarta',
+  })
+    .format(parsed)
+    .replace(':', '.')
+  return { date, time: `${time} WIB` }
+}
+
+function actorRoleLabel(movement: ApiStockMovement): string {
+  if (movement.actorRole) return movement.actorRole
+  switch (movement.actor?.role) {
+    case 'OWNER':
+      return 'Pemilik'
+    case 'STAFF':
+      return 'Staf / Kasir'
+    case 'CUSTOMER':
+      return 'Pelanggan'
+    case 'ADMIN':
+      return 'Admin'
+    default:
+      return 'Sistem'
+  }
+}
+
+function mapApiMovement(movement: ApiStockMovement): StockLog {
+  const category = categorizeMovement(movement)
+  const { date, time } = formatLogDateTime(movement.createdAt)
+  return {
+    id: movement.id,
+    date,
+    time,
+    type: movementTypeLabel(movement, category),
+    delta: Number(movement.delta ?? 0),
+    before: Number(movement.stockBefore ?? 0),
+    after: Number(movement.stockAfter ?? 0),
+    category,
+    reference: movement.reason?.trim() || movement.orderCode || '-',
+    note: movement.note?.trim() ? [movement.note.trim()] : [],
+    actor: movement.actor?.name ?? 'Sistem Toko',
+    actorRole: actorRoleLabel(movement),
+  }
+}
 
 const logTone: Record<LogCategory, string> = {
   penjualan: 'bg-[#fde7e7] text-[#dc2626]',
@@ -177,23 +220,43 @@ export default function OwnerProductDetailPage() {
   }, [id])
   const [filter, setFilter] = useState<LogFilter>('semua')
   const [stockModal, setStockModal] = useState<'tambah' | 'kurangi' | null>(null)
-  const [manualLogs, setManualLogs] = useState<Omit<StockLog, 'id' | 'after' | 'before'>[]>([])
   const [etalase, setEtalase] = useState(product?.etalase === 'aktif')
   const [stockProtection, setStockProtection] = useState(true)
   const [preOrder, setPreOrder] = useState(true)
   const [toast, setToast] = useState<string | null>(null)
 
-  const logs = useMemo(() => {
-    if (!product) return []
-    let running = product.stock
-    return [...manualLogs, ...baseLogs].map((log, index) => {
-      const after = Math.max(0, running)
-      const before = Math.max(0, after - log.delta)
-      running = before
-      return { ...log, id: `${log.reference}-${index}`, after, before }
-    })
-  }, [product, manualLogs])
+  // Riwayat mutasi asli dari backend (bukan data contoh). Sisa stok per baris
+  // memakai stockBefore/stockAfter yang tercatat server, bukan hitung mundur.
+  const [stockLogs, setStockLogs] = useState<StockLog[]>([])
+  const [logsTotal, setLogsTotal] = useState(0)
+  const [logsLoading, setLogsLoading] = useState(true)
+  const [logsError, setLogsError] = useState<string | null>(null)
 
+  const loadStockLogs = useCallback(async () => {
+    if (!id) return
+    setLogsLoading(true)
+    setLogsError(null)
+    try {
+      const res: any = await ownerApi.stockMovements(id, { page: 1, limit: 50 })
+      const list: ApiStockMovement[] = Array.isArray(res?.data) ? res.data : []
+      setStockLogs(list.map(mapApiMovement))
+      setLogsTotal(Number(res?.meta?.total ?? list.length))
+    } catch (err: any) {
+      setStockLogs([])
+      setLogsTotal(0)
+      setLogsError(
+        err?.response?.data?.message || 'Gagal memuat riwayat mutasi stok dari server.',
+      )
+    } finally {
+      setLogsLoading(false)
+    }
+  }, [id])
+
+  useEffect(() => {
+    void loadStockLogs()
+  }, [loadStockLogs])
+
+  const logs = stockLogs
   const filteredLogs = filter === 'semua' ? logs : logs.filter((log) => log.category === filter)
 
   if (!session) {
@@ -244,19 +307,15 @@ export default function OwnerProductDetailPage() {
   async function handleAdjustStock({ mode, amount, reason, note }: StockAdjustPayload) {
     if (!product || !session) return
     const delta = mode === 'tambah' ? amount : -amount
-    const now = new Date()
-    const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']
-    const time = `${String(now.getHours()).padStart(2, '0')}.${String(now.getMinutes()).padStart(2, '0')} WIB`
     try {
       const res: any = await ownerApi.adjustProductStock(product.id, { mode, amount, reason, note })
       const saved = res?.data ?? res
       const nextProduct = { ...product, ...saved, stock: Number(saved?.stock ?? Math.max(0, product.stock + delta)), category: saved?.category?.name ?? saved?.category ?? product.category }
       setProduct(nextProduct)
       updateOwnerProduct(nextProduct)
-      setManualLogs((current) => [
-        { date: `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`, time, type: mode === 'tambah' ? 'Produksi Masuk' : 'Koreksi Stok', delta, category: mode === 'tambah' ? 'restock' : 'penyesuaian', reference: reason, note: note ? [note] : [], actor: session.name, actorRole: 'Pemilik' },
-        ...current,
-      ])
+      // Muat ulang riwayat asli dari server agar baris baru persis tercatat
+      // di backend (tanpa menyisipkan log lokal buatan).
+      await loadStockLogs()
       showToast(`Stok ${product.name} diperbarui ${delta > 0 ? '+' : ''}${delta} ${product.stockUnit}.`)
     } catch (err: any) {
       showToast(err?.response?.data?.message || 'Gagal menyesuaikan stok.')
@@ -267,6 +326,10 @@ export default function OwnerProductDetailPage() {
 
   function handleDownloadLog() {
     if (!product) return
+    if (!logs.length) {
+      showToast('Belum ada mutasi stok untuk diunduh.')
+      return
+    }
     const header = ['Tanggal', 'Waktu', 'Aktivitas', 'Perubahan', 'Sisa Stok', 'Referensi', 'Pelaku']
     const rows = logs.map((log) => [
       log.date,
@@ -384,6 +447,9 @@ export default function OwnerProductDetailPage() {
                       src={product.imageUrl}
                       alt={`Foto utama ${product.name}`}
                       className="absolute inset-0 size-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.style.display = 'none'
+                      }}
                     />
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-1 text-[#8a5a2b]">
@@ -401,7 +467,7 @@ export default function OwnerProductDetailPage() {
                   </span>
                 </div>
                 <div className="mt-2.5 flex items-center gap-2">
-                  {(product.images ?? []).slice(0, 3).map((source, index) => (
+                  {(product.images ?? []).map((source, index) => (
                     <span
                       key={`${source.slice(0, 24)}-${index}`}
                       className="flex size-16 items-center justify-center overflow-hidden rounded-lg border border-line bg-gradient-to-br from-[#f7e8d2] to-[#e6cba8] text-[10px] font-bold text-[#8a5a2b]"
@@ -410,6 +476,9 @@ export default function OwnerProductDetailPage() {
                         src={source}
                         alt={`Foto tambahan ${index + 1}`}
                         className="size-full object-cover"
+                        onError={(event) => {
+                          event.currentTarget.style.display = 'none'
+                        }}
                       />
                     </span>
                   ))}
@@ -543,11 +612,36 @@ export default function OwnerProductDetailPage() {
               ))}
             </div>
 
-            {filteredLogs.length === 0 ? (
-              <div className="px-5 py-10 text-center">
-                <p className="text-[12px] font-semibold text-ink">Belum ada mutasi pada kategori ini</p>
+            {logsLoading ? (
+              <div className="px-5 py-10 text-center" role="status">
+                <p className="text-[12px] font-semibold text-ink">Memuat riwayat mutasi stok…</p>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  Coba pilih kategori lain atau lihat semua mutasi.
+                  Data diambil dari catatan mutasi server untuk produk ini.
+                </p>
+              </div>
+            ) : logsError ? (
+              <div className="px-5 py-10 text-center">
+                <p className="text-[12px] font-semibold text-ink">Gagal memuat riwayat mutasi</p>
+                <p className="mt-1 text-[11px] text-slate-500">{logsError}</p>
+                <button
+                  type="button"
+                  onClick={() => void loadStockLogs()}
+                  className="mt-4 inline-flex h-9 items-center gap-2 rounded-xl bg-primary px-4 text-[11.5px] font-semibold text-white transition hover:bg-primary-hover"
+                >
+                  Coba Lagi
+                </button>
+              </div>
+            ) : filteredLogs.length === 0 ? (
+              <div className="px-5 py-10 text-center">
+                <p className="text-[12px] font-semibold text-ink">
+                  {logs.length === 0
+                    ? 'Belum ada riwayat mutasi untuk produk ini'
+                    : 'Belum ada mutasi pada kategori ini'}
+                </p>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {logs.length === 0
+                    ? 'Mutasi tercatat otomatis saat stok awal dibuat, ada pesanan, restock, atau penyesuaian stok.'
+                    : 'Coba pilih kategori lain atau lihat semua mutasi.'}
                 </p>
               </div>
             ) : (
@@ -664,15 +758,17 @@ export default function OwnerProductDetailPage() {
 
             <div className="flex flex-col gap-2 border-t border-line px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-[10.5px] text-slate-500">
-                Menampilkan {filteredLogs.length} aktivitas terbaru dari 34 catatan audit mutasi.
+                Menampilkan {filteredLogs.length} aktivitas dari {logsTotal} catatan mutasi
+                asli di server.
               </p>
               <button
                 type="button"
+                disabled={!logs.length}
                 onClick={handleDownloadLog}
-                className="inline-flex w-fit items-center gap-1.5 text-[10.5px] font-semibold text-primary transition hover:text-primary-hover"
+                className="inline-flex w-fit items-center gap-1.5 text-[10.5px] font-semibold text-primary transition hover:text-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowDownToLine className="size-3.5" />
-                Unduh Rekap Mutasi Bulanan (.csv)
+                Unduh Rekap Mutasi (.csv)
               </button>
             </div>
           </section>
