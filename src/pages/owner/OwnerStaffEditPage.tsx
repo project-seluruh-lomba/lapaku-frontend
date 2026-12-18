@@ -115,9 +115,9 @@ function FormSection({
 }) {
   return (
     <section className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-      <div className="flex flex-col gap-2 border-b border-[#eef2f6] px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-2 border-b border-[#f5f0e4] px-5 py-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-3">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#e3f6f1] text-primary">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#dce8dc] text-primary">
             {icon}
           </span>
           <div>
@@ -135,7 +135,7 @@ function FormSection({
 }
 
 const inputBase =
-  'h-10 w-full rounded-xl border bg-[#f7f9fc] px-3.5 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
+  'h-10 w-full rounded-xl border bg-[#faf7f1] px-3.5 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
 
 export default function OwnerStaffEditPage() {
   const { id } = useParams<{ id: string }>()
@@ -300,7 +300,7 @@ export default function OwnerStaffEditPage() {
           <span className="text-slate-300">/</span>
           <span className="font-medium text-ink">Ubah Data Staf</span>
         </nav>
-        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#dbe3f4] bg-[#eef2ff]/60 px-2.5 py-1 text-[9.5px] font-semibold text-[#3b5bdb]">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#dbeafe] bg-[#eef4ff]/60 px-2.5 py-1 text-[9.5px] font-semibold text-[#2563eb]">
           <ShieldCheck className="size-3" />
           Audit ID: <span className="font-mono">{auditId}</span>
         </span>
@@ -338,7 +338,7 @@ export default function OwnerStaffEditPage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <p className="truncate text-[14px] font-extrabold text-ink">{staff.name}</p>
-                <span className="rounded bg-[#e2e8f0] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
+                <span className="rounded bg-[#e6dccb] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
                   #{detail.staffCode}
                 </span>
                 <span
@@ -393,7 +393,7 @@ export default function OwnerStaffEditPage() {
                     <span className="text-[11.5px] font-semibold text-ink">
                       Nama Lengkap Sesuai KTP <span className="text-red-500">*</span>
                     </span>
-                    <span className="rounded-md bg-[#eef2ff] px-2 py-0.5 text-[8.5px] font-semibold text-[#3b5bdb]">
+                    <span className="rounded-md bg-[#eef4ff] px-2 py-0.5 text-[8.5px] font-semibold text-[#2563eb]">
                       Wajib Diisi
                     </span>
                   </span>
@@ -429,11 +429,11 @@ export default function OwnerStaffEditPage() {
                       <Lock className="size-3 text-slate-400" />
                       Email Akun Login Petugas
                     </span>
-                    <span className="rounded-md bg-[#f1f5f9] px-2 py-0.5 text-[8.5px] font-semibold text-slate-500">
+                    <span className="rounded-md bg-[#f5f0e4] px-2 py-0.5 text-[8.5px] font-semibold text-slate-500">
                       Terkunci (Sistem)
                     </span>
                   </span>
-                  <span className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#f1f5f9] px-3.5">
+                  <span className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#f5f0e4] px-3.5">
                     <Mail className="size-3.5 shrink-0 text-slate-400" />
                     <input
                       type="email"
@@ -457,7 +457,7 @@ export default function OwnerStaffEditPage() {
                       Nomor WhatsApp Aktif <span className="text-red-500">*</span>
                     </span>
                     <span
-                      className={`mt-1.5 flex h-10 items-center rounded-xl border bg-[#f7f9fc] pl-3 pr-3.5 transition focus-within:bg-white focus-within:ring-4 ${
+                      className={`mt-1.5 flex h-10 items-center rounded-xl border bg-[#faf7f1] pl-3 pr-3.5 transition focus-within:bg-white focus-within:ring-4 ${
                         errors.phone
                           ? 'border-red-300 focus-within:border-red-400 focus-within:ring-red-100'
                           : 'border-line focus-within:border-primary focus-within:ring-primary/10'
@@ -490,12 +490,12 @@ export default function OwnerStaffEditPage() {
 
                   <div>
                     <p className="text-[11.5px] font-semibold text-ink">Masa Kerja Toko</p>
-                    <div className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#f1f5f9] px-3">
+                    <div className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#f5f0e4] px-3">
                       <CalendarDays className="size-3.5 shrink-0 text-slate-400" />
                       <span className="truncate text-[11px] font-medium text-slate-600">
                         {detail.joinedAt}
                       </span>
-                      <span className="ml-auto shrink-0 rounded-full bg-[#dcf7ee] px-1.5 py-0.5 text-[8.5px] font-bold text-primary">
+                      <span className="ml-auto shrink-0 rounded-full bg-[#dce8dc] px-1.5 py-0.5 text-[8.5px] font-bold text-primary">
                         {detail.tenure}
                       </span>
                     </div>
@@ -526,7 +526,7 @@ export default function OwnerStaffEditPage() {
                       aria-pressed={active}
                       className={`relative rounded-xl border p-3 text-left transition ${
                         active
-                          ? 'border-primary bg-[#f3fbf8] shadow-[0_0_0_1px_rgba(15,118,110,0.25)]'
+                          ? 'border-primary bg-[#faf7f1] shadow-[0_0_0_1px_rgba(11,59,52,0.25)]'
                           : 'border-line bg-white hover:bg-slate-50'
                       }`}
                     >
@@ -627,7 +627,7 @@ export default function OwnerStaffEditPage() {
                       aria-pressed={active}
                       className={`w-full rounded-xl border p-3.5 text-left transition ${
                         active
-                          ? 'border-primary bg-[#f7fdfb] shadow-[0_0_0_1px_rgba(15,118,110,0.25)]'
+                          ? 'border-primary bg-[#fffdf8] shadow-[0_0_0_1px_rgba(11,59,52,0.25)]'
                           : 'border-line bg-white hover:bg-slate-50'
                       }`}
                     >
@@ -644,7 +644,7 @@ export default function OwnerStaffEditPage() {
                             <span className="text-[11.5px] font-bold text-ink">
                               {option.role}
                             </span>
-                            <span className="rounded-full bg-[#dcf7ee] px-2 py-0.5 text-[8.5px] font-semibold text-primary">
+                            <span className="rounded-full bg-[#dce8dc] px-2 py-0.5 text-[8.5px] font-semibold text-primary">
                               {option.badge}
                             </span>
                           </span>
@@ -692,7 +692,7 @@ export default function OwnerStaffEditPage() {
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
                 placeholder="Tulis catatan internal untuk pemilik toko..."
-                className="mt-2 w-full resize-none rounded-xl border border-line bg-[#f7f9fc] px-3.5 py-3 text-[11.5px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10"
+                className="mt-2 w-full resize-none rounded-xl border border-line bg-[#faf7f1] px-3.5 py-3 text-[11.5px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:border-primary focus:ring-4 focus:ring-primary/10"
               />
               <div className="mt-2 flex items-start justify-between gap-3">
                 <p className="flex items-start gap-1.5 text-[9.5px] leading-relaxed text-slate-500">
@@ -732,7 +732,7 @@ export default function OwnerStaffEditPage() {
               <button
                 type="button"
                 onClick={() => setResetOpen(true)}
-                className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-[#e7f4f1] px-3 text-[10.5px] font-semibold text-primary transition hover:bg-primary-soft"
+                className="mt-3 flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-[#dce8dc] px-3 text-[10.5px] font-semibold text-primary transition hover:bg-primary-soft"
               >
                 <KeyRound className="size-3.5" />
                 Buka Modal Reset Kata Sandi
@@ -741,7 +741,7 @@ export default function OwnerStaffEditPage() {
 
             <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
               <div className="flex items-start gap-2.5">
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#e7f4f1] text-primary">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#dce8dc] text-primary">
                   <ShieldCheck className="size-4" />
                 </span>
                 <div className="min-w-0 flex-1">
@@ -752,7 +752,7 @@ export default function OwnerStaffEditPage() {
                     Ringkasan hak akses peran aktif
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full bg-[#e7f4f1] px-2 py-1 text-[8.5px] font-bold text-primary">
+                <span className="shrink-0 rounded-full bg-[#dce8dc] px-2 py-1 text-[8.5px] font-bold text-primary">
                   {activeStaffCount}/{staffQuota} Kuota Aktif
                 </span>
               </div>
@@ -765,13 +765,13 @@ export default function OwnerStaffEditPage() {
                 {selectedRole.access.map((access) => (
                   <li
                     key={access}
-                    className="flex items-center gap-2 rounded-lg border border-[#d9f2e8] bg-[#f7fdfb] px-2.5 py-2"
+                    className="flex items-center gap-2 rounded-lg border border-[#dce8dc] bg-[#fffdf8] px-2.5 py-2"
                   >
                     <CheckCircle2 className="size-3 shrink-0 text-emerald-600" />
                     <span className="min-w-0 flex-1 truncate text-[10px] font-semibold text-slate-600">
                       {accessModuleTitles[access]}
                     </span>
-                    <span className="shrink-0 rounded-full bg-[#dcf7ee] px-1.5 py-0.5 text-[8px] font-bold text-primary">
+                    <span className="shrink-0 rounded-full bg-[#dce8dc] px-1.5 py-0.5 text-[8px] font-bold text-primary">
                       {access === 'POS Kasir' ? 'Buka/Tutup Kas' : 'Penuh'}
                     </span>
                   </li>
@@ -799,8 +799,8 @@ export default function OwnerStaffEditPage() {
                 ))}
               </ul>
 
-              <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-[#eef2ff]/70 px-2.5 py-2 text-[9px] leading-relaxed text-slate-600">
-                <Info className="mt-0.5 size-3 shrink-0 text-[#3b5bdb]" />
+              <p className="mt-3 flex items-start gap-1.5 rounded-lg bg-[#eef4ff]/70 px-2.5 py-2 text-[9px] leading-relaxed text-slate-600">
+                <Info className="mt-0.5 size-3 shrink-0 text-[#2563eb]" />
                 Hak akses laporan keuangan dan pengaturan toko tetap khusus pemilik, tidak
                 dapat dibuka melalui perubahan peran staf.
               </p>
@@ -866,7 +866,7 @@ export default function OwnerStaffEditPage() {
       {toast ? (
         <div className="fixed bottom-24 left-1/2 z-[80] w-full max-w-sm -translate-x-1/2 px-4 sm:bottom-6">
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-white p-3.5 shadow-xl">
-            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[#dcf7ee] text-primary">
+            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[#dce8dc] text-primary">
               <CheckCircle2 className="size-3.5" />
             </span>
             <p className="flex-1 text-[11.5px] font-medium leading-relaxed text-ink">{toast}</p>

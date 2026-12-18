@@ -80,24 +80,24 @@ const metricAccent: Record<
   { icon: string; bar: string; badge: string }
 > = {
   green: {
-    icon: 'bg-[#e7f4f1] text-primary',
+    icon: 'bg-[#dce8dc] text-primary',
     bar: 'bg-primary',
     badge: 'bg-[#dcfce7] text-[#15803d]',
   },
   blue: {
-    icon: 'bg-[#e8efff] text-[#3b5bdb]',
-    bar: 'bg-[#3b5bdb]',
-    badge: 'bg-[#eef2ff] text-[#3b5bdb]',
+    icon: 'bg-[#dbeafe] text-[#2563eb]',
+    bar: 'bg-[#2563eb]',
+    badge: 'bg-[#eef4ff] text-[#2563eb]',
   },
   teal: {
-    icon: 'bg-[#e6f7f4] text-[#0f766e]',
-    bar: 'bg-[#0f766e]',
-    badge: 'bg-[#dcf7ee] text-[#0f766e]',
+    icon: 'bg-[#f1e8d8] text-[#0b3b34]',
+    bar: 'bg-[#0b3b34]',
+    badge: 'bg-[#dce8dc] text-[#0b3b34]',
   },
   slate: {
-    icon: 'bg-[#eef2f7] text-slate-600',
+    icon: 'bg-[#f5f0e4] text-slate-600',
     bar: 'bg-slate-400',
-    badge: 'bg-[#e2e8f0] text-slate-600',
+    badge: 'bg-[#e6dccb] text-slate-600',
   },
 }
 
@@ -106,19 +106,19 @@ const activityIconMeta: Record<
   { icon: ComponentType<{ className?: string }>; box: string }
 > = {
   check: { icon: CheckCircle2, box: 'bg-[#dcfce7] text-emerald-600' },
-  order: { icon: ShoppingBag, box: 'bg-[#e8efff] text-[#3b5bdb]' },
-  stock: { icon: Package, box: 'bg-[#e6f7f4] text-primary' },
-  login: { icon: LogIn, box: 'bg-[#eef2ff] text-[#4f46e5]' },
-  receipt: { icon: Receipt, box: 'bg-[#eef2ff] text-slate-500' },
+  order: { icon: ShoppingBag, box: 'bg-[#dbeafe] text-[#2563eb]' },
+  stock: { icon: Package, box: 'bg-[#f1e8d8] text-primary' },
+  login: { icon: LogIn, box: 'bg-[#eef4ff] text-[#4f46e5]' },
+  receipt: { icon: Receipt, box: 'bg-[#eef4ff] text-slate-500' },
   packing: { icon: Truck, box: 'bg-[#fdf0d9] text-[#a16207]' },
   warning: { icon: AlertTriangle, box: 'bg-[#fde7e7] text-red-500' },
 }
 
 const activityTagTone: Record<StaffActivityTagTone, string> = {
   green: 'bg-[#dcfce7] text-[#15803d]',
-  blue: 'bg-[#eef2ff] text-[#3b5bdb]',
+  blue: 'bg-[#eef4ff] text-[#2563eb]',
   amber: 'bg-[#fef3c7] text-[#b45309]',
-  slate: 'bg-[#e2e8f0] text-[#475569]',
+  slate: 'bg-[#e6dccb] text-[#475569]',
 }
 
 function DetailBreadcrumb({ name }: { name?: string }) {
@@ -306,7 +306,7 @@ function DeactivateStaffModal({
         </button>
       </div>
 
-      <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#f1f5f9] px-3.5 py-3">
+      <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#f5f0e4] px-3.5 py-3">
         <span
           className={`flex size-10 shrink-0 items-center justify-center rounded-lg text-[12px] font-extrabold ${staffAvatarClassName}`}
         >
@@ -315,7 +315,7 @@ function DeactivateStaffModal({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <p className="truncate text-[12px] font-bold text-ink">{staffName}</p>
-            <span className="rounded bg-[#e2e8f0] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
+            <span className="rounded bg-[#e6dccb] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
               {staffCode}
             </span>
           </div>
@@ -351,8 +351,8 @@ function DeactivateStaffModal({
         </ul>
       </div>
 
-      <div className="mt-3 rounded-xl bg-[#eef2ff] px-3.5 py-3">
-        <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#3b5bdb]">
+      <div className="mt-3 rounded-xl bg-[#eef4ff] px-3.5 py-3">
+        <p className="flex items-center gap-1.5 text-[11px] font-bold text-[#2563eb]">
           <ShieldCheck className="size-3.5 shrink-0" />
           Jaminan Integritas &amp; Rekam Jejak Audit:
         </p>
@@ -362,7 +362,7 @@ function DeactivateStaffModal({
           {staffName} <span className="font-semibold text-ink">TETAP TERSIMPAN ABADI</span>{' '}
           dan tidak akan pernah terhapus demi akuntabilitas pembukuan toko.
         </p>
-        <p className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-[#3b5bdb]">
+        <p className="mt-2 flex items-center gap-1.5 text-[10px] font-semibold text-[#2563eb]">
           <CheckCircle2 className="size-3.5 shrink-0" />
           Aksi ini dapat diaktifkan kembali sewaktu-waktu oleh Pemilik Toko.
         </p>
@@ -573,7 +573,7 @@ function ActivityTimeline({ activities }: { activities: StaffActivity[] }) {
                 <div className="flex min-w-0 flex-wrap items-center gap-2">
                   <p className="text-[12.5px] font-semibold text-ink">{activity.title}</p>
                   {activity.reference ? (
-                    <span className="rounded bg-[#eef2ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#3b5bdb]">
+                    <span className="rounded bg-[#eef4ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#2563eb]">
                       {activity.reference}
                     </span>
                   ) : null}
@@ -814,7 +814,7 @@ export default function OwnerStaffDetailPage() {
                 onClick={() =>
                   navigate(`/owner/kelola-staf/detail-staf/${detail.staff.id}/ubah`)
                 }
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-primary/20 bg-[#e7f4f1] px-4 text-[11.5px] font-semibold text-primary transition hover:bg-primary-soft"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-primary/20 bg-[#dce8dc] px-4 text-[11.5px] font-semibold text-primary transition hover:bg-primary-soft"
               >
                 <Pencil className="size-3.5" />
                 Ubah Data Staf
@@ -826,7 +826,7 @@ export default function OwnerStaffDetailPage() {
               className={`inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-[11.5px] font-semibold transition ${
                 isActive
                   ? 'bg-[#fde7e7] text-red-600 hover:bg-red-100'
-                  : 'bg-[#dcf7ee] text-primary hover:bg-primary-soft'
+                  : 'bg-[#dce8dc] text-primary hover:bg-primary-soft'
               }`}
             >
               {isActive ? <UserX className="size-3.5" /> : <UserCheck className="size-3.5" />}
@@ -857,7 +857,7 @@ export default function OwnerStaffDetailPage() {
           <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2.5 text-[14px] font-bold text-ink">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-[#eef2ff] text-[#3b5bdb]">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
                   <User className="size-4" />
                 </span>
                 Informasi Profil &amp; Kontak Staf
@@ -890,7 +890,7 @@ export default function OwnerStaffDetailPage() {
                     className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                       isActive
                         ? 'bg-[#dcfce7] text-[#15803d]'
-                        : 'bg-[#e2e8f0] text-slate-500'
+                        : 'bg-[#e6dccb] text-slate-500'
                     }`}
                   >
                     <CheckCircle2 className="size-3" />
@@ -935,9 +935,9 @@ export default function OwnerStaffDetailPage() {
               />
             </div>
 
-            <div className="mt-5 rounded-xl border border-[#dbe3f4] bg-[#eef2ff]/50 p-4">
+            <div className="mt-5 rounded-xl border border-[#dbeafe] bg-[#eef4ff]/50 p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <p className="flex items-center gap-2 text-[11.5px] font-semibold text-[#3b5bdb]">
+                <p className="flex items-center gap-2 text-[11.5px] font-semibold text-[#2563eb]">
                   <StickyNote className="size-3.5 shrink-0" />
                   Catatan Internal Pemilik (Hanya Dilihat {ownerName})
                 </p>
@@ -954,7 +954,7 @@ export default function OwnerStaffDetailPage() {
           <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="flex items-start gap-2.5">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#eef2ff] text-[#3b5bdb]">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-[#eef4ff] text-[#2563eb]">
                   <Clock3 className="size-4" />
                 </span>
                 <div>
@@ -977,7 +977,7 @@ export default function OwnerStaffDetailPage() {
                     }}
                     className={`rounded-full px-3 py-1.5 text-[10px] font-semibold transition ${
                       activityFilter === filter
-                        ? 'bg-[#d8f5ec] text-primary'
+                        ? 'bg-[#dce8dc] text-primary'
                         : 'bg-[#f8fafc] text-slate-500 hover:bg-slate-100'
                     }`}
                   >
@@ -1011,7 +1011,7 @@ export default function OwnerStaffDetailPage() {
         <aside className="space-y-5">
           <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
             <div className="flex items-start gap-2.5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e7f4f1] text-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
                 <ShieldCheck className="size-5" />
               </span>
               <div>
@@ -1022,8 +1022,8 @@ export default function OwnerStaffDetailPage() {
               </div>
             </div>
 
-            <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eef2ff] px-3.5 py-3">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#3b5bdb]">
+            <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#eef4ff] px-3.5 py-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-[#2563eb]">
                 <Users className="size-4" />
               </span>
               <div className="min-w-0 flex-1">
@@ -1034,7 +1034,7 @@ export default function OwnerStaffDetailPage() {
                   {detail.quotaPosition}
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[9px] font-bold text-[#3b5bdb]">
+              <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[9px] font-bold text-[#2563eb]">
                 {isActive ? 'Aktif' : 'Dicabut'}
               </span>
             </div>
@@ -1061,7 +1061,7 @@ export default function OwnerStaffDetailPage() {
               {detail.accessModules.map((module) => (
                 <li
                   key={module.key}
-                  className="flex items-start gap-2.5 rounded-lg border border-[#d9f2e8] bg-[#f7fdfb] p-2.5"
+                  className="flex items-start gap-2.5 rounded-lg border border-[#dce8dc] bg-[#fffdf8] p-2.5"
                 >
                   <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#dcfce7] text-emerald-600">
                     <CheckCircle2 className="size-3.5" />
@@ -1090,7 +1090,7 @@ export default function OwnerStaffDetailPage() {
                   key={module.key}
                   className="flex items-start gap-2.5 rounded-lg border border-line bg-[#f8fafc] p-2.5"
                 >
-                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e2e8f0] text-slate-500">
+                  <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-[#e6dccb] text-slate-500">
                     <LockKeyhole className="size-3" />
                   </span>
                   <div className="min-w-0">
@@ -1108,7 +1108,7 @@ export default function OwnerStaffDetailPage() {
 
           <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
             <div className="flex items-start gap-2.5">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e7f4f1] text-primary">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
                 <ShieldCheck className="size-5" />
               </span>
               <div>
@@ -1131,7 +1131,7 @@ export default function OwnerStaffDetailPage() {
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-bold ${
                     detail.session.status === 'Online'
                       ? 'bg-[#dcfce7] text-[#15803d]'
-                      : 'bg-[#e2e8f0] text-slate-500'
+                      : 'bg-[#e6dccb] text-slate-500'
                   }`}
                 >
                   {detail.session.status}
@@ -1163,7 +1163,7 @@ export default function OwnerStaffDetailPage() {
             </button>
           </section>
 
-          <section className="rounded-2xl bg-[#e7f4f1] p-5">
+          <section className="rounded-2xl bg-[#dce8dc] p-5">
             <span className="flex size-9 items-center justify-center rounded-xl bg-white/70 text-primary">
               <ShieldCheck className="size-5" />
             </span>
@@ -1247,8 +1247,8 @@ export default function OwnerStaffDetailPage() {
                 toast.tone === 'danger'
                   ? 'bg-[#fde7e7] text-[#dc2626]'
                   : toast.tone === 'info'
-                    ? 'bg-[#eef2ff] text-[#4f46e5]'
-                    : 'bg-[#dcf7ee] text-primary'
+                    ? 'bg-[#eef4ff] text-[#4f46e5]'
+                    : 'bg-[#dce8dc] text-primary'
               }`}
             >
               {toast.tone === 'danger' ? (

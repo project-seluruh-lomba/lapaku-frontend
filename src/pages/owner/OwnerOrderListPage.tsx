@@ -281,7 +281,7 @@ function ManualOrderModal({
                 setError('')
               }}
               placeholder="Contoh: Siti Rahmawati"
-              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </label>
           <label className="block">
@@ -291,7 +291,7 @@ function ManualOrderModal({
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               placeholder="+62 812-0000-0000"
-              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </label>
         </div>
@@ -306,7 +306,7 @@ function ManualOrderModal({
                   <select
                     value={line.productId}
                     onChange={(event) => updateLine(index, { productId: event.target.value })}
-                    className="h-10 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                    className="h-10 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                   >
                     {products.map((product) => (
                       <option key={product.id} value={product.id}>
@@ -322,7 +322,7 @@ function ManualOrderModal({
                   value={line.qty}
                   onChange={(event) => updateLine(index, { qty: event.target.value })}
                   aria-label="Jumlah item"
-                  className="h-10 w-16 rounded-xl border border-line bg-[#f7f9fc] px-2 text-center text-[11.5px] font-semibold text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                  className="h-10 w-16 rounded-xl border border-line bg-[#faf7f1] px-2 text-center text-[11.5px] font-semibold text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                 />
                 <button
                   type="button"
@@ -359,7 +359,7 @@ function ManualOrderModal({
               onChange={(event) =>
                 setFulfillment(event.target.value as OwnerOrderFulfillment)
               }
-              className="mt-1.5 h-10 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             >
               <option value="ambil">Ambil di Toko</option>
               <option value="kurir-instan">Kurir Instan (GoSend)</option>
@@ -373,7 +373,7 @@ function ManualOrderModal({
             <select
               value={paymentMethod}
               onChange={(event) => setPaymentMethod(event.target.value)}
-              className="mt-1.5 h-10 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3 pr-8 text-[11.5px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             >
               <option value="Tunai di Kasir">Tunai di Kasir</option>
               <option value="Transfer Bank (BCA)">Transfer Bank (BCA)</option>
@@ -392,11 +392,11 @@ function ManualOrderModal({
             rows={2}
             maxLength={200}
             placeholder="Contoh: ambil jam 16.00, minta dibungkus kado."
-            className="mt-1.5 w-full resize-none rounded-xl border border-line bg-[#f7f9fc] px-3 py-2.5 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+            className="mt-1.5 w-full resize-none rounded-xl border border-line bg-[#faf7f1] px-3 py-2.5 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
           />
         </label>
 
-        <div className="flex items-center justify-between rounded-xl border border-[#cfe8e3] bg-[#eaf7f4] px-3.5 py-2.5">
+        <div className="flex items-center justify-between rounded-xl border border-[#e6dccb] bg-[#f1e8d8] px-3.5 py-2.5">
           <span className="text-[11.5px] font-semibold text-slate-600">Total pesanan</span>
           <span className="text-[15px] font-extrabold text-primary">{formatRupiah(total)}</span>
         </div>
@@ -645,7 +645,7 @@ export default function OwnerOrderListPage() {
 <title>Struk ${escape(order.code)}</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 18px; color: #0f172a; font-size: 12px; }
+  body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 18px; color: #17231f; font-size: 12px; }
   h1 { font-size: 15px; margin: 0; text-align: center; }
   .muted { color: #64748b; font-size: 10px; }
   .center { text-align:center; }
@@ -816,7 +816,7 @@ export default function OwnerOrderListPage() {
                 }}
                 className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-2 text-[11.5px] font-semibold transition ${
                   isActive
-                    ? 'border-[#cfe8e3] bg-[#eaf7f4] text-primary'
+                    ? 'border-[#e6dccb] bg-[#f1e8d8] text-primary'
                     : 'border-transparent text-slate-600 hover:border-line hover:bg-slate-50'
                 }`}
               >
@@ -846,7 +846,7 @@ export default function OwnerOrderListPage() {
                 setPage(1)
               }}
               placeholder="Cari kode, pesanan, nama pelanggan, atau no. telepon..."
-              className="h-10 w-full rounded-xl border border-line bg-[#f7f9fc] pl-10 pr-14 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="h-10 w-full rounded-xl border border-line bg-[#faf7f1] pl-10 pr-14 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
             <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-white px-1.5 py-0.5 text-[9px] font-semibold text-slate-400 sm:block">
               ⌘K
@@ -929,7 +929,7 @@ export default function OwnerOrderListPage() {
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[1160px] border-collapse">
                 <thead>
-                  <tr className="bg-[#f1f4fd] text-left text-[9.5px] font-bold uppercase tracking-[0.07em] text-slate-500">
+                  <tr className="bg-[#f5f0e4] text-left text-[9.5px] font-bold uppercase tracking-[0.07em] text-slate-500">
                     <th className="px-4 py-3">No. Pesanan &amp; Waktu</th>
                     <th className="px-3 py-3">Pelanggan &amp; Pengiriman</th>
                     <th className="px-3 py-3">Menu &amp; Rincian Item</th>
@@ -951,7 +951,7 @@ export default function OwnerOrderListPage() {
                       <tr
                         key={order.id}
                         onClick={() => navigate(`/owner/pesanan/${order.id}`)}
-                        className="cursor-pointer border-t border-[#eef2f6] align-top transition hover:bg-[#fbfcfe]"
+                        className="cursor-pointer border-t border-[#f5f0e4] align-top transition hover:bg-[#fffdf8]"
                       >
                         <td className="px-4 py-4">
                           <div className="flex items-start justify-between gap-2">
@@ -959,7 +959,7 @@ export default function OwnerOrderListPage() {
                               {order.code}
                             </p>
                             {order.isNew && (
-                              <span className="shrink-0 rounded-md bg-[#d9f7ea] px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                              <span className="shrink-0 rounded-md bg-[#dce8dc] px-1.5 py-0.5 text-[9px] font-bold text-primary">
                                 Baru
                               </span>
                             )}
@@ -1101,7 +1101,7 @@ export default function OwnerOrderListPage() {
               </table>
             </div>
 
-            <ul className="divide-y divide-[#eef2f6] lg:hidden">
+            <ul className="divide-y divide-[#f5f0e4] lg:hidden">
               {pageItems.map((order) => {
                 const statusMeta = ownerOrderStatusMeta[order.status]
                 const paymentMeta = ownerPaymentStatusMeta[order.paymentStatus]
@@ -1117,7 +1117,7 @@ export default function OwnerOrderListPage() {
                           {order.code}
                         </p>
                         {order.isNew && (
-                          <span className="rounded-md bg-[#d9f7ea] px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                          <span className="rounded-md bg-[#dce8dc] px-1.5 py-0.5 text-[9px] font-bold text-primary">
                             Baru
                           </span>
                         )}
@@ -1266,7 +1266,7 @@ export default function OwnerOrderListPage() {
                   type="button"
                   onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
                   disabled={currentPage === totalPages}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#eef2ff] px-2.5 text-[11px] font-semibold text-slate-600 transition hover:bg-[#e3e9ff] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#eef4ff] px-2.5 text-[11px] font-semibold text-slate-600 transition hover:bg-[#dbeafe] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Berikutnya
                   <ChevronRight className="size-4" />
@@ -1277,8 +1277,8 @@ export default function OwnerOrderListPage() {
         )}
       </section>
 
-      <section className="mt-4 flex items-start gap-3 rounded-2xl border border-[#cfe8e3] bg-[#eaf7f4] p-5">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0b3b3a] text-white">
+      <section className="mt-4 flex items-start gap-3 rounded-2xl border border-[#e6dccb] bg-[#f1e8d8] p-5">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#0b3b34] text-white">
           <ClipboardCheck className="size-5" />
         </span>
         <div>
@@ -1300,8 +1300,8 @@ export default function OwnerOrderListPage() {
                 toast.tone === 'danger'
                   ? 'bg-[#fde7e7] text-[#dc2626]'
                   : toast.tone === 'info'
-                    ? 'bg-[#eef2ff] text-[#4f46e5]'
-                    : 'bg-[#dcf7ee] text-primary'
+                    ? 'bg-[#eef4ff] text-[#4f46e5]'
+                    : 'bg-[#dce8dc] text-primary'
               }`}
             >
               {toast.tone === 'danger' ? (

@@ -8,7 +8,7 @@
 export function BrandIcon({ className = 'h-10 w-10' }: { className?: string }) {
   return (
     <img
-      src="/brand/logo-icon.png"
+      src="/brand/logo-icon.png?v=2"
       alt=""
       aria-hidden="true"
       draggable={false}
@@ -20,7 +20,7 @@ export function BrandIcon({ className = 'h-10 w-10' }: { className?: string }) {
 export function BrandWordmark({ className = 'h-10 w-auto' }: { className?: string }) {
   return (
     <img
-      src="/brand/logo-lapaku.png"
+      src="/brand/logo-lapaku.png?v=2"
       alt="Lapaku"
       draggable={false}
       className={className}

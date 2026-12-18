@@ -15,6 +15,8 @@ export const authApi = {
   login: (body: { email: string; password: string }) => api.post<LoginResponse>('/auth/login', body).then((r) => r.data),
   ownerLogin: (body: { email: string; password: string }) => api.post<any>('/auth/login', body).then((r) => r.data),
   register: (body: any) => api.post<any>('/auth/register-owner', body).then((r) => r.data),
+  requestOwnerRegisterOtp: (body: { phone: string }) =>
+    api.post<any>('/auth/register-owner/request-otp', body).then((r) => r.data),
   me: () => api.get<any>('/auth/me').then((r) => r.data),
 };
 

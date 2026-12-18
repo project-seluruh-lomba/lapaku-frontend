@@ -56,7 +56,7 @@ function SummaryCard({
           {children}
         </div>
       </div>
-      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#e8f4f1] text-primary">
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#f1e8d8] text-primary">
         <Icon className="size-5" />
       </span>
     </div>
@@ -84,7 +84,7 @@ function StaffActions({
         <button
           type="button"
           onClick={() => onToggle(staff)}
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#eef2ff] px-2.5 text-[10.5px] font-semibold text-[#3b5bdb] transition hover:bg-[#e0e7ff]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#eef4ff] px-2.5 text-[10.5px] font-semibold text-[#2563eb] transition hover:bg-[#dbeafe]"
         >
           <UserCheck className="size-3.5" />
           Aktifkan
@@ -151,7 +151,7 @@ function StaffAccessChips({ staff }: { staff: StaffMember }) {
           className={`rounded-full px-2.5 py-1 text-[10.5px] font-medium ${
             module === 'Akses Dicabut'
               ? 'bg-slate-100 text-slate-500'
-              : 'bg-[#eef2ff] text-slate-600'
+              : 'bg-[#eef4ff] text-slate-600'
           }`}
         >
           {module}
@@ -265,7 +265,7 @@ export default function KelolaStafPage() {
                   </span>
                 </div>
               </div>
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eef2ff] text-slate-500">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#eef4ff] text-slate-500">
                 <Users className="size-5" />
               </span>
             </div>
@@ -295,9 +295,9 @@ export default function KelolaStafPage() {
       </header>
 
       <div className="mt-6 space-y-5">
-        <section className="rounded-2xl bg-[#e7f4f1] p-5 sm:p-6">
+        <section className="rounded-2xl bg-[#dce8dc] p-5 sm:p-6">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0b4f4a] text-white">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#0b3b34] text-white">
               <ShieldCheck className="size-5" />
             </span>
             <div>
@@ -403,7 +403,7 @@ export default function KelolaStafPage() {
               placeholder="Cari nama staf atau email operasional..."
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              className="h-11 w-full rounded-xl border border-transparent bg-[#f7f9fc] pl-10 pr-4 text-[13px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="h-11 w-full rounded-xl border border-transparent bg-[#faf7f1] pl-10 pr-4 text-[13px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </div>
 
@@ -512,7 +512,7 @@ export default function KelolaStafPage() {
                         </div>
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef2ff] px-2.5 py-1.5 text-[11px] font-medium text-slate-600">
+                        <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef4ff] px-2.5 py-1.5 text-[11px] font-medium text-slate-600">
                           <Briefcase className="size-3.5 text-slate-500" />
                           {staff.role}
                         </span>
@@ -591,7 +591,7 @@ export default function KelolaStafPage() {
                   </div>
 
                   <div className="mt-3 flex flex-wrap items-center gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef2ff] px-2.5 py-1.5 text-[10.5px] font-medium text-slate-600">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#eef4ff] px-2.5 py-1.5 text-[10.5px] font-medium text-slate-600">
                       <Briefcase className="size-3.5 text-slate-500" />
                       {staff.role}
                     </span>

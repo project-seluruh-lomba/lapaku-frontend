@@ -385,8 +385,8 @@ export default function OwnerDashboardPage() {
             label="Omzet Hari Ini"
             value={loading ? '...' : formatRupiah(summary.omzet)}
             icon={Wallet}
-            iconClassName="bg-[#e3f5ef] text-primary"
-            accentClassName="bg-[#e3f5ef]/70"
+            iconClassName="bg-[#dce8dc] text-primary"
+            accentClassName="bg-[#dce8dc]/70"
           >
             <span className="text-[10.5px] text-slate-500">{summary.completedOrders} pesanan selesai periode ini</span>
           </KpiCard>
@@ -396,8 +396,8 @@ export default function OwnerDashboardPage() {
             label="Omzet Bulan Ini"
             value={loading ? '...' : formatRupiah(summary.omzet)}
             icon={CalendarDays}
-            iconClassName="bg-[#e3f5ef] text-primary"
-            accentClassName="bg-[#e3f5ef]/70"
+            iconClassName="bg-[#dce8dc] text-primary"
+            accentClassName="bg-[#dce8dc]/70"
           >
             <span className="text-[10.5px] text-slate-500">Berdasarkan data pesanan selesai</span>
           </KpiCard>
@@ -705,8 +705,8 @@ export default function OwnerDashboardPage() {
             })}
           </div>
 
-          <div className="mt-3 flex gap-2.5 rounded-xl bg-[#eef2ff] p-3.5">
-            <Info className="mt-0.5 size-4 shrink-0 text-[#3b5bdb]" />
+          <div className="mt-3 flex gap-2.5 rounded-xl bg-[#eef4ff] p-3.5">
+            <Info className="mt-0.5 size-4 shrink-0 text-[#2563eb]" />
             <p className="text-[11px] leading-relaxed text-slate-600">
               <span className="font-semibold text-slate-700">Tips Pengelolaan:</span> Stok
               otomatis terpotong saat pelanggan menyelesaikan pembayaran. Pesanan yang
@@ -721,7 +721,7 @@ export default function OwnerDashboardPage() {
           role="status"
           className={`fixed bottom-20 right-4 z-50 max-w-[320px] rounded-xl px-4 py-3 text-sm font-medium shadow-lg lg:bottom-6 ${
             toast.tone === 'success'
-              ? 'bg-[#0f766e] text-white'
+              ? 'bg-[#0b3b34] text-white'
               : toast.tone === 'danger'
                 ? 'bg-red-600 text-white'
                 : 'bg-slate-900 text-white'

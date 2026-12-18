@@ -332,7 +332,7 @@ export default function OwnerPosPage() {
           <title>Struk ${order.code}</title>
           <style>
             * { box-sizing: border-box; }
-            body { margin: 0; padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #0f172a; font-size: 11px; }
+            body { margin: 0; padding: 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #17231f; font-size: 11px; }
             h1 { font-size: 14px; margin: 0 0 2px; text-align: center; }
             .muted { color: #64748b; text-align: center; margin: 0; font-size: 9px; }
             .divider { border-top: 1px dashed #cbd5e1; margin: 10px 0; }
@@ -474,12 +474,12 @@ export default function OwnerPosPage() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#eaf7f4] px-3 py-1.5 text-[10px] font-semibold text-primary">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#f1e8d8] px-3 py-1.5 text-[10px] font-semibold text-primary">
             <Store className="size-3.5" />
             Mode Kasir &amp; Pesanan Langsung
           </span>
           <div className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-full bg-[#dff3ee] text-[9px] font-bold text-primary">
+            <span className="flex size-8 items-center justify-center rounded-full bg-[#dce8dc] text-[9px] font-bold text-primary">
               {initials(session.name)}
             </span>
             <div className="min-w-0">
@@ -502,7 +502,7 @@ export default function OwnerPosPage() {
       <div className="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_370px]">
         <div className="min-w-0 space-y-4">
           <section className="rounded-2xl border border-line bg-white p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] sm:p-4">
-            <div className="grid gap-1.5 rounded-xl bg-[#f1f4fd] p-1.5 sm:grid-cols-3">
+            <div className="grid gap-1.5 rounded-xl bg-[#f5f0e4] p-1.5 sm:grid-cols-3">
               {orderTypes.map(({ id, label, icon: Icon }) => {
                 const active = orderType === id
                 return (
@@ -527,7 +527,7 @@ export default function OwnerPosPage() {
               <button
                 type="button"
                 onClick={handleScan}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#f1f4fd] px-3 text-[10px] font-semibold text-primary transition hover:bg-[#e8edfa]"
+                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#f5f0e4] px-3 text-[10px] font-semibold text-primary transition hover:bg-[#efe7d3]"
               >
                 <Barcode className="size-4" />
                 Scan Barcode
@@ -561,8 +561,8 @@ export default function OwnerPosPage() {
                     onClick={() => setCategory(chip.id)}
                     className={`inline-flex h-8 items-center gap-1 rounded-full px-3 text-[9.5px] font-semibold transition ${
                       active
-                        ? 'bg-[#dff3ee] text-primary'
-                        : 'bg-[#f1f4fd] text-slate-500 hover:bg-[#e8edfa] hover:text-ink'
+                        ? 'bg-[#dce8dc] text-primary'
+                        : 'bg-[#f5f0e4] text-slate-500 hover:bg-[#efe7d3] hover:text-ink'
                     }`}
                   >
                     {chip.label} ({chip.count})
@@ -588,7 +588,7 @@ export default function OwnerPosPage() {
                 const isHabis = stockStatus === 'habis'
                 const isMenipis = stockStatus === 'menipis'
                 const tile = productTiles[product.category] ?? {
-                  bg: 'from-[#eef2f7] to-[#dbe3ec]',
+                  bg: 'from-[#f5f0e4] to-[#dbe3ec]',
                   text: 'text-slate-600',
                 }
 
@@ -597,7 +597,7 @@ export default function OwnerPosPage() {
                     key={product.id}
                     className={`flex flex-col rounded-2xl border bg-white p-2.5 transition ${
                       line
-                        ? 'border-primary shadow-[0_0_0_1px_rgba(15,118,110,0.12)]'
+                        ? 'border-primary shadow-[0_0_0_1px_rgba(11,59,52,0.12)]'
                         : 'border-line hover:border-primary/30'
                     }`}
                   >
@@ -665,8 +665,8 @@ export default function OwnerPosPage() {
                         isHabis
                           ? 'cursor-not-allowed bg-slate-100 text-slate-400'
                           : line
-                            ? 'bg-[#dff3ee] text-primary hover:bg-[#d2eee7]'
-                            : 'bg-[#f1f4fd] text-primary hover:bg-[#e6ecfa]'
+                            ? 'bg-[#dce8dc] text-primary hover:bg-[#dce8dc]'
+                            : 'bg-[#f5f0e4] text-primary hover:bg-[#efe7d3]'
                       }`}
                     >
                       {isHabis ? (
@@ -689,7 +689,7 @@ export default function OwnerPosPage() {
             </div>
           )}
 
-          <div className="flex flex-col gap-2 rounded-2xl border border-[#d9f0e8] bg-[#f0faf7] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 rounded-2xl border border-[#dce8dc] bg-[#faf7f1] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-start gap-2 text-[9.5px] leading-relaxed text-slate-600">
               <RefreshCw className="mt-0.5 size-3.5 shrink-0 text-primary" />
               Sinkronisasi inventaris langsung aktif: Pembelian POS akan otomatis memotong
@@ -704,7 +704,7 @@ export default function OwnerPosPage() {
 
         <aside className="space-y-4 xl:sticky xl:top-[88px] xl:max-h-[calc(100vh_-_104px)] xl:self-start xl:overflow-y-auto xl:pr-1">
           {lastOrder && (
-            <div className="rounded-2xl border border-[#cfe8e3] bg-[#eafaf4] p-3.5">
+            <div className="rounded-2xl border border-[#e6dccb] bg-[#dce8dc] p-3.5">
               <div className="flex items-start gap-2.5">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
                 <div className="min-w-0">
@@ -731,12 +731,12 @@ export default function OwnerPosPage() {
                 <ShoppingCart className="size-4 text-primary" />
                 Rincian Kasir
               </h2>
-              <span className="rounded-full bg-[#eaf7f4] px-2.5 py-1 text-[8.5px] font-semibold text-primary">
+              <span className="rounded-full bg-[#f1e8d8] px-2.5 py-1 text-[8.5px] font-semibold text-primary">
                 {cartLines.length} Item Terpilih
               </span>
             </div>
 
-            <div className="mt-3 rounded-xl bg-[#f1f4fd] p-3">
+            <div className="mt-3 rounded-xl bg-[#f5f0e4] p-3">
               <div className="flex items-center justify-between gap-2">
                 <p className="inline-flex items-center gap-1.5 text-[9.5px] font-bold text-ink">
                   <User className="size-3.5 text-primary" />
@@ -820,7 +820,7 @@ export default function OwnerPosPage() {
             ) : (
               <div className="mt-3 max-h-[300px] space-y-2 overflow-y-auto pr-0.5">
                 {cartLines.map(({ product, qty }) => (
-                  <div key={product.id} className="rounded-xl bg-[#f7f9fc] p-2.5">
+                  <div key={product.id} className="rounded-xl bg-[#faf7f1] p-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <p className="truncate text-[10px] font-bold text-ink">
@@ -872,7 +872,7 @@ export default function OwnerPosPage() {
               </div>
             )}
 
-            <div className="mt-3 rounded-xl bg-[#eef1fb] p-3">
+            <div className="mt-3 rounded-xl bg-[#f5f0e4] p-3">
               <div className="flex items-center justify-between text-[9.5px] text-slate-600">
                 <span>Subtotal Produk ({totalQty} pcs)</span>
                 <span className="font-semibold text-ink">{formatRupiah(subtotal)}</span>
@@ -924,8 +924,8 @@ export default function OwnerPosPage() {
                     onClick={() => setPaymentMethod(id)}
                     className={`flex min-h-[54px] flex-col items-center justify-center gap-1 rounded-lg border px-1 py-1.5 text-center transition ${
                       active
-                        ? 'border-primary/40 bg-[#dff3ee] text-primary'
-                        : 'border-transparent bg-[#f1f4fd] text-slate-500 hover:bg-[#e8edfa]'
+                        ? 'border-primary/40 bg-[#dce8dc] text-primary'
+                        : 'border-transparent bg-[#f5f0e4] text-slate-500 hover:bg-[#efe7d3]'
                     }`}
                   >
                     <Icon className={`size-4 ${active ? 'text-primary' : 'text-slate-400'}`} />
@@ -937,7 +937,7 @@ export default function OwnerPosPage() {
             </div>
 
             {paymentMethod === 'tunai' ? (
-              <div className="mt-2.5 rounded-xl bg-[#eef1fb] p-3">
+              <div className="mt-2.5 rounded-xl bg-[#f5f0e4] p-3">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[9px] text-slate-500">Uang Diterima:</span>
                   <div className="flex items-center gap-1 rounded-lg bg-white px-2 py-1">
@@ -987,7 +987,7 @@ export default function OwnerPosPage() {
                 </div>
               </div>
             ) : (
-              <div className="mt-2.5 rounded-xl bg-[#eef1fb] p-3 text-[9px] leading-relaxed text-slate-500">
+              <div className="mt-2.5 rounded-xl bg-[#f5f0e4] p-3 text-[9px] leading-relaxed text-slate-500">
                 Pembayaran {paymentLabels[paymentMethod]} dicatat{' '}
                 <span className="font-semibold text-primary">lunas</span> saat transaksi
                 diselesaikan.
@@ -1024,7 +1024,7 @@ export default function OwnerPosPage() {
             </div>
 
             {cartLines.length > 0 && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#eafaf4] p-3">
+              <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#dce8dc] p-3">
                 <CheckCircle2 className="mt-0.5 size-3.5 shrink-0 text-primary" />
                 <p className="text-[8.5px] leading-relaxed text-slate-500">
                   Pesanan ini langsung memotong stok produk dan membukukan pemasukan kas{' '}
@@ -1041,7 +1041,7 @@ export default function OwnerPosPage() {
         <div
           className={`fixed bottom-5 left-4 right-4 z-50 flex max-w-sm items-start gap-2.5 rounded-xl border p-3 shadow-lg sm:left-auto sm:right-5 ${
             toast.tone === 'success'
-              ? 'border-[#bde8db] bg-[#f0fdf9]'
+              ? 'border-[#dce8dc] bg-[#faf7f1]'
               : toast.tone === 'danger'
                 ? 'border-[#fecaca] bg-[#fff7f7]'
                 : 'border-line bg-white'

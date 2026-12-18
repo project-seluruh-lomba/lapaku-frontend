@@ -24,7 +24,7 @@ import {
 import CustomerShell from '../../components/customer/CustomerShell';
 import { ProductImage, getFlashSale } from '../../components/customer/ui';
 import ChatProductCard from '../../components/chat/ChatProductCard';
-import { customerChatApi } from '../../lib/api/services';
+import { customerChatApi, publicStorefrontApi } from '../../lib/api/services';
 import type {
   ChatMessage,
   ChatProduct,
@@ -32,7 +32,8 @@ import type {
   CustomerChatConversation,
 } from '../../lib/api/types';
 import { getCustomerSession, type CustomerSession } from '../../lib/customer-auth';
-import { products, type DemoProduct } from '../../lib/customer/demo-data';
+import type { DemoProduct } from '../../lib/customer/demo-data';
+import { mapPublicProduct } from '../../lib/customer/public-catalog';
 import {
   CHAT_MODERATION_BANNER,
   getChatBlockWarning,
@@ -315,14 +316,23 @@ function CustomerChatContent({ session }: { session: CustomerSession }) {
   const activeShop: ChatShopRef | null =
     messagesQuery.data?.conversation.shop ?? activeConversation?.shop ?? null;
   const productParam = searchParams.get('produk');
-  const attachedProduct = useMemo(() => {
-    if (!productParam) return null;
-    const product = products.find((item) => item.id === productParam);
-    if (!product) return null;
-    const currentShopSlug = activeShop?.slug ?? shopSlug;
-    if (currentShopSlug && product.shopSlug !== currentShopSlug) return null;
-    return product;
-  }, [productParam, activeShop?.slug, shopSlug]);
+  const currentShopSlug = activeShop?.slug ?? shopSlug ?? null;
+  // Produk yang mau ditanyakan diambil dari backend (bukan data demo), supaya
+  // kotak pesanan di atas input tetap muncul untuk produk asli toko.
+  const attachedProductQuery = useQuery({
+    queryKey: ['chat-attached-product', currentShopSlug, productParam],
+    queryFn: () =>
+      publicStorefrontApi.shopProduct(currentShopSlug as string, productParam as string),
+    enabled: Boolean(productParam && currentShopSlug),
+    retry: false,
+  });
+  const attachedProduct: DemoProduct | null = useMemo(
+    () =>
+      productParam && attachedProductQuery.data
+        ? mapPublicProduct(attachedProductQuery.data)
+        : null,
+    [productParam, attachedProductQuery.data],
+  );
   const ownerLastReadAt = messagesQuery.data?.conversation.ownerLastReadAt ?? null;
   const unreadTotal = conversationList.reduce(
     (total, conversation) => total + conversation.unreadCount,

@@ -163,7 +163,7 @@ export default function OwnerReportExportModal({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e7f4f1] text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
             <Download className="size-5" />
           </span>
           <div>
@@ -171,7 +171,7 @@ export default function OwnerReportExportModal({
               <h2 id="report-export-title" className="text-[16px] font-bold text-ink">
                 Ekspor Laporan CSV
               </h2>
-              <span className="rounded bg-[#eef2ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#3b5bdb]">
+              <span className="rounded bg-[#eef4ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#2563eb]">
                 Excel &amp; Sheets
               </span>
             </div>
@@ -206,13 +206,13 @@ export default function OwnerReportExportModal({
               aria-pressed={active}
               className={`relative rounded-xl border p-3 text-left transition ${
                 active
-                  ? 'border-primary bg-[#e7f4f1]'
+                  ? 'border-primary bg-[#dce8dc]'
                   : 'border-line bg-white hover:bg-slate-50'
               }`}
             >
               <span
                 className={`flex size-7 items-center justify-center rounded-full ${
-                  active ? 'bg-primary text-white' : 'bg-[#eef2ff] text-[#3b5bdb]'
+                  active ? 'bg-primary text-white' : 'bg-[#eef4ff] text-[#2563eb]'
                 }`}
               >
                 <FileSpreadsheet className="size-3.5" />
@@ -244,7 +244,7 @@ export default function OwnerReportExportModal({
               key={days}
               type="button"
               onClick={() => handleQuickRange(days)}
-              className="rounded-md bg-[#f1f5f9] px-2 py-1 text-[9px] font-semibold text-slate-600 transition hover:bg-slate-200"
+              className="rounded-md bg-[#f5f0e4] px-2 py-1 text-[9px] font-semibold text-slate-600 transition hover:bg-slate-200"
             >
               {days} hari
             </button>
@@ -261,7 +261,7 @@ export default function OwnerReportExportModal({
             min={reportMinIso}
             max={end > reportTodayIso ? reportTodayIso : end}
             onChange={(event) => setStart(event.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+            className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
           />
         </label>
         <label className="block">
@@ -272,7 +272,7 @@ export default function OwnerReportExportModal({
             min={start}
             max={reportTodayIso}
             onChange={(event) => setEnd(event.target.value)}
-            className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+            className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
           />
         </label>
       </div>
@@ -312,7 +312,7 @@ export default function OwnerReportExportModal({
         </div>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f1f5f9] px-3 py-2.5">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#f5f0e4] px-3 py-2.5">
         <p className="text-[10px] text-slate-500">
           Perkiraan isi file:{' '}
           <span className="font-bold text-ink">{rowCount} baris data</span>

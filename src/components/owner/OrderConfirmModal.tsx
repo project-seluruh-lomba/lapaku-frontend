@@ -102,9 +102,9 @@ export default function OrderConfirmModal({
         aria-labelledby="order-confirm-title"
         className="relative z-10 flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-3xl bg-white shadow-2xl sm:max-w-[520px] sm:rounded-2xl"
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[#e8ecf5] px-5 pb-4 pt-5 sm:px-6">
+        <div className="flex items-start justify-between gap-3 border-b border-[#e6dccb] px-5 pb-4 pt-5 sm:px-6">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#dcf7ee] text-primary">
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#dce8dc] text-primary">
               {isProcess ? (
                 <HandPlatter className="size-[22px]" />
               ) : (
@@ -136,7 +136,7 @@ export default function OrderConfirmModal({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto bg-[#f6f8fe] px-4 py-4 sm:px-6">
-          <div className="rounded-xl bg-[#eef1fb] p-4">
+          <div className="rounded-xl bg-[#f5f0e4] p-4">
             <div className="flex flex-wrap items-start justify-between gap-2">
               <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-slate-500">
                 Ringkasan Pesanan &amp; Verifikasi
@@ -185,8 +185,8 @@ export default function OrderConfirmModal({
                   aria-pressed={readiness === 'recommended'}
                   className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left transition ${
                     readiness === 'recommended'
-                      ? 'border-primary bg-[#eafaf4]'
-                      : 'border-[#e6eaf5] bg-[#f1f3fc] hover:border-primary/30'
+                      ? 'border-primary bg-[#dce8dc]'
+                      : 'border-[#e6dccb] bg-[#eef4ff] hover:border-primary/30'
                   }`}
                 >
                   <span
@@ -216,8 +216,8 @@ export default function OrderConfirmModal({
                   aria-pressed={readiness === 'thirty'}
                   className={`flex items-start gap-2.5 rounded-xl border px-3.5 py-3 text-left transition ${
                     readiness === 'thirty'
-                      ? 'border-primary bg-[#eafaf4]'
-                      : 'border-[#e6eaf5] bg-[#f1f3fc] hover:border-primary/30'
+                      ? 'border-primary bg-[#dce8dc]'
+                      : 'border-[#e6dccb] bg-[#eef4ff] hover:border-primary/30'
                   }`}
                 >
                   <span
@@ -247,7 +247,7 @@ export default function OrderConfirmModal({
               </p>
             </>
           ) : (
-            <p className="mt-4 flex items-start gap-2 rounded-xl bg-[#eef9f6] p-3.5 text-[10.5px] leading-relaxed text-slate-600">
+            <p className="mt-4 flex items-start gap-2 rounded-xl bg-[#f1e8d8] p-3.5 text-[10.5px] leading-relaxed text-slate-600">
               <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>
                 <span className="font-bold text-ink">
@@ -259,7 +259,7 @@ export default function OrderConfirmModal({
             </p>
           )}
 
-          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#eef1fb] px-3.5 py-3">
+          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#f5f0e4] px-3.5 py-3">
             <input
               type="checkbox"
               checked={notifyWhatsApp}
@@ -282,11 +282,11 @@ export default function OrderConfirmModal({
           </label>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-[#e8ecf5] bg-[#f7f9fe] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+        <div className="flex flex-col-reverse gap-2 border-t border-[#e6dccb] bg-[#f7f9fe] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-11 items-center justify-center rounded-xl border border-[#e3e8f2] bg-white px-4 text-[11.5px] font-semibold text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:bg-slate-50 sm:w-auto"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-[#e6dccb] bg-white px-4 text-[11.5px] font-semibold text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:bg-slate-50 sm:w-auto"
           >
             Batal / Kembali
           </button>

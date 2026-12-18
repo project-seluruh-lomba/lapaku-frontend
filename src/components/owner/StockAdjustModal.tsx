@@ -45,8 +45,8 @@ function capitalize(value: string) {
 function getEstimateMeta(stock: number, minStock: number) {
   if (stock <= 0) return { label: 'Habis', className: 'bg-[#fde7e7] text-[#b91c1c]' }
   if (stock <= minStock) return { label: 'Menipis', className: 'bg-[#fdf0d3] text-[#b45309]' }
-  if (stock > minStock * 3) return { label: 'Melimpah', className: 'bg-[#d9f7ea] text-primary' }
-  return { label: 'Aman', className: 'bg-[#d9f7ea] text-primary' }
+  if (stock > minStock * 3) return { label: 'Melimpah', className: 'bg-[#dce8dc] text-primary' }
+  return { label: 'Aman', className: 'bg-[#dce8dc] text-primary' }
 }
 
 export default function StockAdjustModal({
@@ -103,13 +103,13 @@ export default function StockAdjustModal({
     win.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8" />
 <title>Label Batch ${escape(product.sku)}</title>
 <style>
-  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#0f172a}
-  .card{border:2px dashed #0f766e;border-radius:14px;padding:18px}
+  body{font-family:Arial,Helvetica,sans-serif;margin:24px;color:#17231f}
+  .card{border:2px dashed #0b3b34;border-radius:14px;padding:18px}
   h1{font-size:16px;margin:0 0 2px}
   .sku{font-size:11px;color:#64748b;letter-spacing:.08em}
   .row{display:flex;justify-content:space-between;font-size:12px;margin-top:12px}
   .big{font-size:34px;font-weight:800;margin:14px 0 0}
-  .note{margin-top:12px;font-size:11px;line-height:1.5;border-top:1px solid #e2e8f0;padding-top:10px}
+  .note{margin-top:12px;font-size:11px;line-height:1.5;border-top:1px solid #e6dccb;padding-top:10px}
   .muted{color:#64748b}
 </style></head><body>
   <div class="card">
@@ -166,7 +166,7 @@ export default function StockAdjustModal({
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-5 sm:px-6">
-          <div className="flex items-center gap-3 rounded-xl bg-[#f4f7fb] p-3">
+          <div className="flex items-center gap-3 rounded-xl bg-[#faf7f1] p-3">
             <span className="flex size-14 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-[#f7e8d2] to-[#e3c8a5] text-[15px] font-extrabold text-[#8a5a2b]">
               {product.name
                 .split(' ')
@@ -199,7 +199,7 @@ export default function StockAdjustModal({
               </p>
               <p className="text-[10px] text-slate-500">Pilih arah mutasi barang</p>
             </div>
-            <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-[#f1f4fa] p-1">
+            <div className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-[#f5f0e4] p-1">
               {(
                 [
                   { key: 'tambah', label: 'Tambah Stok Dapur' },
@@ -218,7 +218,7 @@ export default function StockAdjustModal({
                     }}
                     className={`flex items-center justify-center gap-2 rounded-lg px-2 py-2.5 text-[11.5px] font-semibold transition ${
                       active
-                        ? 'border border-[#bfe3da] bg-white text-ink shadow-sm'
+                        ? 'border border-[#dce8dc] bg-white text-ink shadow-sm'
                         : 'border border-transparent text-slate-500 hover:text-slate-700'
                     }`}
                   >
@@ -247,11 +247,11 @@ export default function StockAdjustModal({
               type="button"
               onClick={() => changeAmount(amount - 1)}
               aria-label={`Kurangi jumlah ${unit}`}
-              className="flex w-11 shrink-0 items-center justify-center rounded-xl bg-[#f1f4fa] text-slate-600 transition hover:bg-[#e6ebf5]"
+              className="flex w-11 shrink-0 items-center justify-center rounded-xl bg-[#f5f0e4] text-slate-600 transition hover:bg-[#e6ebf5]"
             >
               <Minus className="size-4" />
             </button>
-            <div className="relative flex flex-1 items-center justify-center rounded-xl bg-[#f1f4fa]">
+            <div className="relative flex flex-1 items-center justify-center rounded-xl bg-[#f5f0e4]">
               <input
                 type="text"
                 inputMode="numeric"
@@ -290,7 +290,7 @@ export default function StockAdjustModal({
                   className={`rounded-full border px-2.5 py-1 text-[9.5px] font-semibold transition ${
                     active
                       ? 'border-primary/40 bg-primary-soft text-primary'
-                      : 'border-[#e6ebf5] bg-[#f4f7fb] text-slate-600 hover:border-slate-300'
+                      : 'border-[#e6ebf5] bg-[#faf7f1] text-slate-600 hover:border-slate-300'
                   }`}
                 >
                   {mode === 'tambah' ? '+' : '−'}
@@ -302,13 +302,13 @@ export default function StockAdjustModal({
             <button
               type="button"
               onClick={() => changeAmount(10)}
-              className="rounded-full border border-[#e6ebf5] bg-[#f4f7fb] px-2.5 py-1 text-[9.5px] font-semibold text-slate-600 transition hover:border-slate-300"
+              className="rounded-full border border-[#e6ebf5] bg-[#faf7f1] px-2.5 py-1 text-[9.5px] font-semibold text-slate-600 transition hover:border-slate-300"
             >
               1 Kloter Penuh
             </button>
           </div>
 
-          <div className="mt-4 rounded-xl bg-[#f4f7fb] p-3.5">
+          <div className="mt-4 rounded-xl bg-[#faf7f1] p-3.5">
             <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] sm:items-center">
               <div>
                 <p className="text-[9.5px] text-slate-500">Stok Saat Ini</p>
@@ -369,10 +369,10 @@ export default function StockAdjustModal({
                     key={option.label}
                     className={`flex cursor-pointer items-center gap-2 rounded-lg border px-2.5 py-2.5 text-[10.5px] font-medium transition ${
                       active
-                        ? 'border-[#bfe3da] bg-[#e9f7f3] text-ink'
+                        ? 'border-[#dce8dc] bg-[#f1e8d8] text-ink'
                         : option.danger
-                          ? 'border-[#e6ebf5] bg-[#f7f9fc] text-[#b91c1c] hover:border-slate-300'
-                          : 'border-[#e6ebf5] bg-[#f7f9fc] text-slate-600 hover:border-slate-300'
+                          ? 'border-[#e6ebf5] bg-[#faf7f1] text-[#b91c1c] hover:border-slate-300'
+                          : 'border-[#e6ebf5] bg-[#faf7f1] text-slate-600 hover:border-slate-300'
                     }`}
                   >
                     <input
@@ -413,7 +413,7 @@ export default function StockAdjustModal({
               value={note}
               onChange={(event) => setNote(event.target.value)}
               placeholder="Contoh: Batch oven pagi kloter #045, selesai pk 09.30 WIB"
-              className="mt-2 w-full resize-none rounded-xl border border-transparent bg-[#f4f7fb] px-3.5 py-3 text-[11.5px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-2 w-full resize-none rounded-xl border border-transparent bg-[#faf7f1] px-3.5 py-3 text-[11.5px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </div>
 

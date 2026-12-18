@@ -111,6 +111,35 @@ export type RegisterOwnerInput = {
   storeDescription: string
   storeAddress: string
   nib: string
+  otpCode: string
+}
+
+export type OwnerRegisterOtpResult = {
+  phone: string
+  phoneMasked: string
+  expiresAt: string
+  expiresInSeconds: number
+  resendAfterSeconds: number
+  devOtp?: string
+}
+
+function otpErrorMessage(error: any, fallback: string): string {
+  const message = error?.userMessage || error?.response?.data?.message || fallback
+  return Array.isArray(message) ? message.join(' ') : message
+}
+
+export async function requestOwnerRegisterOtp(
+  phone: string,
+): Promise<OwnerRegisterOtpResult> {
+  try {
+    return await authApi.requestOwnerRegisterOtp({ phone: phone.trim() })
+  } catch (error: any) {
+    const status = error?.response?.status ?? error?.statusCode
+    const message = otpErrorMessage(error, 'Gagal mengirim kode OTP. Coba lagi.')
+    if (status === 409) throw new AuthError('phone-taken', message)
+    if (status === 429) throw new AuthError('otp-cooldown', message)
+    throw new AuthError('unknown', message)
+  }
 }
 
 export async function registerOwner(input: RegisterOwnerInput): Promise<OwnerSession> {
@@ -124,6 +153,7 @@ export async function registerOwner(input: RegisterOwnerInput): Promise<OwnerSes
       description: input.storeDescription.trim(),
       address: input.storeAddress.trim(),
       nib: input.nib?.trim() || undefined,
+      otpCode: input.otpCode.trim(),
     })
     const user = result.user ?? result
     const shop = result.shop

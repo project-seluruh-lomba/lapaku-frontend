@@ -82,7 +82,7 @@ export const ownerStoreProfile: StoreProfileData = {
   deliveryServices: [
     {
       label: 'Instan & Same-day Jabodetabek',
-      description: 'Dikirim dengan kurir instan mitra Ratis',
+      description: 'Dikirim dengan kurir instan mitra Lapaku',
     },
     {
       label: 'Paket Khusus Frozen & Pastry Next-Day',
@@ -136,7 +136,7 @@ export const ownerStoreProfile: StoreProfileData = {
       title: 'Toko Disetujui & Aktif',
       date: '24 November 2026, 10:15 WIB',
       description:
-        'Verifikasi dokumen NIB dan foto dapur disetujui penuh oleh Admin Ratis. Toko resmi berstatus mitra aktif storefront.',
+        'Verifikasi dokumen NIB dan foto dapur disetujui penuh oleh Admin Lapaku. Toko resmi berstatus mitra aktif storefront.',
       actor: 'Admin: Hendra Kusuma (Kepatuhan UMKM)',
       tone: 'success',
       current: true,
@@ -156,7 +156,7 @@ export const ownerStoreProfile: StoreProfileData = {
       date: '22 November 2026, 14:00 WIB',
       description:
         '"Foto tampak depan dapur agak buram dan perlu pencahayaan lebih jelas pada display produk hamper."',
-      actor: 'Admin: Tim Kurasi Ratis',
+      actor: 'Admin: Tim Kurasi Lapaku',
       tone: 'danger',
       isReason: true,
     },
@@ -165,7 +165,7 @@ export const ownerStoreProfile: StoreProfileData = {
       title: 'Pendaftaran Toko Baru',
       date: '20 November 2026, 09:30 WIB',
       description:
-        'Akun pemilik toko didaftarkan pertama kali untuk pembukaan storefront Ratis Bisnis.',
+        'Akun pemilik toko didaftarkan pertama kali untuk pembukaan storefront Lapaku Bisnis.',
       actor: 'Aktor: Bu Sari (Pemilik Toko)',
       tone: 'success',
     },

@@ -536,7 +536,7 @@ export default function OwnerStorefrontPreviewPage() {
       <div
         className={`relative mt-5 overflow-hidden rounded-2xl border p-4 sm:p-5 ${
           isActive
-            ? 'border-[#b8e7df] bg-gradient-to-r from-[#d9f5ef] via-[#e9f9f5] to-[#ddf4ef]'
+            ? 'border-[#e6dccb] bg-gradient-to-r from-[#d9f5ef] via-[#f1e8d8] to-[#dce8dc]'
             : 'border-amber-200 bg-gradient-to-r from-amber-50 via-orange-50 to-amber-50'
         }`}
       >
@@ -549,7 +549,7 @@ export default function OwnerStorefrontPreviewPage() {
         <div className="relative flex items-start gap-3.5">
           <span
             className={`flex size-11 shrink-0 items-center justify-center rounded-full text-white shadow-sm ${
-              isActive ? 'bg-[#0f766e]' : 'bg-amber-500'
+              isActive ? 'bg-[#0b3b34]' : 'bg-amber-500'
             }`}
           >
             <BannerIcon className="size-5" />
@@ -646,7 +646,7 @@ export default function OwnerStorefrontPreviewPage() {
                     <div className="rounded-2xl border border-line bg-white p-4 shadow-[0_12px_30px_-24px_rgba(15,23,42,0.45)] sm:p-5">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                         <div className="relative -mt-10 w-fit shrink-0 sm:-mt-9">
-                          <div className="flex size-[68px] items-center justify-center rounded-2xl border-4 border-white bg-[#0f766e] text-white shadow-md sm:size-[78px]">
+                          <div className="flex size-[68px] items-center justify-center rounded-2xl border-4 border-white bg-[#0b3b34] text-white shadow-md sm:size-[78px]">
                             <Soup className="size-8" strokeWidth={1.6} />
                           </div>
                           <span className="absolute -bottom-1 -right-1 flex size-6 items-center justify-center rounded-full border-2 border-white bg-[#22c55e] text-white">
@@ -658,7 +658,7 @@ export default function OwnerStorefrontPreviewPage() {
                           <h2 className="truncate text-[18px] font-extrabold tracking-tight text-ink sm:text-[20px]">
                             {session.storeName}
                           </h2>
-                          <span className="mt-1 inline-flex rounded-md bg-[#d8f5ec] px-1.5 py-0.5 text-[9px] font-bold text-primary">
+                          <span className="mt-1 inline-flex rounded-md bg-[#dce8dc] px-1.5 py-0.5 text-[9px] font-bold text-primary">
                             Toko Asli UMKM
                           </span>
                           <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
@@ -860,7 +860,7 @@ export default function OwnerStorefrontPreviewPage() {
             <div className="mt-4 flex items-start gap-3">
               <span
                 className={`flex size-9 shrink-0 items-center justify-center rounded-full ${
-                  isActive ? 'bg-[#e3f5ef] text-primary' : 'bg-amber-50 text-amber-600'
+                  isActive ? 'bg-[#dce8dc] text-primary' : 'bg-amber-50 text-amber-600'
                 }`}
               >
                 <StatusIcon className="size-[18px]" />
@@ -879,7 +879,7 @@ export default function OwnerStorefrontPreviewPage() {
 
             <div className="mt-4">
               <p className="text-[10px] text-slate-500">Tautan Toko Publik:</p>
-              <div className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-3">
+              <div className="mt-1.5 flex h-10 items-center gap-2 rounded-xl border border-line bg-[#faf7f1] px-3">
                 <span className="min-w-0 flex-1 truncate text-[9.5px] text-slate-600">
                   {publicUrl.replace('https://', '')}
                 </span>
@@ -906,7 +906,7 @@ export default function OwnerStorefrontPreviewPage() {
               <button
                 type="button"
                 onClick={handleWhatsApp}
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#d9f5ec] px-2 text-[9.5px] font-semibold leading-tight text-[#0f766e] transition hover:bg-[#c8f0e3]"
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl bg-[#dce8dc] px-2 text-[9.5px] font-semibold leading-tight text-[#0b3b34] transition hover:bg-[#dce8dc]"
               >
                 <MessageCircle className="size-4 shrink-0" />
                 Kirim via WA
@@ -945,7 +945,7 @@ export default function OwnerStorefrontPreviewPage() {
                 Ringkasan Katalog {session.storeName}
               </p>
               <div className="mt-3 grid grid-cols-3 gap-2">
-                <div className="rounded-xl bg-[#eef2ff] px-2 py-3 text-center">
+                <div className="rounded-xl bg-[#eef4ff] px-2 py-3 text-center">
                   <p className="text-base font-extrabold leading-none text-ink">
                     {totalProducts}
                   </p>
@@ -1016,20 +1016,20 @@ export default function OwnerStorefrontPreviewPage() {
             >
               <defs>
                 <linearGradient id="visitorArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#0f766e" stopOpacity="0.15" />
-                  <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#0b3b34" stopOpacity="0.15" />
+                  <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
                 </linearGradient>
               </defs>
               <path d={visitorArea} fill="url(#visitorArea)" />
               <path
                 d={visitorLine}
                 fill="none"
-                stroke="#0f766e"
+                stroke="#0b3b34"
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
-              <circle cx="100" cy="6" r="2.4" fill="#0f766e" />
+              <circle cx="100" cy="6" r="2.4" fill="#0b3b34" />
             </svg>
 
             <p className="mt-2 text-[9.5px] leading-relaxed text-slate-500">
@@ -1045,7 +1045,7 @@ export default function OwnerStorefrontPreviewPage() {
           role="status"
           className={`fixed bottom-20 right-4 z-50 max-w-[320px] rounded-xl px-4 py-3 text-xs font-semibold shadow-lg lg:bottom-6 ${
             toast.tone === 'success'
-              ? 'bg-[#0f766e] text-white'
+              ? 'bg-[#0b3b34] text-white'
               : toast.tone === 'danger'
                 ? 'bg-red-600 text-white'
                 : 'bg-slate-900 text-white'

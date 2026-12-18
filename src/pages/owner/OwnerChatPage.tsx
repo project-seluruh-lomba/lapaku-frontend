@@ -48,8 +48,8 @@ const ORDER_STATUS_META: Record<CustomerOrderStatus, { label: string; className:
 }
 
 const AVATAR_TONES = [
-  'bg-[#d8f5ec] text-primary',
-  'bg-[#e2e7ff] text-[#3b5bdb]',
+  'bg-[#dce8dc] text-primary',
+  'bg-[#dbeafe] text-[#2563eb]',
   'bg-[#dbe1ff] text-[#003ea8]',
   'bg-[#bdece2] text-[#224e47]',
 ]
@@ -156,7 +156,7 @@ function MessageBubble({
               className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm sm:max-w-[70%] ${
                 mine
                   ? 'rounded-tr-sm bg-primary text-white'
-                  : 'rounded-tl-sm border border-line/60 bg-[#f2f3ff] text-ink'
+                  : 'rounded-tl-sm border border-line/60 bg-[#eef4ff] text-ink'
               }`}
             >
               <p className="whitespace-pre-line break-words">{message.body}</p>
@@ -175,7 +175,7 @@ function MessageBubble({
         className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm shadow-sm sm:max-w-[70%] ${
           mine
             ? 'rounded-tr-sm bg-primary text-white'
-            : 'rounded-tl-sm border border-line/60 bg-[#f2f3ff] text-ink'
+            : 'rounded-tl-sm border border-line/60 bg-[#eef4ff] text-ink'
         }`}
       >
         <p className="whitespace-pre-line break-words">{message.body}</p>
@@ -196,7 +196,7 @@ function MessageBubble({
 function FailedMessageBubble({ message }: { message: ChatMessage }) {
   return (
     <div className="flex flex-col items-end">
-      <div className="relative max-w-[85%] rounded-2xl rounded-tr-sm bg-[#f2f3ff] px-4 py-2.5 pr-8 text-sm text-ink ring-1 ring-red-200 sm:max-w-[70%]">
+      <div className="relative max-w-[85%] rounded-2xl rounded-tr-sm bg-[#eef4ff] px-4 py-2.5 pr-8 text-sm text-ink ring-1 ring-red-200 sm:max-w-[70%]">
         <p className="whitespace-pre-line break-words opacity-80">{message.body}</p>
         <span
           className="absolute right-2 bottom-2 inline-flex size-4 items-center justify-center rounded-full bg-red-600 text-white"
@@ -570,7 +570,7 @@ export default function OwnerChatPage() {
               </div>
 
               {latestOrder && (
-                <div className="mx-4 mt-3 flex shrink-0 flex-col gap-3 rounded-xl border border-[#9cf2e8] bg-primary-soft/40 px-3 py-2.5 sm:mx-5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mx-4 mt-3 flex shrink-0 flex-col gap-3 rounded-xl border border-[#dce8dc] bg-primary-soft/40 px-3 py-2.5 sm:mx-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
                       <ShoppingBag className="size-5" aria-hidden="true" />
@@ -631,7 +631,7 @@ export default function OwnerChatPage() {
                 className="mt-3 flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto px-4 py-4 sm:px-5"
                 style={{
                   backgroundColor: '#faf8ff',
-                  backgroundImage: 'radial-gradient(rgba(15, 118, 110, 0.08) 1px, transparent 1px)',
+                  backgroundImage: 'radial-gradient(rgba(11, 59, 52, 0.08) 1px, transparent 1px)',
                   backgroundSize: '20px 20px',
                 }}
               >
@@ -661,7 +661,7 @@ export default function OwnerChatPage() {
                   messageGroups.map((group) => (
                     <div key={group.label} className="flex flex-col gap-3">
                       <div className="flex justify-center py-1">
-                        <span className="rounded-full bg-[#f2f3ff] px-3 py-1 text-[11px] font-medium text-muted">
+                        <span className="rounded-full bg-[#eef4ff] px-3 py-1 text-[11px] font-medium text-muted">
                           {group.label}
                         </span>
                       </div>

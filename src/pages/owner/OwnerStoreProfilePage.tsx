@@ -65,7 +65,7 @@ const statusBannerMeta: Record<
 > = {
   aktif: {
     icon: ShieldCheck,
-    wrapperClassName: 'border-[#c9ece3] bg-[#e8f8f3]',
+    wrapperClassName: 'border-[#dce8dc] bg-[#dce8dc]',
     iconWrapperClassName: 'bg-white text-primary',
     title: 'Status Toko: Aktif & Terverifikasi Platform',
   },
@@ -99,7 +99,7 @@ const photoVisuals: Record<
   },
   front: {
     icon: Store,
-    className: 'from-[#e3ebdd] via-[#cbd9c1] to-[#a6b99a] text-[#4b5f3d]',
+    className: 'from-[#e3ebdd] via-[#dce8dc] to-[#a6b99a] text-[#4b5f3d]',
   },
   pickup: {
     icon: PackageCheck,
@@ -123,7 +123,7 @@ function CardHeader({
   return (
     <div className="flex items-start justify-between gap-3">
       <div className="flex min-w-0 items-start gap-2.5">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#eef7f4] text-primary">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-[#f1e8d8] text-primary">
           <Icon className="size-4" />
         </span>
         <div className="min-w-0">
@@ -149,13 +149,13 @@ function StoreMapEmbed({ mapUrl, coordinates }: { mapUrl: string; coordinates: s
           aria-hidden
         >
           <rect width="620" height="180" fill="#eef3ea" />
-          <rect x="24" y="20" width="120" height="52" rx="7" fill="#dcebd3" />
+          <rect x="24" y="20" width="120" height="52" rx="7" fill="#dce8dc" />
           <rect x="470" y="16" width="132" height="62" rx="7" fill="#d8e8d2" />
           <rect x="170" y="112" width="120" height="58" rx="7" fill="#e5ead8" />
-          <rect x="356" y="104" width="96" height="66" rx="7" fill="#dcebd3" />
+          <rect x="356" y="104" width="96" height="66" rx="7" fill="#dce8dc" />
           <path
             d="M0 128 C100 112 180 150 280 132 S470 104 620 118 L620 180 L0 180 Z"
-            fill="#cfe4ef"
+            fill="#e6dccb"
             opacity="0.75"
           />
           <path d="M-10 78 H630" stroke="#ffffff" strokeWidth="11" />
@@ -165,7 +165,7 @@ function StoreMapEmbed({ mapUrl, coordinates }: { mapUrl: string; coordinates: s
           <path d="M300 -10 L380 190" stroke="#f8faf7" strokeWidth="6" />
           <path
             d="M140 78 H300 L380 118 H420"
-            stroke="#0f766e"
+            stroke="#0b3b34"
             strokeWidth="2.5"
             strokeDasharray="5 5"
             opacity="0.45"
@@ -308,7 +308,7 @@ export default function OwnerStoreProfilePage() {
               toast.tone === 'danger'
                 ? 'text-red-500'
                 : toast.tone === 'info'
-                  ? 'text-[#3b5bdb]'
+                  ? 'text-[#2563eb]'
                   : 'text-primary'
             }`}
           />
@@ -372,7 +372,7 @@ export default function OwnerStoreProfilePage() {
                 </div>
 
                 <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                  <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-1 text-[8.5px] font-semibold text-slate-600">
+                  <span className="inline-flex items-center gap-1 rounded-md bg-[#f5f0e4] px-2 py-1 text-[8.5px] font-semibold text-slate-600">
                     <UtensilsCrossed className="size-3 shrink-0" />
                     UMKM Kuliner Mandiri
                   </span>
@@ -527,7 +527,7 @@ export default function OwnerStoreProfilePage() {
               </div>
             </div>
 
-            <div className="mt-2.5 rounded-xl border border-[#dcebe6] bg-[#f1faf7] px-3.5 py-3">
+            <div className="mt-2.5 rounded-xl border border-[#dce8dc] bg-[#faf7f1] px-3.5 py-3">
               <p className="text-[8px] font-bold uppercase tracking-[0.08em] text-primary">
                 Slogan &amp; Keunikan Merek
               </p>
@@ -663,7 +663,7 @@ export default function OwnerStoreProfilePage() {
               title="Dokumen & Legalitas Usaha"
               subtitle="Data legal untuk menaikkan kepercayaan calon pembeli"
               right={
-                <span className="rounded bg-[#eef2ff] px-1.5 py-0.5 text-[8px] font-bold text-[#3b5bdb]">
+                <span className="rounded bg-[#eef4ff] px-1.5 py-0.5 text-[8px] font-bold text-[#2563eb]">
                   Kepatuhan OSS
                 </span>
               }
@@ -727,7 +727,7 @@ export default function OwnerStoreProfilePage() {
                   <p className="text-[8px] font-bold uppercase tracking-[0.06em] text-slate-400">
                     Sertifikasi Halal Dapur
                   </p>
-                  <span className="inline-flex items-center gap-1 rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[8px] font-bold text-slate-500">
+                  <span className="inline-flex items-center gap-1 rounded bg-[#f5f0e4] px-1.5 py-0.5 text-[8px] font-bold text-slate-500">
                     {profile.halal.status}
                   </span>
                 </div>
@@ -853,8 +853,8 @@ export default function OwnerStoreProfilePage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#dbe3f4] bg-[#eef2ff] p-4">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-white text-[#3b5bdb] shadow-sm">
+          <section className="rounded-2xl border border-[#dbeafe] bg-[#eef4ff] p-4">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-white text-[#2563eb] shadow-sm">
               <LifeBuoy className="size-4" />
             </span>
             <h2 className="mt-3 text-[13px] font-bold text-ink">

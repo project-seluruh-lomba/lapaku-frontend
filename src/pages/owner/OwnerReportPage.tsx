@@ -87,8 +87,8 @@ const statusRows = [
     id: 'selesai',
     label: 'Pesanan Selesai',
     description: 'Lunas, diambil/terkirim sesuai SOP',
-    barClassName: 'bg-[#0f766e]',
-    dotClassName: 'bg-[#0f766e]',
+    barClassName: 'bg-[#0b3b34]',
+    dotClassName: 'bg-[#0b3b34]',
   },
   {
     id: 'pending',
@@ -327,7 +327,7 @@ export default function OwnerReportPage() {
                   aria-pressed={active}
                   className={`rounded-xl border px-3 py-2 text-[10.5px] font-semibold transition ${
                     active
-                      ? 'border-transparent bg-[#0b3b3a] text-white shadow-sm'
+                      ? 'border-transparent bg-[#0b3b34] text-white shadow-sm'
                       : 'border-line bg-white text-slate-600 hover:bg-slate-50'
                   }`}
                 >
@@ -343,7 +343,7 @@ export default function OwnerReportPage() {
               setPeriod('kustom')
               setFiltersOpen(true)
             }}
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#eef2ff] px-3 text-[10.5px] font-semibold text-[#3b5bdb] transition hover:bg-[#e3e9ff]"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#eef4ff] px-3 text-[10.5px] font-semibold text-[#2563eb] transition hover:bg-[#dbeafe]"
           >
             <CalendarDays className="size-3.5" />
             {formatReportRange(range.start, range.end)}
@@ -408,7 +408,7 @@ export default function OwnerReportPage() {
             <p className="text-[10.5px] font-semibold leading-snug text-slate-500">
               Total Pesanan Masuk
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dff7ee] text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <ShoppingBag className="size-4" />
             </span>
           </div>
@@ -421,7 +421,7 @@ export default function OwnerReportPage() {
               <TrendBadge value={orderDelta} />
             </span>
           </div>
-          <p className="mt-auto border-t border-[#eef2f6] pt-3 text-[9.5px] leading-relaxed text-slate-500">
+          <p className="mt-auto border-t border-[#f5f0e4] pt-3 text-[9.5px] leading-relaxed text-slate-500">
             Kombinasi {summary.onlineOrders} pesanan online &amp;{' '}
             {summary.posOrders} pesanan kasir POS.
           </p>
@@ -435,7 +435,7 @@ export default function OwnerReportPage() {
                 (Success Rate)
               </span>
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dff7ee] text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <CheckCircle2 className="size-4" />
             </span>
           </div>
@@ -449,7 +449,7 @@ export default function OwnerReportPage() {
               <span className="block text-[8px] font-semibold">Selesai Sempurna</span>
             </span>
           </div>
-          <p className="mt-auto flex items-center gap-1.5 border-t border-[#eef2f6] pt-3 text-[9.5px] text-slate-500">
+          <p className="mt-auto flex items-center gap-1.5 border-t border-[#f5f0e4] pt-3 text-[9.5px] text-slate-500">
             {summary.cancelledOrders > 0 ? (
               <>
                 <span className="size-1.5 rounded-full bg-[#ef4444]" />
@@ -472,7 +472,7 @@ export default function OwnerReportPage() {
                 (Omzet bersih)
               </span>
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dff7ee] text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <Wallet className="size-4" />
             </span>
           </div>
@@ -484,7 +484,7 @@ export default function OwnerReportPage() {
               <TrendBadge value={omzetDelta} />
             </span>
           </div>
-          <p className="mt-auto border-t border-[#eef2f6] pt-3 text-[9.5px] leading-relaxed text-slate-500">
+          <p className="mt-auto border-t border-[#f5f0e4] pt-3 text-[9.5px] leading-relaxed text-slate-500">
             Pemasukan riil dari{' '}
             <span className="font-semibold text-slate-600">
               {summary.completedOrders} pesanan selesai
@@ -501,7 +501,7 @@ export default function OwnerReportPage() {
                 (Average Order Value)
               </span>
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dff7ee] text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <ReceiptText className="size-4" />
             </span>
           </div>
@@ -514,7 +514,7 @@ export default function OwnerReportPage() {
               <TrendBadge value={averageDelta} />
             </span>
           </div>
-          <p className="mt-auto border-t border-[#eef2f6] pt-3 text-[9.5px] leading-relaxed text-slate-500">
+          <p className="mt-auto border-t border-[#f5f0e4] pt-3 text-[9.5px] leading-relaxed text-slate-500">
             Rata-rata belanja keranjang pelanggan untuk pesanan selesai.
           </p>
         </section>
@@ -543,7 +543,7 @@ export default function OwnerReportPage() {
                   <span className="h-0 w-4 border-t-2 border-dashed border-slate-400" />
                   Volume Pesanan
                 </span>
-                <span className="rounded-lg bg-[#eef2ff] px-2.5 py-1.5 text-center text-[9px] font-bold leading-tight text-[#3b5bdb]">
+                <span className="rounded-lg bg-[#eef4ff] px-2.5 py-1.5 text-center text-[9px] font-bold leading-tight text-[#2563eb]">
                   {formatReportMonth(range.end)}
                 </span>
               </div>
@@ -671,7 +671,7 @@ export default function OwnerReportPage() {
                           </div>
                         </td>
                         <td className="whitespace-nowrap px-3 py-3.5">
-                          <span className="inline-flex rounded-md bg-[#f1f5f9] px-2 py-1 text-[9px] font-medium text-slate-600">
+                          <span className="inline-flex rounded-md bg-[#f5f0e4] px-2 py-1 text-[9px] font-medium text-slate-600">
                             {product.category}
                           </span>
                         </td>
@@ -714,7 +714,7 @@ export default function OwnerReportPage() {
               </p>
             </div>
 
-            <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-[#eef2f6]">
+            <div className="mt-3 flex h-2.5 overflow-hidden rounded-full bg-[#f5f0e4]">
               {statusRows.map((row) => {
                 const value = statusValues[row.id]
                 const percent =
@@ -771,8 +771,8 @@ export default function OwnerReportPage() {
               })}
             </ul>
 
-            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-[#eef2ff]/70 px-2.5 py-2.5">
-              <Info className="mt-0.5 size-3.5 shrink-0 text-[#3b5bdb]" />
+            <div className="mt-2.5 flex items-start gap-2 rounded-xl bg-[#eef4ff]/70 px-2.5 py-2.5">
+              <Info className="mt-0.5 size-3.5 shrink-0 text-[#2563eb]" />
               <p className="text-[9px] leading-relaxed text-slate-600">
                 Tingkat keberhasilan pesanan {storeName} sebesar{' '}
                 <span className="font-bold text-ink">
@@ -797,7 +797,7 @@ export default function OwnerReportPage() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#f1f5f9] text-slate-500">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#f5f0e4] text-slate-500">
                       <ShoppingBag className="size-3.5" />
                     </span>
                     <p className="text-[10px] font-semibold leading-snug text-ink">
@@ -811,7 +811,7 @@ export default function OwnerReportPage() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#eef2f6]">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f5f0e4]">
                   <div
                     className="h-full rounded-full bg-primary"
                     style={{ width: `${onlineShare}%` }}
@@ -830,7 +830,7 @@ export default function OwnerReportPage() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#f1f5f9] text-slate-500">
+                    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-[#f5f0e4] text-slate-500">
                       <Store className="size-3.5" />
                     </span>
                     <p className="text-[10px] font-semibold leading-snug text-ink">
@@ -844,9 +844,9 @@ export default function OwnerReportPage() {
                     </p>
                   </div>
                 </div>
-                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#eef2f6]">
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f5f0e4]">
                   <div
-                    className="h-full rounded-full bg-[#5fbfae]"
+                    className="h-full rounded-full bg-[#115e59]"
                     style={{ width: `${posShare}%` }}
                   />
                 </div>
@@ -860,8 +860,8 @@ export default function OwnerReportPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#dbe3f4] bg-[#eef2ff] p-4">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-white text-[#3b5bdb] shadow-sm">
+          <section className="rounded-2xl border border-[#dbeafe] bg-[#eef4ff] p-4">
+            <span className="flex size-9 items-center justify-center rounded-xl bg-white text-[#2563eb] shadow-sm">
               <ReceiptText className="size-4" />
             </span>
             <h2 className="mt-3 text-[13px] font-bold text-ink">

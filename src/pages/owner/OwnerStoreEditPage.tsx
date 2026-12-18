@@ -106,7 +106,7 @@ function formatKilobytes(bytes: number) {
 }
 
 const inputBase =
-  'h-10 w-full rounded-xl border bg-[#f7f9fc] px-3 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 focus:ring-primary/10'
+  'h-10 w-full rounded-xl border bg-[#faf7f1] px-3 text-[11.5px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 focus:ring-primary/10'
 
 function fieldClass(hasError?: boolean) {
   return `${inputBase} ${
@@ -158,9 +158,9 @@ function SectionCard({
 }) {
   return (
     <section className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-      <div className="flex flex-col gap-2 border-b border-[#eef2f6] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
+      <div className="flex flex-col gap-2 border-b border-[#f5f0e4] px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-5">
         <div className="flex items-start gap-2.5">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#eef7f4] text-primary">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#f1e8d8] text-primary">
             <Icon className="size-4" />
           </span>
           <div>
@@ -207,13 +207,13 @@ function CoordinatesMap({
           aria-hidden
         >
           <rect width="620" height="160" fill="#eef3ea" />
-          <rect x="24" y="18" width="120" height="46" rx="7" fill="#dcebd3" />
+          <rect x="24" y="18" width="120" height="46" rx="7" fill="#dce8dc" />
           <rect x="470" y="14" width="132" height="56" rx="7" fill="#d8e8d2" />
           <rect x="170" y="100" width="120" height="52" rx="7" fill="#e5ead8" />
-          <rect x="356" y="94" width="96" height="60" rx="7" fill="#dcebd3" />
+          <rect x="356" y="94" width="96" height="60" rx="7" fill="#dce8dc" />
           <path
             d="M0 114 C100 100 180 134 280 118 S470 94 620 106 L620 160 L0 160 Z"
-            fill="#cfe4ef"
+            fill="#e6dccb"
             opacity="0.7"
           />
           <path d="M-10 70 H630" stroke="#ffffff" strokeWidth="11" />
@@ -440,7 +440,7 @@ export default function OwnerStoreEditPage() {
           Kembali ke Profil Toko
         </Link>
 
-        <span className="mt-4 flex size-11 items-center justify-center rounded-2xl bg-[#eef7f4] text-primary">
+        <span className="mt-4 flex size-11 items-center justify-center rounded-2xl bg-[#f1e8d8] text-primary">
           <Lock className="size-5" />
         </span>
         <h1 className="mt-3 text-[20px] font-extrabold tracking-tight text-ink">
@@ -469,7 +469,7 @@ export default function OwnerStoreEditPage() {
               toast.tone === 'danger'
                 ? 'text-red-500'
                 : toast.tone === 'info'
-                  ? 'text-[#3b5bdb]'
+                  ? 'text-[#2563eb]'
                   : 'text-primary'
             }`}
           />
@@ -537,7 +537,7 @@ export default function OwnerStoreEditPage() {
         <div
           className={`mt-4 flex flex-col gap-3 rounded-2xl border px-4 py-3.5 sm:flex-row sm:items-start sm:justify-between ${
             storeStatus === 'aktif'
-              ? 'border-[#c9ece3] bg-[#e8f8f3]'
+              ? 'border-[#dce8dc] bg-[#dce8dc]'
               : 'border-red-200 bg-red-50'
           }`}
         >
@@ -580,7 +580,7 @@ export default function OwnerStoreEditPage() {
               title="Foto Sampul & Avatar Toko"
               subtitle="Tampilan visual yang pertama kali dilihat pembeli di storefront"
               badge={
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-1 text-[8.5px] font-semibold text-slate-500">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#f5f0e4] px-2 py-1 text-[8.5px] font-semibold text-slate-500">
                   <ImageIcon className="size-2.5" />
                   Rasio 16:9 &amp; 1:1
                 </span>
@@ -669,7 +669,7 @@ export default function OwnerStoreEditPage() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <p className="text-[11px] font-semibold text-ink">Logo / Profil Toko</p>
-                    <span className="rounded bg-[#f1f5f9] px-1.5 py-0.5 text-[8px] font-semibold text-slate-500">
+                    <span className="rounded bg-[#f5f0e4] px-1.5 py-0.5 text-[8px] font-semibold text-slate-500">
                       Rasio 1:1
                     </span>
                   </div>
@@ -713,7 +713,7 @@ export default function OwnerStoreEditPage() {
               title="Identitas & Informasi Usaha"
               subtitle="Nama, kategori, dan narasi yang dibaca calon pembeli"
               badge={
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#eef7f4] px-2 py-1 text-[8.5px] font-semibold text-primary">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#f1e8d8] px-2 py-1 text-[8.5px] font-semibold text-primary">
                   <Globe className="size-2.5" />
                   Publik
                 </span>
@@ -767,7 +767,7 @@ export default function OwnerStoreEditPage() {
 
               <div className="mt-3">
                 <FieldLabel>Tautan URL Toko (Slug)</FieldLabel>
-                <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-3 py-2">
+                <div className="mt-1.5 flex items-center gap-2 rounded-xl border border-line bg-[#faf7f1] px-3 py-2">
                   <span className="min-w-0 flex-1 truncate text-[11px] font-medium text-slate-500">
                     <span className="text-slate-400">https://</span>lapaku.id/toko/{slug}
                   </span>
@@ -838,7 +838,7 @@ export default function OwnerStoreEditPage() {
               title="Kontak & Alamat Dapur Produksi"
               subtitle="Nomor WhatsApp, email, dan titik penjemputan kurir"
               badge={
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#f1f5f9] px-2 py-1 text-[8.5px] font-semibold text-slate-500">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#f5f0e4] px-2 py-1 text-[8.5px] font-semibold text-slate-500">
                   <Truck className="size-2.5" />
                   Logistik Kurir
                 </span>
@@ -955,7 +955,7 @@ export default function OwnerStoreEditPage() {
               title="Jadwal Operasional Dapur & Pengiriman"
               subtitle="Pesanan di luar jam buka otomatis masuk antrean pengiriman berikutnya"
               badge={
-                <div className="flex rounded-lg border border-line bg-[#f7f9fc] p-0.5">
+                <div className="flex rounded-lg border border-line bg-[#faf7f1] p-0.5">
                   <button
                     type="button"
                     onClick={activateEveryDay}
@@ -1001,7 +1001,7 @@ export default function OwnerStoreEditPage() {
                             updateSchedule(entry.id, { open: event.target.checked })
                             if (!event.target.checked) setOpenEveryDay(false)
                           }}
-                          className="size-3.5 shrink-0 accent-[#0f766e]"
+                          className="size-3.5 shrink-0 accent-[#0b3b34]"
                         />
                         <span className="text-[11px] font-bold text-ink">{entry.label}</span>
                         <span className="truncate text-[8.5px] text-slate-400">
@@ -1019,7 +1019,7 @@ export default function OwnerStoreEditPage() {
                           onChange={(event) =>
                             updateSchedule(entry.id, { openTime: event.target.value })
                           }
-                          className="h-8 w-[92px] rounded-lg border border-line bg-[#f7f9fc] px-2 text-[10px] text-ink outline-none transition focus:border-primary focus:bg-white disabled:text-slate-400"
+                          className="h-8 w-[92px] rounded-lg border border-line bg-[#faf7f1] px-2 text-[10px] text-ink outline-none transition focus:border-primary focus:bg-white disabled:text-slate-400"
                         />
                         <span className="text-[8.5px] font-medium text-slate-400">Tutup</span>
                         <input
@@ -1030,7 +1030,7 @@ export default function OwnerStoreEditPage() {
                           onChange={(event) =>
                             updateSchedule(entry.id, { closeTime: event.target.value })
                           }
-                          className="h-8 w-[92px] rounded-lg border border-line bg-[#f7f9fc] px-2 text-[10px] text-ink outline-none transition focus:border-primary focus:bg-white disabled:text-slate-400"
+                          className="h-8 w-[92px] rounded-lg border border-line bg-[#faf7f1] px-2 text-[10px] text-ink outline-none transition focus:border-primary focus:bg-white disabled:text-slate-400"
                         />
                       </div>
                     </div>
@@ -1044,7 +1044,7 @@ export default function OwnerStoreEditPage() {
               title="Dokumen Legalitas & Kepercayaan Konsumen"
               subtitle="Pencantuman nomor legalitas meningkatkan konversi pembelian skala korporat"
               badge={
-                <span className="inline-flex items-center gap-1 rounded-md bg-[#eef2ff] px-2 py-1 text-[8.5px] font-semibold text-[#3b5bdb]">
+                <span className="inline-flex items-center gap-1 rounded-md bg-[#eef4ff] px-2 py-1 text-[8.5px] font-semibold text-[#2563eb]">
                   Opsional / Nilai Tambah
                 </span>
               }
@@ -1119,7 +1119,7 @@ export default function OwnerStoreEditPage() {
             <section className="rounded-2xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="flex size-8 items-center justify-center rounded-xl bg-[#eef7f4] text-primary">
+                  <span className="flex size-8 items-center justify-center rounded-xl bg-[#f1e8d8] text-primary">
                     <Eye className="size-4" />
                   </span>
                   <h2 className="text-[12px] font-bold text-ink">
@@ -1207,7 +1207,7 @@ export default function OwnerStoreEditPage() {
 
             <section className="rounded-2xl border border-line bg-white p-4 shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
               <div className="flex items-center gap-2">
-                <span className="flex size-8 items-center justify-center rounded-xl bg-[#eef7f4] text-primary">
+                <span className="flex size-8 items-center justify-center rounded-xl bg-[#f1e8d8] text-primary">
                   <Clock3 className="size-4" />
                 </span>
                 <h2 className="text-[12px] font-bold text-ink">Riwayat &amp; Catatan Log</h2>
@@ -1231,7 +1231,7 @@ export default function OwnerStoreEditPage() {
                   value={internalNote}
                   onChange={(event) => setInternalNote(event.target.value.slice(0, 240))}
                   placeholder="Contoh: Penyesuaian jam buka minggu ini untuk pesanan hampers korporat."
-                  className="mt-1.5 min-h-[72px] w-full rounded-xl border border-line bg-[#f7f9fc] px-3 py-2 text-[10px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                  className="mt-1.5 min-h-[72px] w-full rounded-xl border border-line bg-[#faf7f1] px-3 py-2 text-[10px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                 />
                 <p className="mt-1 text-[8px] leading-relaxed text-slate-400">
                   Catatan ini hanya disimpan oleh pemilik dan tidak ditampilkan ke pembeli.
@@ -1253,8 +1253,8 @@ export default function OwnerStoreEditPage() {
               </p>
             </section>
 
-            <section className="rounded-2xl border border-[#dbe3f4] bg-[#eef2ff] p-4">
-              <span className="flex size-8 items-center justify-center rounded-xl bg-white text-[#3b5bdb] shadow-sm">
+            <section className="rounded-2xl border border-[#dbeafe] bg-[#eef4ff] p-4">
+              <span className="flex size-8 items-center justify-center rounded-xl bg-white text-[#2563eb] shadow-sm">
                 <MessageCircle className="size-4" />
               </span>
               <h2 className="mt-2.5 text-[12px] font-bold text-ink">Butuh Bantuan?</h2>

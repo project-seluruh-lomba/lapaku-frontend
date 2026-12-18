@@ -97,8 +97,8 @@ export default function OwnerSalesChart({ data }: OwnerSalesChartProps) {
       >
         <defs>
           <linearGradient id="ownerTrendAreaFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#0f766e" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
+            <stop offset="0%" stopColor="#0b3b34" stopOpacity="0.2" />
+            <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -111,7 +111,7 @@ export default function OwnerSalesChart({ data }: OwnerSalesChartProps) {
                 x2={WIDTH - PADDING.right}
                 y1={y}
                 y2={y}
-                stroke="#e2e8f0"
+                stroke="#e6dccb"
                 strokeWidth="1"
                 strokeDasharray="4 6"
               />
@@ -131,7 +131,7 @@ export default function OwnerSalesChart({ data }: OwnerSalesChartProps) {
 
         {hasData && areaPath ? <path d={areaPath} fill="url(#ownerTrendAreaFill)" /> : null}
         {hasData && linePath ? (
-          <path d={linePath} fill="none" stroke="#0f766e" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
+          <path d={linePath} fill="none" stroke="#0b3b34" strokeWidth="2.75" strokeLinecap="round" strokeLinejoin="round" />
         ) : null}
 
         {hasData && showMarkers &&
@@ -141,14 +141,14 @@ export default function OwnerSalesChart({ data }: OwnerSalesChartProps) {
             return (
               <g key={`${safeData[index].label}-${index}`}>
                 {isLast && (
-                  <circle cx={point.x} cy={point.y} r="9" fill="#ccfbf1" opacity="0.8" />
+                  <circle cx={point.x} cy={point.y} r="9" fill="#dce8dc" opacity="0.8" />
                 )}
                 <circle
                   cx={point.x}
                   cy={point.y}
                   r={isLast ? 4.5 : 4}
-                  fill={isLast ? '#0f766e' : '#ffffff'}
-                  stroke={isLast ? '#ffffff' : '#0f766e'}
+                  fill={isLast ? '#0b3b34' : '#ffffff'}
+                  stroke={isLast ? '#ffffff' : '#0b3b34'}
                   strokeWidth={isLast ? 2 : 2.25}
                 />
               </g>
@@ -157,11 +157,11 @@ export default function OwnerSalesChart({ data }: OwnerSalesChartProps) {
 
         {hasData ? (
           <>
-            <circle cx={peakPoint.x} cy={peakPoint.y} r="11" fill="#ccfbf1" opacity="0.7" />
-            <circle cx={peakPoint.x} cy={peakPoint.y} r="5" fill="#ffffff" stroke="#0f766e" strokeWidth="3" />
+            <circle cx={peakPoint.x} cy={peakPoint.y} r="11" fill="#dce8dc" opacity="0.7" />
+            <circle cx={peakPoint.x} cy={peakPoint.y} r="5" fill="#ffffff" stroke="#0b3b34" strokeWidth="3" />
             <g>
-              <rect x={bubbleX} y={bubbleY} width={bubbleWidth} height={bubbleHeight} rx="8" fill="#0f766e" />
-              <path d={`M ${peakPoint.x - 5} ${bubbleY + bubbleHeight} L ${peakPoint.x} ${bubbleY + bubbleHeight + 6} L ${peakPoint.x + 5} ${bubbleY + bubbleHeight} Z`} fill="#0f766e" />
+              <rect x={bubbleX} y={bubbleY} width={bubbleWidth} height={bubbleHeight} rx="8" fill="#0b3b34" />
+              <path d={`M ${peakPoint.x - 5} ${bubbleY + bubbleHeight} L ${peakPoint.x} ${bubbleY + bubbleHeight + 6} L ${peakPoint.x + 5} ${bubbleY + bubbleHeight} Z`} fill="#0b3b34" />
               <text x={bubbleX + bubbleWidth / 2} y={bubbleY + 18} textAnchor="middle" fontSize="11" fontWeight="700" fill="#ffffff">
                 {formatRupiah(peakValue)}
               </text>

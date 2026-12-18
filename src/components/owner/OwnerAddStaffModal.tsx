@@ -279,7 +279,7 @@ export default function OwnerAddStaffModal({
 
           <div className="mx-auto mt-5 max-w-sm rounded-xl border border-line bg-[#f8fafc] p-4 text-left">
             <div className="flex items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e2ecff] text-[12px] font-bold text-[#3b5bdb]">
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#e2ecff] text-[12px] font-bold text-[#2563eb]">
                 {createdStaff.avatarInitials}
               </span>
               <div className="min-w-0">
@@ -292,7 +292,7 @@ export default function OwnerAddStaffModal({
               </div>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2">
-              <span className="rounded-full bg-[#eef2ff] px-2.5 py-1 text-[10.5px] font-medium text-slate-600">
+              <span className="rounded-full bg-[#eef4ff] px-2.5 py-1 text-[10.5px] font-medium text-slate-600">
                 {createdStaff.role}
               </span>
               <span className="rounded-full bg-[#dcfce7] px-2.5 py-1 text-[10.5px] font-semibold text-[#15803d]">
@@ -335,7 +335,7 @@ export default function OwnerAddStaffModal({
         <div className="min-h-0 flex-1 overflow-y-auto">
           <div className="border-b border-line p-4 sm:p-5">
           <div className="flex items-start gap-3">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e7f4f1] text-primary">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <UserPlus className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -365,7 +365,7 @@ export default function OwnerAddStaffModal({
             </button>
           </div>
 
-          <div className="mt-4 flex flex-col gap-2.5 rounded-xl bg-[#e7f4f1] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-4 flex flex-col gap-2.5 rounded-xl bg-[#dce8dc] px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex flex-wrap items-center gap-2 text-[10.5px] font-medium text-primary">
               <CheckCircle2 className="size-3.5 shrink-0" />
               Slot Kuota Staf Tersedia:
@@ -406,7 +406,7 @@ export default function OwnerAddStaffModal({
                 onChange={(event) => updateField('name', event.target.value)}
                 placeholder="Siti Rahmawati"
                 aria-invalid={Boolean(errors.name)}
-                className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-10 pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-10 pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                   errors.name
                     ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                     : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -430,7 +430,7 @@ export default function OwnerAddStaffModal({
                 <label htmlFor="staff-email" className="text-[11.5px] font-semibold text-ink">
                   Email Login Petugas <span className="text-red-500">*</span>
                 </label>
-                <span className="rounded bg-[#eef2ff] px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-slate-500">
+                <span className="rounded bg-[#eef4ff] px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-slate-500">
                   ID Akses
                 </span>
               </div>
@@ -444,7 +444,7 @@ export default function OwnerAddStaffModal({
                   onChange={(event) => updateField('email', event.target.value)}
                   placeholder="siti.rahmawati@gmail.com"
                   aria-invalid={Boolean(errors.email)}
-                  className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-10 pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                  className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-10 pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                     errors.email
                       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                       : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -489,7 +489,7 @@ export default function OwnerAddStaffModal({
                   onChange={(event) => updateField('whatsapp', event.target.value)}
                   placeholder="812-9871-2244"
                   aria-invalid={Boolean(errors.whatsapp)}
-                  className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-[72px] pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                  className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-[72px] pr-3 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                     errors.whatsapp
                       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                       : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -533,7 +533,7 @@ export default function OwnerAddStaffModal({
                     key={option.role}
                     className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition focus-within:ring-4 focus-within:ring-primary/10 ${
                       selected
-                        ? 'border-primary bg-[#e7f4f1]'
+                        ? 'border-primary bg-[#dce8dc]'
                         : 'border-line bg-[#f8fafc] hover:border-slate-300 hover:bg-white'
                     }`}
                   >
@@ -562,7 +562,7 @@ export default function OwnerAddStaffModal({
                           className={`rounded-full px-2 py-0.5 text-[9px] font-semibold ${
                             selected
                               ? 'bg-primary-soft/70 text-primary'
-                              : 'bg-[#eef2ff] text-slate-500'
+                              : 'bg-[#eef4ff] text-slate-500'
                           }`}
                         >
                           {option.badge}
@@ -599,7 +599,7 @@ export default function OwnerAddStaffModal({
                   onChange={(event) => updateField('password', event.target.value)}
                   placeholder="••••••••••••"
                   aria-invalid={Boolean(errors.password)}
-                  className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-10 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                  className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-10 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                     errors.password
                       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                       : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -657,7 +657,7 @@ export default function OwnerAddStaffModal({
                   onChange={(event) => updateField('confirmPassword', event.target.value)}
                   placeholder="••••••••••••"
                   aria-invalid={Boolean(errors.confirmPassword)}
-                  className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-10 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                  className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-10 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                     errors.confirmPassword
                       ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                       : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -703,7 +703,7 @@ export default function OwnerAddStaffModal({
             <label
               className={`flex cursor-pointer items-start gap-2.5 rounded-xl border p-3 transition ${
                 values.consent
-                  ? 'border-primary/30 bg-[#e7f4f1]/60'
+                  ? 'border-primary/30 bg-[#dce8dc]/60'
                   : 'border-line bg-[#f8fafc]'
               }`}
             >

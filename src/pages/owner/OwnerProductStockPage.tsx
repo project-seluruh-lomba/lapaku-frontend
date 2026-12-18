@@ -95,7 +95,7 @@ const chipActiveClassName: Record<ChipKey, string> = {
 
 const categoryTiles: Record<string, string> = {
   Makanan: 'bg-[#fdf0d9] text-[#a16207]',
-  Kerajinan: 'bg-[#e6e9fd] text-[#3730a3]',
+  Kerajinan: 'bg-[#eef4ff] text-[#3730a3]',
 }
 
 function formatNumber(value: number) {
@@ -135,7 +135,7 @@ function etalaseMeta(product: OwnerProduct) {
   if (status === 'habis') {
     return { label: 'Tampil Habis', className: 'bg-slate-100 text-slate-600', dot: 'bg-slate-400' }
   }
-  return { label: 'Aktif', className: 'bg-[#d9f7ea] text-primary', dot: 'bg-primary' }
+  return { label: 'Aktif', className: 'bg-[#dce8dc] text-primary', dot: 'bg-primary' }
 }
 
 function ModalShell({
@@ -232,7 +232,7 @@ function TextField({
         disabled={disabled}
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
-        className={`mt-1.5 h-11 w-full rounded-xl border bg-[#f7f9fc] px-3.5 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 disabled:cursor-not-allowed disabled:text-slate-400 ${
+        className={`mt-1.5 h-11 w-full rounded-xl border bg-[#faf7f1] px-3.5 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 disabled:cursor-not-allowed disabled:text-slate-400 ${
           error
             ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
             : 'border-line focus:border-primary focus:ring-primary/10'
@@ -520,7 +520,7 @@ export default function OwnerProductStockPage() {
       value: String(products.length),
       note: `${counts.aktif} produk tayang di etalase`,
       tone: 'text-ink',
-      iconTile: 'bg-[#eef2ff] text-[#4f46e5]',
+      iconTile: 'bg-[#eef4ff] text-[#4f46e5]',
       icon: Package,
     },
     {
@@ -528,7 +528,7 @@ export default function OwnerProductStockPage() {
       value: String(amanCount),
       note: 'Stok di atas batas minimal',
       tone: 'text-ink',
-      iconTile: 'bg-[#dcf7ee] text-primary',
+      iconTile: 'bg-[#dce8dc] text-primary',
       icon: PackageCheck,
     },
     {
@@ -597,7 +597,7 @@ export default function OwnerProductStockPage() {
             <p className={`mt-2 text-[32px] font-extrabold leading-none tracking-tight ${tone}`}>
               {value}
             </p>
-            <p className="mt-3 flex items-center gap-1.5 border-t border-[#eef2f6] pt-2.5 text-[10.5px] text-slate-500">
+            <p className="mt-3 flex items-center gap-1.5 border-t border-[#f5f0e4] pt-2.5 text-[10.5px] text-slate-500">
               <span className="size-1.5 shrink-0 rounded-full bg-slate-300" />
               {note}
             </p>
@@ -618,7 +618,7 @@ export default function OwnerProductStockPage() {
                 resetPage()
               }}
               placeholder="Cari nama produk, SKU, atau kategori..."
-              className="h-11 w-full rounded-xl border border-line bg-[#f7f9fc] pl-10 pr-14 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="h-11 w-full rounded-xl border border-line bg-[#faf7f1] pl-10 pr-14 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
             <span className="pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-white px-1.5 py-0.5 text-[9px] font-semibold text-slate-400 sm:block">
               ⌘K
@@ -634,7 +634,7 @@ export default function OwnerProductStockPage() {
                   setCategory(event.target.value)
                   resetPage()
                 }}
-                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3.5 pr-9 text-[11.5px] font-medium text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3.5 pr-9 text-[11.5px] font-medium text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               >
                 <option value="semua">Semua Kategori</option>
                 {productCategories.map((item) => (
@@ -654,7 +654,7 @@ export default function OwnerProductStockPage() {
                   setEtalase(event.target.value)
                   resetPage()
                 }}
-                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3.5 pr-9 text-[11.5px] font-medium text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3.5 pr-9 text-[11.5px] font-medium text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               >
                 <option value="semua">Semua Status Etalase</option>
                 <option value="aktif">Aktif</option>
@@ -666,7 +666,7 @@ export default function OwnerProductStockPage() {
           </div>
         </div>
 
-        <div className="mt-3 flex flex-col gap-3 border-t border-[#eef2f6] pt-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="mt-3 flex flex-col gap-3 border-t border-[#f5f0e4] pt-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2">
             {chipOrder.map((key) => {
               const isActive = chip === key
@@ -705,7 +705,7 @@ export default function OwnerProductStockPage() {
 
       <section className="mt-4 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
         {selected.length > 0 && (
-          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-[#eaf7f4] px-4 py-2.5">
+          <div className="flex flex-wrap items-center gap-2 border-b border-line bg-[#f1e8d8] px-4 py-2.5">
             <p className="text-[11.5px] font-semibold text-primary">
               {selected.length} produk dipilih
             </p>
@@ -761,14 +761,14 @@ export default function OwnerProductStockPage() {
             <div className="hidden overflow-x-auto lg:block">
               <table className="w-full min-w-[940px] border-collapse">
                 <thead>
-                  <tr className="bg-[#f4f7fb] text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500">
+                  <tr className="bg-[#faf7f1] text-left text-[10px] font-semibold uppercase tracking-[0.06em] text-slate-500">
                     <th className="w-12 px-4 py-3">
                       <input
                         type="checkbox"
                         checked={allPageSelected}
                         onChange={togglePage}
                         aria-label="Pilih semua produk pada halaman ini"
-                        className="size-4 rounded border-slate-300 accent-[#0f766e]"
+                        className="size-4 rounded border-slate-300 accent-[#0b3b34]"
                       />
                     </th>
                     <th className="px-3 py-3">Info Produk</th>
@@ -791,8 +791,8 @@ export default function OwnerProductStockPage() {
                       <tr
                         key={product.id}
                         onClick={() => navigate(`/owner/produk/${product.id}`)}
-                        className={`cursor-pointer border-t border-[#eef2f6] transition hover:bg-slate-50/70 ${
-                          isSelected ? 'bg-[#f4fbf9]' : ''
+                        className={`cursor-pointer border-t border-[#f5f0e4] transition hover:bg-slate-50/70 ${
+                          isSelected ? 'bg-[#faf7f1]' : ''
                         }`}
                       >
                         <td
@@ -804,7 +804,7 @@ export default function OwnerProductStockPage() {
                             checked={isSelected}
                             onChange={() => toggleProduct(product.id)}
                             aria-label={`Pilih ${product.name}`}
-                            className="mt-1 size-4 rounded border-slate-300 accent-[#0f766e]"
+                            className="mt-1 size-4 rounded border-slate-300 accent-[#0b3b34]"
                           />
                         </td>
                         <td className="px-3 py-3.5">
@@ -835,7 +835,7 @@ export default function OwnerProductStockPage() {
                                   </span>
                                 )}
                                 {product.seasonal && (
-                                  <span className="rounded-full bg-[#e8ecfd] px-2 py-0.5 text-[9px] font-semibold text-[#4338ca]">
+                                  <span className="rounded-full bg-[#eef4ff] px-2 py-0.5 text-[9px] font-semibold text-[#4338ca]">
                                     Seasonal
                                   </span>
                                 )}
@@ -870,7 +870,7 @@ export default function OwnerProductStockPage() {
                               {meta.label}
                             </span>
                           </div>
-                          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#eef2f6]">
+                          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#f5f0e4]">
                             <div
                               className={`h-full rounded-full ${meta.barClassName}`}
                               style={{ width: `${Math.max(getStockPercent(product), 3)}%` }}
@@ -932,7 +932,7 @@ export default function OwnerProductStockPage() {
               </table>
             </div>
 
-            <ul className="divide-y divide-[#eef2f6] lg:hidden">
+            <ul className="divide-y divide-[#f5f0e4] lg:hidden">
               {pageItems.map((product) => {
                 const status = getProductStockStatus(product)
                 const meta = stockStatusMeta[status]
@@ -993,7 +993,7 @@ export default function OwnerProductStockPage() {
                             Stok {product.stock} {product.stockUnit}
                           </p>
                         </div>
-                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#eef2f6]">
+                        <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#f5f0e4]">
                           <div
                             className={`h-full rounded-full ${meta.barClassName}`}
                             style={{ width: `${Math.max(getStockPercent(product), 3)}%` }}
@@ -1104,8 +1104,8 @@ export default function OwnerProductStockPage() {
           </button>
         </section>
       ) : (
-        <section className="mt-4 flex items-center gap-3 rounded-2xl border border-[#cfe8e3] bg-[#eaf7f4] p-5">
-          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#d5f2ea] text-primary">
+        <section className="mt-4 flex items-center gap-3 rounded-2xl border border-[#e6dccb] bg-[#f1e8d8] p-5">
+          <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
             <ClipboardCheck className="size-5" />
           </span>
           <div>
@@ -1125,8 +1125,8 @@ export default function OwnerProductStockPage() {
                 toast.tone === 'danger'
                   ? 'bg-[#fde7e7] text-[#dc2626]'
                   : toast.tone === 'info'
-                    ? 'bg-[#eef2ff] text-[#4f46e5]'
-                    : 'bg-[#dcf7ee] text-primary'
+                    ? 'bg-[#eef4ff] text-[#4f46e5]'
+                    : 'bg-[#dce8dc] text-primary'
               }`}
             >
               {toast.tone === 'danger' ? (
@@ -1388,7 +1388,7 @@ function ProductFormModal({
               <select
                 value={values.category}
                 onChange={(event) => update('category', event.target.value)}
-                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] px-3.5 pr-10 text-[12px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                className="h-11 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] px-3.5 pr-10 text-[12px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
               >
                 {productCategories.map((item) => (
                   <option key={item} value={item}>

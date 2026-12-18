@@ -144,10 +144,7 @@ export default function OwnerLoginPage() {
       <header className="border-b border-line bg-white">
         <div className="flex h-[76px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
           <div className="flex items-center gap-3">
-            <div className="leading-tight">
-              <BrandWordmark className="h-9 w-auto" />
-              <p className="mt-1 text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
-            </div>
+            <BrandWordmark className="h-10 w-auto sm:h-11" />
           </div>
 
           <div className="flex items-center gap-3 text-sm font-semibold text-slate-700 sm:gap-6">
@@ -244,8 +241,8 @@ export default function OwnerLoginPage() {
               {trustedOwners.map((initials, index) => (
                 <span
                   key={initials}
-                  className={`flex size-8 items-center justify-center rounded-full border-2 border-[#0d7a70] text-[10px] font-bold ${
-                    ['bg-[#ccfbf1] text-[#0f766e]', 'bg-[#a7f3d0] text-[#115e59]', 'bg-[#e2e8f0] text-[#334155]'][index]
+                  className={`flex size-8 items-center justify-center rounded-full border-2 border-[#115e59] text-[10px] font-bold ${
+                    ['bg-[#dce8dc] text-[#0b3b34]', 'bg-[#dce8dc] text-[#115e59]', 'bg-[#e6dccb] text-[#334155]'][index]
                   }`}
                 >
                   {initials}
@@ -399,7 +396,7 @@ export default function OwnerLoginPage() {
 
               <div className="mt-6 rounded-xl bg-[#eef4ff] p-4">
                 <div className="flex items-center gap-2">
-                  <Info className="size-4 shrink-0 text-[#3457d5]" />
+                  <Info className="size-4 shrink-0 text-[#2563eb]" />
                   <p className="text-[13px] font-semibold text-[#1e40af]">Pemberitahuan Akun</p>
                 </div>
                 <p className="mt-1.5 pl-6 text-[13px] leading-relaxed text-slate-600">
@@ -428,7 +425,7 @@ export default function OwnerLoginPage() {
         </section>
       </main>
 
-      <footer className="border-t border-line bg-[#f5f7fb]">
+      <footer className="border-t border-line bg-[#faf7f1]">
         <div className="flex flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
           <p>© 2026 Lapaku Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

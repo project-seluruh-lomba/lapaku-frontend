@@ -114,8 +114,8 @@ export default function OwnerCashflowChart({
     >
       <defs>
         <linearGradient id="ownerCashflowAreaFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0f766e" stopOpacity="0.16" />
-          <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
+          <stop offset="0%" stopColor="#0b3b34" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
         </linearGradient>
         <filter
           id="ownerCashflowTooltipShadow"
@@ -128,7 +128,7 @@ export default function OwnerCashflowChart({
             dx="0"
             dy="4"
             stdDeviation="6"
-            floodColor="#0f172a"
+            floodColor="#17231f"
             floodOpacity="0.14"
           />
         </filter>
@@ -143,7 +143,7 @@ export default function OwnerCashflowChart({
               x2={WIDTH - PADDING.right}
               y1={y}
               y2={y}
-              stroke="#e2e8f0"
+              stroke="#e6dccb"
               strokeWidth="1"
               strokeDasharray="4 6"
             />
@@ -163,17 +163,17 @@ export default function OwnerCashflowChart({
 
       {hasData && areaPath ? <path d={areaPath} fill="url(#ownerCashflowAreaFill)" /> : null}
       {hasData && expensePath ? <path d={expensePath} fill="none" stroke="#dc2626" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /> : null}
-      {hasData && incomePath ? <path d={incomePath} fill="none" stroke="#0f766e" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /> : null}
+      {hasData && incomePath ? <path d={incomePath} fill="none" stroke="#0b3b34" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /> : null}
 
       {hasData ? (
         <>
-          <circle cx={peakPoint.x} cy={peakPoint.y} r="10" fill="#ccfbf1" opacity="0.8" />
-          <circle cx={peakPoint.x} cy={peakPoint.y} r="4.5" fill="#ffffff" stroke="#0f766e" strokeWidth="2.5" />
+          <circle cx={peakPoint.x} cy={peakPoint.y} r="10" fill="#dce8dc" opacity="0.8" />
+          <circle cx={peakPoint.x} cy={peakPoint.y} r="4.5" fill="#ffffff" stroke="#0b3b34" strokeWidth="2.5" />
           <g>
             <rect x={bubbleX} y={bubbleY} width={bubbleWidth} height={bubbleHeight} rx="8" fill="#ffffff" filter="url(#ownerCashflowTooltipShadow)" />
-            <circle cx={bubbleX + 14} cy={bubbleY + 16} r="3" fill="#0f766e" />
-            <text x={bubbleX + 22} y={bubbleY + 19} fontSize="9.5" fontWeight="600" fill="#0f766e">{peakLabel} (Puncak Pesanan):</text>
-            <text x={bubbleX + 12} y={bubbleY + 39} fontSize="11" fontWeight="700" fill="#0f172a">Inflow {formatRupiah(safeData[peakIndex].income)}</text>
+            <circle cx={bubbleX + 14} cy={bubbleY + 16} r="3" fill="#0b3b34" />
+            <text x={bubbleX + 22} y={bubbleY + 19} fontSize="9.5" fontWeight="600" fill="#0b3b34">{peakLabel} (Puncak Pesanan):</text>
+            <text x={bubbleX + 12} y={bubbleY + 39} fontSize="11" fontWeight="700" fill="#17231f">Inflow {formatRupiah(safeData[peakIndex].income)}</text>
             {peakNote ? <text x={bubbleX + 12} y={bubbleY + 56} fontSize="9.5" fontWeight="400" fill="#64748b">{peakNote}</text> : null}
           </g>
         </>

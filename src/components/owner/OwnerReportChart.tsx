@@ -133,8 +133,8 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
     >
       <defs>
         <linearGradient id="ownerReportAreaFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#0f766e" stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#0f766e" stopOpacity="0" />
+          <stop offset="0%" stopColor="#0b3b34" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#0b3b34" stopOpacity="0" />
         </linearGradient>
       </defs>
 
@@ -147,7 +147,7 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
               x2={WIDTH - PADDING.right}
               y1={y}
               y2={y}
-              stroke="#e2e8f0"
+              stroke="#e6dccb"
               strokeWidth="1"
               strokeDasharray="4 7"
             />
@@ -177,7 +177,7 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
       <path
         d={omzetPath}
         fill="none"
-        stroke="#0f766e"
+        stroke="#0b3b34"
         strokeWidth="2.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -191,18 +191,18 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
             cy={point.y}
             r={index === peakIndex ? 5 : 4}
             fill="#ffffff"
-            stroke="#0f766e"
+            stroke="#0b3b34"
             strokeWidth={index === peakIndex ? 3 : 2}
           />
         ))}
 
-      <circle cx={peakPoint.x} cy={peakPoint.y} r="11" fill="#ccfbf1" opacity="0.75" />
+      <circle cx={peakPoint.x} cy={peakPoint.y} r="11" fill="#dce8dc" opacity="0.75" />
       <circle
         cx={peakPoint.x}
         cy={peakPoint.y}
         r="5"
         fill="#ffffff"
-        stroke="#0f766e"
+        stroke="#0b3b34"
         strokeWidth="3"
       />
 
@@ -213,13 +213,13 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
           width={bubbleWidth}
           height={bubbleHeight}
           rx="9"
-          fill="#0b3b3a"
+          fill="#0b3b34"
         />
         <path
           d={`M ${peakPoint.x - 6} ${bubbleY + bubbleHeight} L ${peakPoint.x} ${
             bubbleY + bubbleHeight + 7
           } L ${peakPoint.x + 6} ${bubbleY + bubbleHeight} Z`}
-          fill="#0b3b3a"
+          fill="#0b3b34"
         />
         <text
           x={bubbleX + bubbleWidth / 2}
@@ -227,7 +227,7 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
           textAnchor="middle"
           fontSize="9.5"
           fontWeight="600"
-          fill="#99f6e4"
+          fill="#dce8dc"
         >
           {formatReportDateShort(peakDay.date)} (Puncak)
         </text>
@@ -256,7 +256,7 @@ export default function OwnerReportChart({ data }: { data: OwnerReportDay[] }) {
             }
             fontSize="10"
             fontWeight={isLast ? '700' : '500'}
-            fill={isLast ? '#0f766e' : '#94a3b8'}
+            fill={isLast ? '#0b3b34' : '#94a3b8'}
           >
             {isLast && day.date === reportTodayIso
               ? 'Hari Ini'

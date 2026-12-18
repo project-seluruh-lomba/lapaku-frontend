@@ -465,7 +465,7 @@ export default function OwnerLayout() {
                   }}
                   className="flex items-center gap-2.5 rounded-xl px-1 py-1 transition hover:bg-slate-50"
                 >
-                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0f766e] text-[11px] font-bold text-white">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#0b3b34] text-[11px] font-bold text-white">
                     {getInitials(session.name)}
                   </span>
                   <span className="hidden text-left sm:block">

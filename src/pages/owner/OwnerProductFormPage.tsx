@@ -93,9 +93,9 @@ function CardHeader({
   badge?: ReactNode
 }) {
   return (
-    <div className="flex flex-col gap-3 border-b border-[#eef2f6] px-5 pb-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
+    <div className="flex flex-col gap-3 border-b border-[#f5f0e4] px-5 pb-4 pt-5 sm:flex-row sm:items-start sm:justify-between">
       <div className="flex items-start gap-3">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e3f6f1] text-primary">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
           {icon}
         </span>
         <div>
@@ -268,7 +268,7 @@ export default function OwnerProductFormPage() {
   }
 
   const inputBase =
-    'h-11 w-full rounded-xl border bg-[#f7f9fc] px-3.5 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
+    'h-11 w-full rounded-xl border bg-[#faf7f1] px-3.5 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
 
   return (
     <div>
@@ -317,7 +317,7 @@ export default function OwnerProductFormPage() {
               </button>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b3a] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
               >
                 <Upload className="size-4" />
                 Simpan &amp; Publikasikan
@@ -330,7 +330,7 @@ export default function OwnerProductFormPage() {
                 title="Informasi Utama Produk"
                 subtitle="Detail pengenal produk untuk pencarian di katalog"
                 badge={
-                  <span className="inline-flex w-fit items-center rounded-full bg-[#d9f7ea] px-2.5 py-1 text-[10px] font-semibold text-primary">
+                  <span className="inline-flex w-fit items-center rounded-full bg-[#dce8dc] px-2.5 py-1 text-[10px] font-semibold text-primary">
                     Wajib Diisi
                   </span>
                 }
@@ -406,7 +406,7 @@ export default function OwnerProductFormPage() {
                       clearError('description')
                     }}
                     placeholder="Dibuat segar dengan 100% Mentega Wisman murni dan lapisan buah prune premium pilihan. Memiliki tekstur super lembut, kaya rempah speok harum, dan rasa manis legit yang pas. Ukuran loyang 20x20 cm. Tahan 5 hari pada suhu ruang atau 3 minggu di dalam lemari pendingin."
-                    className={`mt-1.5 w-full resize-none rounded-xl border bg-[#f7f9fc] px-3.5 py-3 text-[12px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                    className={`mt-1.5 w-full resize-none rounded-xl border bg-[#faf7f1] px-3.5 py-3 text-[12px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                       errors.description
                         ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
                         : 'border-line focus:border-primary focus:ring-primary/10'
@@ -432,7 +432,7 @@ export default function OwnerProductFormPage() {
                   <label className="block">
                     <Label required>Harga Jual</Label>
                     <span
-                      className={`mt-1.5 flex h-11 items-center gap-1 rounded-xl border bg-[#f7f9fc] px-3.5 transition focus-within:bg-white focus-within:ring-4 ${
+                      className={`mt-1.5 flex h-11 items-center gap-1 rounded-xl border bg-[#faf7f1] px-3.5 transition focus-within:bg-white focus-within:ring-4 ${
                         errors.price
                           ? 'border-red-300 focus-within:border-red-400 focus-within:ring-red-100'
                           : 'border-line focus-within:border-primary focus-within:ring-primary/10'
@@ -464,13 +464,13 @@ export default function OwnerProductFormPage() {
                     <span className="flex flex-wrap items-center justify-between gap-2">
                       <Label optional>Harga Coret / Asli</Label>
                       {discountActive && (
-                        <span className="inline-flex items-center rounded-full bg-[#d9f7ea] px-2 py-0.5 text-[9.5px] font-semibold text-primary">
+                        <span className="inline-flex items-center rounded-full bg-[#dce8dc] px-2 py-0.5 text-[9.5px] font-semibold text-primary">
                           Diskon Aktif -{derivedDiscountPercent}%
                         </span>
                       )}
                     </span>
                     <span
-                      className={`mt-1.5 flex h-11 items-center gap-1 rounded-xl border bg-[#f7f9fc] px-3.5 transition focus-within:bg-white focus-within:ring-4 ${
+                      className={`mt-1.5 flex h-11 items-center gap-1 rounded-xl border bg-[#faf7f1] px-3.5 transition focus-within:bg-white focus-within:ring-4 ${
                         errors.comparePrice
                           ? 'border-red-300 focus-within:border-red-400 focus-within:ring-red-100'
                           : 'border-line focus-within:border-primary focus-within:ring-primary/10'
@@ -591,7 +591,7 @@ export default function OwnerProductFormPage() {
                             : 'border-line focus:border-primary focus:ring-primary/10'
                         }`}
                       />
-                      <span className="flex w-28 shrink-0 items-center justify-center rounded-xl border border-line bg-[#f1f5f9] text-[11.5px] font-medium text-slate-500">
+                      <span className="flex w-28 shrink-0 items-center justify-center rounded-xl border border-line bg-[#f5f0e4] text-[11.5px] font-medium text-slate-500">
                         Unit
                       </span>
                     </span>
@@ -606,7 +606,7 @@ export default function OwnerProductFormPage() {
                   </label>
                 </div>
 
-                <div className="flex items-start gap-2.5 rounded-xl border border-[#e2e8f0] bg-[#f4f7fb] p-3.5">
+                <div className="flex items-start gap-2.5 rounded-xl border border-[#e6dccb] bg-[#faf7f1] p-3.5">
                   <Info className="mt-0.5 size-4 shrink-0 text-primary" />
                   <p className="text-[10.5px] leading-relaxed text-slate-600">
                     <span className="font-semibold text-ink">Pengingat Otomatisasi Lapaku:</span>{' '}
@@ -623,7 +623,7 @@ export default function OwnerProductFormPage() {
                 title="Foto &amp; Media Produk"
                 subtitle="Tampilan foto hidangan yang menarik selalu meningkatkan konversi pesanan"
                 badge={
-                  <span className="w-fit rounded-full bg-[#f1f5f9] px-2.5 py-1 text-[10px] font-semibold text-slate-500">
+                  <span className="w-fit rounded-full bg-[#f5f0e4] px-2.5 py-1 text-[10px] font-semibold text-slate-500">
                     {1 + extraPhotos.length}/{maxPhotos} Terunggah
                   </span>
                 }
@@ -652,7 +652,7 @@ export default function OwnerProductFormPage() {
                 />
 
                 <div className="grid gap-3 sm:grid-cols-3">
-                  <div className="relative aspect-square overflow-hidden rounded-xl border border-line bg-[#f1f5f9]">
+                  <div className="relative aspect-square overflow-hidden rounded-xl border border-line bg-[#f5f0e4]">
                     {photo ? (
                       <>
                         <img
@@ -660,7 +660,7 @@ export default function OwnerProductFormPage() {
                           alt="Foto utama produk"
                           className="size-full object-cover"
                         />
-                        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#0b3b3a]/90 px-2 py-0.5 text-[9px] font-semibold text-white">
+                        <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-[#0b3b34]/90 px-2 py-0.5 text-[9px] font-semibold text-white">
                           <Star className="size-2.5 fill-white" />
                           Foto Utama
                         </span>
@@ -677,7 +677,7 @@ export default function OwnerProductFormPage() {
                       <button
                         type="button"
                         onClick={() => fileInputRef.current?.click()}
-                        className="flex size-full flex-col items-center justify-center gap-2 bg-[#f4f7fb] p-4 text-center transition hover:bg-[#eaf7f4]"
+                        className="flex size-full flex-col items-center justify-center gap-2 bg-[#faf7f1] p-4 text-center transition hover:bg-[#f1e8d8]"
                       >
                         <span className="flex size-10 items-center justify-center rounded-full bg-white text-primary shadow-sm">
                           <Camera className="size-5" />
@@ -695,7 +695,7 @@ export default function OwnerProductFormPage() {
                   {extraPhotos.map((source, index) => (
                     <div
                       key={`${source.slice(0, 24)}-${index}`}
-                      className="relative aspect-square overflow-hidden rounded-xl border border-line bg-[#f1f5f9]"
+                      className="relative aspect-square overflow-hidden rounded-xl border border-line bg-[#f5f0e4]"
                     >
                       <img
                         src={source}
@@ -721,7 +721,7 @@ export default function OwnerProductFormPage() {
                     <button
                       type="button"
                       onClick={() => extraInputRef.current?.click()}
-                      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#cfd8e3] bg-[#f7f9fc] p-4 text-center transition hover:border-primary/40 hover:bg-[#eaf7f4]"
+                      className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#e6dccb] bg-[#faf7f1] p-4 text-center transition hover:border-primary/40 hover:bg-[#f1e8d8]"
                     >
                       <span className="flex size-10 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm">
                         <ImageIcon className="size-5" />
@@ -738,7 +738,7 @@ export default function OwnerProductFormPage() {
                   <button
                     type="button"
                     onClick={() => extraInputRef.current?.click()}
-                    className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#cfd8e3] bg-[#f7f9fc] p-4 text-center transition hover:border-primary/40 hover:bg-[#eaf7f4]"
+                    className="flex aspect-square flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-[#e6dccb] bg-[#faf7f1] p-4 text-center transition hover:border-primary/40 hover:bg-[#f1e8d8]"
                   >
                     <span className="flex size-10 items-center justify-center rounded-full bg-white text-slate-500 shadow-sm">
                       <ClipboardList className="size-5" />
@@ -773,11 +773,11 @@ export default function OwnerProductFormPage() {
               />
 
               <div className="space-y-3 p-5">
-                <div className="flex flex-col gap-3 rounded-xl border border-line bg-[#f7f9fc] p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-3 rounded-xl border border-line bg-[#faf7f1] p-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2 text-[12px] font-bold text-ink">
                       Aktifkan di Storefront / Katalog Publik
-                      <span className="rounded-full bg-[#d9f7ea] px-2 py-0.5 text-[9.5px] font-semibold text-primary">
+                      <span className="rounded-full bg-[#dce8dc] px-2 py-0.5 text-[9.5px] font-semibold text-primary">
                         {active ? 'Aktif Sekarang' : 'Nonaktif'}
                       </span>
                     </p>
@@ -804,12 +804,12 @@ export default function OwnerProductFormPage() {
                   </button>
                 </div>
 
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-[#f7f9fc] p-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-line bg-[#faf7f1] p-4">
                   <input
                     type="checkbox"
                     checked={featured}
                     onChange={(event) => setFeatured(event.target.checked)}
-                    className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-[#0f766e]"
+                    className="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-[#0b3b34]"
                   />
                   <span className="min-w-0">
                     <span className="block text-[12px] font-bold text-ink">
@@ -837,7 +837,7 @@ export default function OwnerProductFormPage() {
                     <p className="mt-0.5 text-[10px] text-slate-500">Simulasi Live</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#d9f7ea] px-2 py-0.5 text-[9px] font-semibold text-primary">
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#dce8dc] px-2 py-0.5 text-[9px] font-semibold text-primary">
                   <span className="size-1.5 rounded-full bg-primary" />
                   Live
                 </span>
@@ -845,9 +845,9 @@ export default function OwnerProductFormPage() {
 
               <div className="mt-4 rounded-2xl border border-line bg-[#f8fafc] p-2.5">
                 <div className="rounded-xl bg-white p-2.5 shadow-sm">
-                  <div className="flex items-center justify-between gap-2 border-b border-[#eef2f6] pb-2">
+                  <div className="flex items-center justify-between gap-2 border-b border-[#f5f0e4] pb-2">
                     <div className="flex items-center gap-1.5">
-                      <span className="flex size-6 items-center justify-center rounded-full bg-[#0b3b3a] text-[9px] font-bold text-white">
+                      <span className="flex size-6 items-center justify-center rounded-full bg-[#0b3b34] text-[9px] font-bold text-white">
                         {getInitials(session.storeName) || 'R'}
                       </span>
                       <div className="min-w-0">
@@ -869,7 +869,7 @@ export default function OwnerProductFormPage() {
                     {photo ? (
                       <img src={photo} alt="Pratinjau foto produk" className="aspect-square w-full object-cover" />
                     ) : (
-                      <div className="flex aspect-square w-full flex-col items-center justify-center gap-1 bg-[#f1f5f9] text-slate-400">
+                      <div className="flex aspect-square w-full flex-col items-center justify-center gap-1 bg-[#f5f0e4] text-slate-400">
                         <ImageIcon className="size-6" />
                         <span className="text-[8px]">Foto produk 1:1</span>
                       </div>
@@ -902,7 +902,7 @@ export default function OwnerProductFormPage() {
                       ? `Stok Tersedia: ${stockNumber} ${stockUnit}`
                       : 'Stok Habis'}
                   </p>
-                  <div className="mt-2 flex h-7 items-center justify-center gap-1 rounded-lg bg-[#cfe8e3] text-[9px] font-semibold text-primary">
+                  <div className="mt-2 flex h-7 items-center justify-center gap-1 rounded-lg bg-[#e6dccb] text-[9px] font-semibold text-primary">
                     <ShoppingCart className="size-3" />
                     Tambah ke Keranjang
                   </div>
@@ -922,7 +922,7 @@ export default function OwnerProductFormPage() {
                 <span
                   className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
                     completeness === 100
-                      ? 'bg-[#d9f7ea] text-primary'
+                      ? 'bg-[#dce8dc] text-primary'
                       : 'bg-[#fdf0d3] text-[#b45309]'
                   }`}
                 >
@@ -933,7 +933,7 @@ export default function OwnerProductFormPage() {
                 {completeness === 100 ? 'Siap' : 'Lengkapi data'}
               </p>
 
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#eef2f6]">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#f5f0e4]">
                 <div
                   className="h-full rounded-full bg-primary transition-all"
                   style={{ width: `${completeness}%` }}
@@ -946,7 +946,7 @@ export default function OwnerProductFormPage() {
                     <span
                       className={`mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full ${
                         item.done
-                          ? 'bg-[#d9f7ea] text-primary'
+                          ? 'bg-[#dce8dc] text-primary'
                           : 'border border-slate-200 text-slate-300'
                       }`}
                     >
@@ -1007,7 +1007,7 @@ export default function OwnerProductFormPage() {
               </button>
               <button
                 type="submit"
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b3a] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-4 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
               >
                 Terbitkan Produk Sekarang
                 <ArrowUpRight className="size-4" />

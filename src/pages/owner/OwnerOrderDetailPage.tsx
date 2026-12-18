@@ -70,7 +70,7 @@ const fulfillmentIcons: Record<OwnerOrderFulfillment, typeof Store> = {
 
 const categoryTiles: Record<string, string> = {
   Makanan: 'bg-[#fdf0d9] text-[#a16207]',
-  Kerajinan: 'bg-[#e6e9fd] text-[#3730a3]',
+  Kerajinan: 'bg-[#eef4ff] text-[#3730a3]',
 }
 
 function formatNumber(value: number) {
@@ -337,7 +337,7 @@ function TransferProofMock({
         }`}
       >
         <div className="flex h-full w-full flex-col overflow-hidden rounded-[7px] bg-white">
-          <div className="flex items-center justify-between bg-[#f1f5f9] px-1 py-0.5">
+          <div className="flex items-center justify-between bg-[#f5f0e4] px-1 py-0.5">
             <span
               className={`font-bold text-[#1e3a8a] ${large ? 'text-[8px]' : 'text-[3px]'}`}
             >
@@ -351,7 +351,7 @@ function TransferProofMock({
             }`}
           >
             <span
-              className={`flex items-center justify-center rounded-full bg-[#d9f7ea] text-[#15803d] ${
+              className={`flex items-center justify-center rounded-full bg-[#dce8dc] text-[#15803d] ${
                 large ? 'size-9' : 'size-3'
               }`}
             >
@@ -471,7 +471,7 @@ export default function OwnerOrderDetailPage() {
   const paymentReference = `TRX-${bankName ?? 'KAS'}-${order.code.split('-').at(-1) ?? '001'}`
   const paymentHeaderClass =
     (order.paymentStatus === 'dibayar' || order.paymentStatus === 'lunas')
-      ? 'bg-[#d9f7ea] text-[#15803d]'
+      ? 'bg-[#dce8dc] text-[#15803d]'
       : order.paymentStatus === 'belum'
         ? 'bg-[#fbecc9] text-[#b45309]'
         : 'bg-[#fee2e2] text-[#b91c1c]'
@@ -484,7 +484,7 @@ export default function OwnerOrderDetailPage() {
   const proofBadgeClass =
     (order.paymentStatus === 'gagal' || order.paymentStatus === 'batal' || order.paymentStatus === 'expired' || order.paymentStatus === 'refund')
       ? 'bg-[#fee2e2] text-[#b91c1c]'
-      : 'bg-[#d9f7ea] text-[#15803d]'
+      : 'bg-[#dce8dc] text-[#15803d]'
   const proofBadgeLabel =
     (order.paymentStatus === 'gagal' || order.paymentStatus === 'batal' || order.paymentStatus === 'expired' || order.paymentStatus === 'refund') ? 'Dibatalkan' : 'Tergambar Jelas'
   const phoneDigits = getPhoneDigits(order.customerPhone)
@@ -581,19 +581,19 @@ export default function OwnerOrderDetailPage() {
 <title>Invoice ${escapeHtml(order.code)}</title>
 <style>
   * { box-sizing: border-box; }
-  body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 22px; color: #0f172a; font-size: 12px; }
+  body { font-family: ui-sans-serif, system-ui, sans-serif; padding: 22px; color: #17231f; font-size: 12px; }
   h1 { font-size: 17px; margin: 0; }
   h2 { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #64748b; margin: 18px 0 6px; }
   .center { text-align: center; }
   .muted { color: #64748b; font-size: 10px; }
   .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 4px; }
-  .divider { border-top: 1px solid #e2e8f0; margin: 12px 0; }
+  .divider { border-top: 1px solid #e6dccb; margin: 12px 0; }
   table { width: 100%; border-collapse: collapse; }
-  th { text-align: left; font-size: 9px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e2e8f0; padding: 6px 0; }
-  td { padding: 7px 0; border-bottom: 1px solid #f1f5f9; vertical-align: top; }
+  th { text-align: left; font-size: 9px; text-transform: uppercase; color: #64748b; border-bottom: 1px solid #e6dccb; padding: 6px 0; }
+  td { padding: 7px 0; border-bottom: 1px solid #f5f0e4; vertical-align: top; }
   .right { text-align: right; white-space: nowrap; }
   .total { font-size: 15px; font-weight: 700; }
-  .box { background: #f7f9fc; border-radius: 8px; padding: 10px; }
+  .box { background: #faf7f1; border-radius: 8px; padding: 10px; }
   .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #15803d; font-size: 10px; font-weight: 600; }
   .sign { margin-top: 36px; display: flex; justify-content: space-between; }
   .sign div { width: 45%; border-top: 1px solid #cbd5e1; padding-top: 6px; text-align: center; color: #64748b; font-size: 10px; }
@@ -694,7 +694,7 @@ export default function OwnerOrderDetailPage() {
                 {statusMeta.label}
               </span>
               {order.isNew && (
-                <span className="rounded-full bg-[#e6f9f0] px-2.5 py-1 text-[10px] font-semibold text-primary">
+                <span className="rounded-full bg-[#dce8dc] px-2.5 py-1 text-[10px] font-semibold text-primary">
                   Pesanan Baru
                 </span>
               )}
@@ -761,7 +761,7 @@ export default function OwnerOrderDetailPage() {
                 <MapPin className="size-4 text-primary" />
                 Informasi Pelanggan &amp; Pengambilan
               </h2>
-              <span className="rounded-full bg-[#f1f5f9] px-2.5 py-1 text-[9.5px] font-semibold text-slate-500">
+              <span className="rounded-full bg-[#f5f0e4] px-2.5 py-1 text-[9.5px] font-semibold text-slate-500">
                 {loyaltyCount > 1
                   ? `Pelanggan Setia • ${loyaltyCount}x Order`
                   : 'Pelanggan'}
@@ -769,9 +769,9 @@ export default function OwnerOrderDetailPage() {
             </div>
 
             <div className="mt-4 grid gap-3 md:grid-cols-2">
-              <div className="rounded-xl bg-[#f1f5f9] p-4">
+              <div className="rounded-xl bg-[#f5f0e4] p-4">
                 <div className="flex items-start gap-3">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#d9f7ea] text-[13px] font-extrabold text-primary">
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-[#dce8dc] text-[13px] font-extrabold text-primary">
                     {getInitials(order.customerName)}
                   </span>
                   <div className="min-w-0">
@@ -839,7 +839,7 @@ export default function OwnerOrderDetailPage() {
             </div>
 
             {order.note && (
-              <div className="mt-3 rounded-xl border border-[#cfe8e3] bg-[#eef9f6] p-4">
+              <div className="mt-3 rounded-xl border border-[#e6dccb] bg-[#f1e8d8] p-4">
                 <p className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.07em] text-primary">
                   <StickyNote className="size-3.5" />
                   Catatan Khusus dari Pelanggan
@@ -874,12 +874,12 @@ export default function OwnerOrderDetailPage() {
               </p>
             </div>
 
-            <ul className="mt-3 divide-y divide-[#eef2f6]">
+            <ul className="mt-3 divide-y divide-[#f5f0e4]">
               {order.items.map((item, index) => {
                 const product = products.find((entry) => entry.name === item.name)
                 const tileClass = product
-                  ? (categoryTiles[product.category] ?? 'bg-[#eef2ff] text-[#4f46e5]')
-                  : 'bg-[#eef2ff] text-[#4f46e5]'
+                  ? (categoryTiles[product.category] ?? 'bg-[#eef4ff] text-[#4f46e5]')
+                  : 'bg-[#eef4ff] text-[#4f46e5]'
                 return (
                   <li key={`${item.name}-${index}`} className="flex items-start gap-3 py-3">
                     <span
@@ -914,7 +914,7 @@ export default function OwnerOrderDetailPage() {
               })}
             </ul>
 
-            <div className="mt-3 rounded-xl bg-[#f7f9fc] p-4">
+            <div className="mt-3 rounded-xl bg-[#faf7f1] p-4">
               <div className="flex items-center justify-between gap-3 text-[11px] text-slate-600">
                 <span>Subtotal Produk ({totalQuantity} item)</span>
                 <span className="font-semibold text-ink">{formatRupiah(order.total)}</span>
@@ -943,10 +943,10 @@ export default function OwnerOrderDetailPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl border border-[#dfe6f5] bg-[#eef2fb] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5">
+          <section className="rounded-2xl border border-[#dfe6f5] bg-[#eef4ff] p-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="flex items-center gap-2.5 text-[13.5px] font-bold text-ink">
-                <span className="flex size-8 items-center justify-center rounded-lg bg-white text-[#0b3b3a] shadow-sm">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-white text-[#0b3b34] shadow-sm">
                   <Wallet className="size-4" />
                 </span>
                 Status Pembayaran &amp; Verifikasi Rekening
@@ -960,13 +960,13 @@ export default function OwnerOrderDetailPage() {
             </div>
 
             <div className="mt-3.5 grid gap-3 md:grid-cols-2">
-              <div className="rounded-xl bg-[#e7edfa] p-4">
+              <div className="rounded-xl bg-[#eef4ff] p-4">
                 <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-slate-600">
                   {isTransfer ? 'Rekening Tujuan Pembayaran Toko' : 'Metode Pembayaran'}
                 </p>
 
                 <div className="mt-2.5 flex items-center gap-3">
-                  <span className="flex h-10 min-w-[54px] items-center justify-center rounded-lg bg-white px-2.5 text-[12px] font-extrabold text-[#0f766e] shadow-sm">
+                  <span className="flex h-10 min-w-[54px] items-center justify-center rounded-lg bg-white px-2.5 text-[12px] font-extrabold text-[#0b3b34] shadow-sm">
                     {isTransfer
                       ? bankName
                       : order.paymentMethod === 'QRIS Dinamis'
@@ -1029,7 +1029,7 @@ export default function OwnerOrderDetailPage() {
                 </p>
               </div>
 
-              <div className="rounded-xl bg-[#e7edfa] p-4">
+              <div className="rounded-xl bg-[#eef4ff] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-[9.5px] font-bold uppercase tracking-[0.08em] text-slate-600">
                     {isTransfer ? 'Bukti Transfer Pelanggan' : 'Status Pembayaran'}
@@ -1077,7 +1077,7 @@ export default function OwnerOrderDetailPage() {
                   </>
                 ) : (
                   <div className="mt-2 flex min-h-[168px] flex-col items-center justify-center rounded-lg bg-white p-4 text-center shadow-sm">
-                    <span className="flex size-10 items-center justify-center rounded-full bg-[#eef9f6] text-primary">
+                    <span className="flex size-10 items-center justify-center rounded-full bg-[#f1e8d8] text-primary">
                       <Banknote className="size-5" />
                     </span>
                     <p className="mt-2 text-[11px] font-semibold text-ink">
@@ -1171,7 +1171,7 @@ export default function OwnerOrderDetailPage() {
             )}
 
             {order.status === 'selesai' && (
-              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#cfe8e3] bg-[#eef9f6] p-3 text-[10.5px] leading-relaxed text-primary">
+              <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#e6dccb] bg-[#f1e8d8] p-3 text-[10.5px] leading-relaxed text-primary">
                 <CheckCircle2 className="mt-0.5 size-4 shrink-0" />
                 Pesanan sudah selesai. Pemasukan sudah tercatat otomatis di buku kas.
               </div>
@@ -1276,9 +1276,9 @@ export default function OwnerOrderDetailPage() {
             </ol>
           </section>
 
-          <section className="rounded-2xl border border-[#dbe3f4] bg-[#eef2ff]/70 p-5">
+          <section className="rounded-2xl border border-[#dbeafe] bg-[#eef4ff]/70 p-5">
             <h2 className="flex items-center gap-2 text-[12px] font-bold text-ink">
-              <ShieldCheck className="size-4 text-[#3b5bdb]" />
+              <ShieldCheck className="size-4 text-[#2563eb]" />
               Kebijakan Operasional UMKM
             </h2>
             <p className="mt-2 text-[10px] leading-relaxed text-slate-600">
@@ -1288,7 +1288,7 @@ export default function OwnerOrderDetailPage() {
             </p>
             <Link
               to="/owner/bantuan"
-              className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#3b5bdb] transition hover:text-[#2f4ac4]"
+              className="mt-3 inline-flex items-center gap-1.5 text-[10px] font-semibold text-[#2563eb] transition hover:text-[#1d4ed8]"
             >
               Buka Panduan Penanganan Pesanan
               <ArrowRight className="size-3.5" />
@@ -1372,8 +1372,8 @@ export default function OwnerOrderDetailPage() {
                 toast.tone === 'danger'
                   ? 'bg-[#fde7e7] text-[#dc2626]'
                   : toast.tone === 'info'
-                    ? 'bg-[#eef2ff] text-[#4f46e5]'
-                    : 'bg-[#dcf7ee] text-primary'
+                    ? 'bg-[#eef4ff] text-[#4f46e5]'
+                    : 'bg-[#dce8dc] text-primary'
               }`}
             >
               {toast.tone === 'danger' ? (

@@ -138,13 +138,13 @@ export default function CancelOrderModal({
             </p>
           </div>
 
-          <div className="mt-3 rounded-xl bg-[#eef1fb] p-4">
+          <div className="mt-3 rounded-xl bg-[#f5f0e4] p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="flex items-center gap-2 text-[9px] font-bold uppercase tracking-[0.07em] text-slate-600">
                 <Package className="size-3.5" />
                 Pemulihan Inventaris Otomatis
               </p>
-              <span className="rounded-full bg-[#d9f7ea] px-2 py-1 text-[9px] font-semibold text-[#15803d]">
+              <span className="rounded-full bg-[#dce8dc] px-2 py-1 text-[9px] font-semibold text-[#15803d]">
                 +{totalQuantity} Unit Bertambah
               </span>
             </div>
@@ -159,7 +159,7 @@ export default function CancelOrderModal({
                     <span className="size-1.5 shrink-0 rounded-full bg-[#15803d]" />
                     <span className="truncate">{item.name}</span>
                   </p>
-                  <span className="shrink-0 rounded-md bg-[#d9f7ea] px-2 py-0.5 text-[9px] font-semibold text-[#15803d]">
+                  <span className="shrink-0 rounded-md bg-[#dce8dc] px-2 py-0.5 text-[9px] font-semibold text-[#15803d]">
                     +{item.qty} {getStockUnit(item.name)} ke stok
                   </span>
                 </div>
@@ -191,7 +191,7 @@ export default function CancelOrderModal({
                     className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold transition ${
                       isActive
                         ? 'bg-primary text-white shadow-sm'
-                        : 'bg-[#eef1fb] text-slate-600 hover:bg-[#e4e9f7] hover:text-ink'
+                        : 'bg-[#f5f0e4] text-slate-600 hover:bg-[#efe7d3] hover:text-ink'
                     }`}
                   >
                     {isActive && <CircleCheck className="size-3.5" />}
@@ -233,7 +233,7 @@ export default function CancelOrderModal({
               className={`mt-2 w-full resize-none rounded-xl border bg-white px-3.5 py-3 text-[11.5px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:ring-4 ${
                 errors.reason
                   ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
-                  : 'border-[#e3e8f2] focus:border-primary focus:ring-primary/10'
+                  : 'border-[#e6dccb] focus:border-primary focus:ring-primary/10'
               }`}
             />
             {errors.reason && (
@@ -247,7 +247,7 @@ export default function CancelOrderModal({
             otomatis ke WhatsApp pelanggan.
           </p>
 
-          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#eef1fb] px-3.5 py-3">
+          <label className="mt-3 flex cursor-pointer items-start gap-2.5 rounded-xl bg-[#f5f0e4] px-3.5 py-3">
             <input
               type="checkbox"
               checked={notifyWhatsApp}
@@ -268,7 +268,7 @@ export default function CancelOrderModal({
                 <span className="text-[10.5px] font-semibold text-ink">
                   Kirim notifikasi &amp; permohonan maaf via WhatsApp
                 </span>
-                <span className="rounded bg-[#d9f7ea] px-1.5 py-0.5 text-[8px] font-bold text-[#15803d]">
+                <span className="rounded bg-[#dce8dc] px-1.5 py-0.5 text-[8px] font-bold text-[#15803d]">
                   Auto WA
                 </span>
               </span>
@@ -280,11 +280,11 @@ export default function CancelOrderModal({
           </label>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-[#e8ecf5] bg-[#f2f4fd] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+        <div className="flex flex-col-reverse gap-2 border-t border-[#e6dccb] bg-[#f2f4fd] px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-11 items-center justify-center rounded-xl border border-[#e3e8f2] bg-white px-4 text-[11.5px] font-semibold text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:bg-slate-50 sm:w-auto"
+            className="inline-flex h-11 items-center justify-center rounded-xl border border-[#e6dccb] bg-white px-4 text-[11.5px] font-semibold text-slate-600 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:bg-slate-50 sm:w-auto"
           >
             Kembali/Batal
           </button>

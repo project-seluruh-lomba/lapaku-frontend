@@ -14,6 +14,7 @@ import {
   Lock,
   Mail,
   ShieldCheck,
+  Smartphone,
   Sparkles,
   Star,
   Store,
@@ -23,7 +24,7 @@ import {
 } from 'lucide-react'
 import { AuthError } from '../../lib/auth'
 import { BrandIcon, BrandWordmark } from '../../components/BrandLogo'
-import { registerOwner, saveOwnerSession } from '../../lib/owner-auth'
+import { registerOwner, requestOwnerRegisterOtp, saveOwnerSession } from '../../lib/owner-auth'
 
 type FormState = {
   ownerName: string
@@ -69,7 +70,7 @@ const MAX_PHOTO_SIZE = 2 * 1024 * 1024
 
 function inputClass(hasError: boolean) {
   const base =
-    'h-12 w-full rounded-[10px] border bg-[#f7f9fc] px-3.5 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
+    'h-12 w-full rounded-[10px] border bg-[#faf7f1] px-3.5 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
   return hasError
     ? `${base} border-red-300 focus:border-red-400 focus:ring-red-100`
     : `${base} border-line focus:border-primary focus:ring-primary/10`
@@ -77,7 +78,7 @@ function inputClass(hasError: boolean) {
 
 function textareaClass(hasError: boolean) {
   const base =
-    'w-full rounded-[10px] border bg-[#f7f9fc] px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
+    'w-full rounded-[10px] border bg-[#faf7f1] px-3.5 py-3 text-sm text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4'
   return hasError
     ? `${base} border-red-300 focus:border-red-400 focus:ring-red-100`
     : `${base} border-line focus:border-primary focus:ring-primary/10`
@@ -94,23 +95,26 @@ export default function OwnerRegisterPage() {
   const [photo, setPhoto] = useState<File | null>(null)
   const [photoPreview, setPhotoPreview] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-  const [step, setStep] = useState<1 | 2>(1)
+  const [step, setStep] = useState<1 | 2 | 3>(1)
+  const [otpCode, setOtpCode] = useState('')
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpPhone, setOtpPhone] = useState('')
+  const [otpMasked, setOtpMasked] = useState('')
+  const [otpRequesting, setOtpRequesting] = useState(false)
+  const [otpError, setOtpError] = useState<string | null>(null)
+  const [devOtpHint, setDevOtpHint] = useState<string | null>(null)
+  const [resendCooldown, setResendCooldown] = useState(0)
+  const [mapQuery, setMapQuery] = useState('')
 
-  const stageOneFields = [
-    form.ownerName,
-    form.phone,
-    form.email,
-    form.password,
-    form.confirmPassword,
-  ]
-  const stageOneFilled = stageOneFields.filter((value) => value.trim().length > 0).length
-  const stageTwoFilled =
-    (form.storeName.trim() ? 1 : 0) +
-    (form.address.trim() ? 1 : 0) +
-    (termsAccepted ? 1 : 0)
-  const progress = Math.round(
-    (stageOneFilled / stageOneFields.length) * 50 + (stageTwoFilled / 3) * 50,
-  )
+  useEffect(() => {
+    const address = form.address.trim()
+    if (address.length < 10) {
+      setMapQuery('')
+      return
+    }
+    const timer = window.setTimeout(() => setMapQuery(address), 600)
+    return () => window.clearTimeout(timer)
+  }, [form.address])
 
   useEffect(() => {
     if (!photoPreview) return
@@ -118,6 +122,15 @@ export default function OwnerRegisterPage() {
       URL.revokeObjectURL(photoPreview)
     }
   }, [photoPreview])
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return
+    const timer = window.setTimeout(
+      () => setResendCooldown((current) => Math.max(0, current - 1)),
+      1000,
+    )
+    return () => window.clearTimeout(timer)
+  }, [resendCooldown])
 
   function updateField<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((current) => ({ ...current, [key]: value }))
@@ -238,14 +251,70 @@ export default function OwnerRegisterPage() {
   }
 
   function handleBack() {
-    setStep(1)
+    setStep((current) => (current === 3 ? 2 : 1))
     setFormError(null)
+    setOtpError(null)
     window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  async function sendOtp() {
+    setOtpRequesting(true)
+    setOtpError(null)
+    setDevOtpHint(null)
+    try {
+      const result = await requestOwnerRegisterOtp(form.phone)
+      setOtpSent(true)
+      setOtpPhone(form.phone.trim())
+      setOtpMasked(result.phoneMasked)
+      setResendCooldown(result.resendAfterSeconds ?? 30)
+      setOtpCode('')
+      if (result.devOtp) {
+        setDevOtpHint(
+          `Mode demo lokal: kode OTP-mu adalah ${result.devOtp}. Di produksi kode dikirim via WhatsApp.`,
+        )
+      }
+    } catch (error) {
+      if (error instanceof AuthError && error.code === 'phone-taken') {
+        setStep(1)
+        setFieldErrors((current) => ({ ...current, phone: error.message }))
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      } else if (error instanceof AuthError && error.code === 'otp-cooldown') {
+        setOtpSent(true)
+        setOtpError(error.message)
+      } else {
+        setOtpError(error instanceof Error ? error.message : 'Gagal mengirim kode OTP. Coba lagi.')
+      }
+    } finally {
+      setOtpRequesting(false)
+    }
+  }
+
+  async function goToVerify() {
+    const accountErrors = validateAccount()
+    const storeErrors = validateStore()
+    const nextErrors = { ...accountErrors, ...storeErrors }
+    setFieldErrors(nextErrors)
+    setFormError(null)
+    if (Object.keys(nextErrors).length > 0) {
+      if (Object.keys(accountErrors).length > 0) {
+        setStep(1)
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+      return
+    }
+    setStep(3)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (otpSent && otpPhone === form.phone.trim()) return
+    await sendOtp()
   }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (loading) return
+    if (step !== 3) {
+      await goToVerify()
+      return
+    }
 
     const accountErrors = validateAccount()
     const storeErrors = validateStore()
@@ -261,7 +330,13 @@ export default function OwnerRegisterPage() {
       return
     }
 
+    if (!/^\d{6}$/.test(otpCode.trim())) {
+      setOtpError('Masukkan 6 digit kode OTP dari WhatsApp.')
+      return
+    }
+
     setLoading(true)
+    setOtpError(null)
 
     try {
       const session = await registerOwner({
@@ -273,6 +348,7 @@ export default function OwnerRegisterPage() {
         storeDescription: form.description,
         storeAddress: form.address,
         nib: form.nib,
+        otpCode,
       })
       saveOwnerSession(session, true)
       navigate('/owner/dashboard', { replace: true, state: { registered: true } })
@@ -282,6 +358,8 @@ export default function OwnerRegisterPage() {
           setStep(1)
           setFieldErrors((current) => ({ ...current, email: error.message }))
           window.scrollTo({ top: 0, behavior: 'smooth' })
+        } else if (error.message.toLowerCase().includes('otp')) {
+          setOtpError(error.message)
         } else {
           setFormError(error.message)
         }
@@ -298,10 +376,7 @@ export default function OwnerRegisterPage() {
       <header className="border-b border-line bg-white">
         <div className="flex h-[76px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
           <div className="flex items-center gap-3">
-            <div className="leading-tight">
-              <BrandWordmark className="h-9 w-auto" />
-              <p className="mt-1 text-xs font-medium text-slate-500">Portal Pemilik UMKM</p>
-            </div>
+            <BrandWordmark className="h-10 w-auto sm:h-11" />
           </div>
 
           <div className="flex items-center gap-3 text-sm font-semibold text-slate-700 sm:gap-6">
@@ -385,7 +460,7 @@ export default function OwnerRegisterPage() {
                 Verifikasinya cepat dan didampingi sampai bisa.”
               </p>
               <div className="mt-3 flex items-center gap-2.5">
-                <span className="flex size-8 items-center justify-center rounded-full bg-[#a7f3d0] text-[10px] font-bold text-[#0f766e]">
+                <span className="flex size-8 items-center justify-center rounded-full bg-[#dce8dc] text-[10px] font-bold text-[#0b3b34]">
                   SN
                 </span>
                 <div>
@@ -429,9 +504,9 @@ export default function OwnerRegisterPage() {
               membutuhkan waktu kurang dari 5 menit.
             </p>
 
-            <div className="mt-5 flex items-center gap-3 rounded-xl border border-line bg-white px-4 py-3.5 sm:gap-4 sm:px-5">
+            <div className="mt-5 flex items-center gap-2 rounded-xl border border-line bg-white px-4 py-3.5 sm:gap-4 sm:px-5">
               <div className="flex items-center gap-2.5">
-                {step === 2 ? (
+                {step > 1 ? (
                   <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#dcfce7] text-[#15803d]">
                     <Check className="size-4" strokeWidth={3} />
                   </span>
@@ -440,7 +515,7 @@ export default function OwnerRegisterPage() {
                     1
                   </span>
                 )}
-                <div>
+                <div className="hidden sm:block">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
                     Tahap 1
                   </p>
@@ -449,23 +524,52 @@ export default function OwnerRegisterPage() {
               </div>
               <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-primary/20">
                 <span
-                  className="block h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
-                  style={{ width: `${progress}%` }}
+                  className={`block h-full rounded-full bg-primary transition-[width] duration-500 ease-out ${
+                    step >= 2 ? 'w-full' : 'w-0'
+                  }`}
+                />
+              </span>
+              <div className="flex items-center gap-2.5">
+                {step > 2 ? (
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#dcfce7] text-[#15803d]">
+                    <Check className="size-4" strokeWidth={3} />
+                  </span>
+                ) : (
+                  <span
+                    className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                      step === 2 ? 'bg-primary text-white' : 'bg-primary-soft text-primary'
+                    }`}
+                  >
+                    2
+                  </span>
+                )}
+                <div className="hidden sm:block">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
+                    Tahap 2
+                  </p>
+                  <p className="text-[13px] font-semibold text-ink">Data Profil Toko</p>
+                </div>
+              </div>
+              <span className="h-[3px] flex-1 overflow-hidden rounded-full bg-primary/20">
+                <span
+                  className={`block h-full rounded-full bg-primary transition-[width] duration-500 ease-out ${
+                    step >= 3 ? 'w-full' : 'w-0'
+                  }`}
                 />
               </span>
               <div className="flex items-center gap-2.5">
                 <span
                   className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-                    step === 2 ? 'bg-primary text-white' : 'bg-primary-soft text-primary'
+                    step === 3 ? 'bg-primary text-white' : 'bg-primary-soft text-primary'
                   }`}
                 >
-                  2
+                  3
                 </span>
-                <div>
+                <div className="hidden sm:block">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-400">
-                    Tahap 2
+                    Tahap 3
                   </p>
-                  <p className="text-[13px] font-semibold text-ink">Data Profil Toko</p>
+                  <p className="text-[13px] font-semibold text-ink">Verifikasi No HP</p>
                 </div>
               </div>
             </div>
@@ -473,9 +577,9 @@ export default function OwnerRegisterPage() {
             <form onSubmit={handleSubmit} noValidate className="mt-5 space-y-5">
               {step === 1 && (
               <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-                <header className="flex items-center justify-between gap-3 border-b border-line bg-[#f4f6fa] px-5 py-4 sm:px-6">
+                <header className="flex items-center justify-between gap-3 border-b border-line bg-[#faf7f1] px-5 py-4 sm:px-6">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e3f5ef] text-primary">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
                       <IdCard className="size-5" />
                     </span>
                     <div>
@@ -484,7 +588,7 @@ export default function OwnerRegisterPage() {
                     </div>
                   </div>
                   <span className="shrink-0 rounded-full bg-primary-soft/70 px-2.5 py-1 text-[11px] font-semibold text-primary">
-                    Langkah 1/2
+                    Langkah 1/3
                   </span>
                 </header>
 
@@ -653,11 +757,10 @@ export default function OwnerRegisterPage() {
               )}
 
               {step === 2 && (
-              <>
               <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-                <header className="flex items-center justify-between gap-3 border-b border-line bg-[#f4f6fa] px-5 py-4 sm:px-6">
+                <header className="flex items-center justify-between gap-3 border-b border-line bg-[#faf7f1] px-5 py-4 sm:px-6">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e3f5ef] text-primary">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
                       <Store className="size-5" />
                     </span>
                     <div>
@@ -668,7 +771,7 @@ export default function OwnerRegisterPage() {
                     </div>
                   </div>
                   <span className="shrink-0 rounded-full bg-primary-soft/70 px-2.5 py-1 text-[11px] font-semibold text-primary">
-                    Langkah 2/2
+                    Langkah 2/3
                   </span>
                 </header>
 
@@ -736,6 +839,32 @@ export default function OwnerRegisterPage() {
                     {fieldErrors.address && (
                       <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors.address}</p>
                     )}
+
+                    {mapQuery && (
+                      <div className="mt-3 overflow-hidden rounded-xl border border-line">
+                        <iframe
+                          title={`Peta lokasi ${mapQuery}`}
+                          src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=16&hl=id&output=embed`}
+                          className="h-56 w-full sm:h-64"
+                          loading="lazy"
+                          referrerPolicy="no-referrer-when-downgrade"
+                          allowFullScreen
+                        />
+                        <div className="flex items-center justify-between gap-2 border-t border-line bg-[#faf7f1] px-3 py-2">
+                          <p className="truncate text-[11px] text-slate-500">
+                            Pratinjau titik lokasi dari alamat yang Anda tulis
+                          </p>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="shrink-0 text-[11px] font-semibold text-primary hover:underline"
+                          >
+                            Buka di Google Maps
+                          </a>
+                        </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -799,9 +928,9 @@ export default function OwnerRegisterPage() {
                       ) : (
                         <label
                           htmlFor="photo"
-                          className="flex h-[104px] cursor-pointer items-center justify-center gap-3 rounded-[10px] border border-line bg-[#f7f9fc] px-4 text-center transition hover:border-primary/40 hover:bg-primary-soft/20"
+                          className="flex h-[104px] cursor-pointer items-center justify-center gap-3 rounded-[10px] border border-line bg-[#faf7f1] px-4 text-center transition hover:border-primary/40 hover:bg-primary-soft/20"
                         >
-                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#e3f5ef] text-primary">
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
                             <Upload className="size-4" />
                           </span>
                           <span>
@@ -829,7 +958,130 @@ export default function OwnerRegisterPage() {
                   </div>
                 </div>
               </section>
+              )}
 
+              {step === 3 && (
+              <section className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
+                <header className="flex items-center justify-between gap-3 border-b border-line bg-[#faf7f1] px-5 py-4 sm:px-6">
+                  <div className="flex items-center gap-3">
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
+                      <ShieldCheck className="size-5" />
+                    </span>
+                    <div>
+                      <h2 className="text-[17px] font-bold text-ink">Verifikasi Nomor HP</h2>
+                      <p className="text-xs text-slate-500">
+                        Kode OTP dikirim via WhatsApp ke nomor pemilik
+                      </p>
+                    </div>
+                  </div>
+                  <span className="shrink-0 rounded-full bg-primary-soft/70 px-2.5 py-1 text-[11px] font-semibold text-primary">
+                    Langkah 3/3
+                  </span>
+                </header>
+
+                <div className="space-y-4 p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-[#faf7f1] px-4 py-3">
+                    <div className="flex items-center gap-2.5">
+                      <Smartphone className="size-4 text-slate-500" />
+                      <div>
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-400">
+                          Nomor WhatsApp
+                        </p>
+                        <p className="text-sm font-bold text-ink">+62 {form.phone}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="text-xs font-semibold text-primary transition hover:text-primary-hover hover:underline"
+                    >
+                      Ganti nomor
+                    </button>
+                  </div>
+
+                  {otpSent ? (
+                    <>
+                      <div>
+                        <label htmlFor="otpCode" className="mb-1.5 block text-[13px] font-semibold text-slate-700">
+                          Kode OTP (6 digit) <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id="otpCode"
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          autoFocus
+                          placeholder="123456"
+                          value={otpCode}
+                          onChange={(event) => {
+                            setOtpCode(event.target.value.replace(/\D/g, '').slice(0, 6))
+                            setOtpError(null)
+                          }}
+                          className={`${inputClass(Boolean(otpError))} text-center text-lg font-bold tracking-[0.3em]`}
+                        />
+                        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-slate-500">
+                          <Info className="size-3.5 shrink-0 text-slate-400" />
+                          Kode dikirim ke WhatsApp {otpMasked ? otpMasked : `+62 ${form.phone}`}. Berlaku 5 menit.
+                        </p>
+                      </div>
+
+                      {devOtpHint && (
+                        <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-900">
+                          {devOtpHint}
+                        </p>
+                      )}
+
+                      <div className="flex items-center justify-end">
+                        <button
+                          type="button"
+                          disabled={otpRequesting || resendCooldown > 0}
+                          onClick={() => void sendOtp()}
+                          className="text-xs font-semibold text-primary transition hover:text-primary-hover hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline"
+                        >
+                          {otpRequesting
+                            ? 'Mengirim…'
+                            : resendCooldown > 0
+                              ? `Kirim ulang kode (${resendCooldown}s)`
+                              : 'Kirim ulang kode'}
+                        </button>
+                      </div>
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={otpRequesting}
+                      onClick={() => void sendOtp()}
+                      className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary-soft/40 text-sm font-semibold text-primary transition hover:bg-primary-soft disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      {otpRequesting ? (
+                        <>
+                          <Loader2 className="size-4 animate-spin" />
+                          Mengirim kode OTP...
+                        </>
+                      ) : (
+                        <>
+                          <Smartphone className="size-4" />
+                          Kirim Kode OTP ke WhatsApp
+                        </>
+                      )}
+                    </button>
+                  )}
+
+                  {otpError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-sm leading-relaxed text-red-900"
+                    >
+                      <Info className="mt-0.5 size-4 shrink-0 text-red-600" />
+                      <p>{otpError}</p>
+                    </div>
+                  )}
+                </div>
+              </section>
+              )}
+
+              {step >= 2 && (
               <section className="rounded-2xl border border-line bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.06)] sm:p-6">
                 {formError && (
                   <div
@@ -861,23 +1113,34 @@ export default function OwnerRegisterPage() {
                   <p className="mt-1.5 text-xs font-medium text-red-600">{fieldErrors.terms}</p>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="group mt-5 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-70"
-                >
-                  {loading ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      Mendaftarkan...
-                    </>
-                  ) : (
-                    <>
-                      Daftarkan Usaha Saya
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </>
-                  )}
-                </button>
+                {step === 2 ? (
+                  <button
+                    type="button"
+                    onClick={() => void goToVerify()}
+                    className="group mt-5 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25"
+                  >
+                    Lanjut Verifikasi No HP
+                    <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                  </button>
+                ) : (
+                  <button
+                    type="submit"
+                    disabled={loading || !otpSent}
+                    className="group mt-5 flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-70"
+                  >
+                    {loading ? (
+                      <>
+                        <Loader2 className="size-4 animate-spin" />
+                        Mendaftarkan...
+                      </>
+                    ) : (
+                      <>
+                        Verifikasi &amp; Daftarkan Usaha
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                      </>
+                    )}
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -886,7 +1149,7 @@ export default function OwnerRegisterPage() {
                   className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-sm font-semibold text-slate-600 transition hover:text-primary disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <ArrowLeft className="size-4" />
-                  Kembali ke Data Akun
+                  Kembali ke {step === 3 ? 'Data Toko' : 'Data Akun'}
                 </button>
 
                 <p className="mt-2 text-center text-sm text-slate-600">
@@ -900,14 +1163,13 @@ export default function OwnerRegisterPage() {
                   </button>
                 </p>
               </section>
-              </>
               )}
             </form>
           </div>
         </section>
       </main>
 
-      <footer className="border-t border-line bg-[#f5f7fb]">
+      <footer className="border-t border-line bg-[#faf7f1]">
         <div className="flex flex-col gap-3 px-5 py-5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-16">
           <p>© 2026 Lapaku Indonesia. Platform Solusi Bisnis &amp; Pembukuan UMKM Digital.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">

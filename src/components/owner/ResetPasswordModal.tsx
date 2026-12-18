@@ -55,7 +55,7 @@ function PasswordStrengthMeter({ password }: { password: string }) {
         : 'bg-primary'
 
   return (
-    <div className="mt-2 rounded-lg bg-[#f1f5f9] px-2.5 py-2">
+    <div className="mt-2 rounded-lg bg-[#f5f0e4] px-2.5 py-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-[10px] font-semibold text-slate-600">
           <ShieldCheck className="size-3.5 shrink-0 text-primary" />
@@ -68,7 +68,7 @@ function PasswordStrengthMeter({ password }: { password: string }) {
           <span
             key={index}
             className={`h-1.5 flex-1 rounded-full ${
-              index < strength.score ? tone : 'bg-[#e2e8f0]'
+              index < strength.score ? tone : 'bg-[#e6dccb]'
             }`}
           />
         ))}
@@ -153,7 +153,7 @@ export default function ResetPasswordModal({
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e7f4f1] text-primary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
             <KeyRound className="size-5" />
           </span>
           <div>
@@ -161,7 +161,7 @@ export default function ResetPasswordModal({
               <h2 id="reset-password-title" className="text-[16px] font-bold text-ink">
                 Reset Kata Sandi Staf
               </h2>
-              <span className="rounded bg-[#eef2ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#3b5bdb]">
+              <span className="rounded bg-[#eef4ff] px-1.5 py-0.5 text-[9px] font-semibold text-[#2563eb]">
                 Keamanan
               </span>
             </div>
@@ -180,7 +180,7 @@ export default function ResetPasswordModal({
         </button>
       </div>
 
-      <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#f1f5f9] px-3.5 py-3">
+      <div className="mt-4 flex items-center gap-3 rounded-xl bg-[#f5f0e4] px-3.5 py-3">
         <span
           className={`flex size-10 shrink-0 items-center justify-center rounded-lg text-[12px] font-extrabold ${staffAvatarClassName}`}
         >
@@ -189,7 +189,7 @@ export default function ResetPasswordModal({
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
             <p className="truncate text-[12px] font-bold text-ink">{staffName}</p>
-            <span className="rounded bg-[#e2e8f0] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
+            <span className="rounded bg-[#e6dccb] px-1.5 py-0.5 text-[8.5px] font-bold tracking-wide text-slate-500">
               {staffCode}
             </span>
           </div>
@@ -201,7 +201,7 @@ export default function ResetPasswordModal({
             className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[9px] font-semibold ${
               sessionStatus === 'Online'
                 ? 'bg-[#dcfce7] text-[#15803d]'
-                : 'bg-[#e2e8f0] text-slate-500'
+                : 'bg-[#e6dccb] text-slate-500'
             }`}
           >
             <span
@@ -228,13 +228,13 @@ export default function ResetPasswordModal({
           aria-pressed={mode === 'manual'}
           className={`relative rounded-xl border p-3 text-left transition ${
             mode === 'manual'
-              ? 'border-primary bg-[#e7f4f1]'
+              ? 'border-primary bg-[#dce8dc]'
               : 'border-line bg-white hover:bg-slate-50'
           }`}
         >
           <span
             className={`flex size-7 items-center justify-center rounded-full ${
-              mode === 'manual' ? 'bg-primary text-white' : 'bg-[#eef2ff] text-[#3b5bdb]'
+              mode === 'manual' ? 'bg-primary text-white' : 'bg-[#eef4ff] text-[#2563eb]'
             }`}
           >
             <KeyRound className="size-3.5" />
@@ -260,13 +260,13 @@ export default function ResetPasswordModal({
           aria-pressed={mode === 'link'}
           className={`relative rounded-xl border p-3 text-left transition ${
             mode === 'link'
-              ? 'border-primary bg-[#e7f4f1]'
+              ? 'border-primary bg-[#dce8dc]'
               : 'border-line bg-white hover:bg-slate-50'
           }`}
         >
           <span
             className={`flex size-7 items-center justify-center rounded-full ${
-              mode === 'link' ? 'bg-primary text-white' : 'bg-[#eef2ff] text-[#3b5bdb]'
+              mode === 'link' ? 'bg-primary text-white' : 'bg-[#eef4ff] text-[#2563eb]'
             }`}
           >
             <Link2 className="size-3.5" />
@@ -322,7 +322,7 @@ export default function ResetPasswordModal({
                   setErrors((current) => ({ ...current, password: undefined }))
                 }}
                 aria-invalid={Boolean(errors.password)}
-                className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-9 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-9 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                   errors.password
                     ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                     : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -371,7 +371,7 @@ export default function ResetPasswordModal({
                   setErrors((current) => ({ ...current, confirmation: undefined }))
                 }}
                 aria-invalid={Boolean(errors.confirmation)}
-                className={`h-10 w-full rounded-xl border bg-[#f7f9fc] pl-9 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                className={`h-10 w-full rounded-xl border bg-[#faf7f1] pl-9 pr-10 text-[12px] text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                   errors.confirmation
                     ? 'border-red-400 focus:border-red-400 focus:ring-red-100'
                     : 'border-transparent focus:border-primary focus:ring-primary/10'
@@ -400,8 +400,8 @@ export default function ResetPasswordModal({
           </div>
         </div>
       ) : (
-        <div className="mt-4 rounded-xl border border-[#dbe3f4] bg-[#eef2ff]/70 px-3.5 py-3">
-          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#3b5bdb]">
+        <div className="mt-4 rounded-xl border border-[#dbeafe] bg-[#eef4ff]/70 px-3.5 py-3">
+          <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#2563eb]">
             <Link2 className="size-3.5 shrink-0" />
             Tautan reset instan akan dikirim ke staf
           </p>
@@ -426,7 +426,7 @@ export default function ResetPasswordModal({
             type="checkbox"
             checked={forceLogout}
             onChange={(event) => setForceLogout(event.target.checked)}
-            className="mt-0.5 size-3.5 shrink-0 accent-[#0f766e]"
+            className="mt-0.5 size-3.5 shrink-0 accent-[#0b3b34]"
           />
           <span>
             <span className="block text-[11px] font-semibold text-ink">
@@ -444,7 +444,7 @@ export default function ResetPasswordModal({
             type="checkbox"
             checked={sendWhatsapp}
             onChange={(event) => setSendWhatsapp(event.target.checked)}
-            className="mt-0.5 size-3.5 shrink-0 accent-[#0f766e]"
+            className="mt-0.5 size-3.5 shrink-0 accent-[#0b3b34]"
           />
           <span>
             <span className="block text-[11px] font-semibold text-ink">

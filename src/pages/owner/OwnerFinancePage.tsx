@@ -733,7 +733,7 @@ export default function OwnerFinancePage() {
       </div>
 
       <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex w-full overflow-x-auto rounded-xl bg-[#f1f5f9] p-1 sm:w-auto">
+        <div className="flex w-full overflow-x-auto rounded-xl bg-[#f5f0e4] p-1 sm:w-auto">
           {periodOptions.map((option) => {
             const isActive = period === option.key
             const Icon = option.icon
@@ -775,7 +775,7 @@ export default function OwnerFinancePage() {
               value={customStart}
               max={customEnd || todayIso}
               onChange={(event) => handleCustomStart(event.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-xs text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-xs text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </label>
           <label className="block sm:w-44">
@@ -788,7 +788,7 @@ export default function OwnerFinancePage() {
               min={customStart}
               max={todayIso}
               onChange={(event) => handleCustomEnd(event.target.value)}
-              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-xs text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-xs text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </label>
           <p className="pb-2 text-[11px] text-slate-500 sm:ml-1">
@@ -806,7 +806,7 @@ export default function OwnerFinancePage() {
                 (Total Inflow)
               </span>
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dff7ee] text-primary">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#dce8dc] text-primary">
               <TrendingUp className="size-4" />
             </span>
           </div>
@@ -821,8 +821,8 @@ export default function OwnerFinancePage() {
           </div>
 
           <div className="mt-auto pt-4">
-            <div className="rounded-xl bg-[#f0faf7] p-3">
-              <p className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#0f766e]">
+            <div className="rounded-xl bg-[#faf7f1] p-3">
+              <p className="flex items-center gap-1.5 text-[9.5px] font-semibold text-[#0b3b34]">
                 <Lock className="size-3" />
                 Otomatis dari {currentBase.orders} Pesanan Selesai
               </p>
@@ -857,7 +857,7 @@ export default function OwnerFinancePage() {
           </p>
 
           <div className="mt-auto pt-4">
-            <div className="border-t border-[#eef2f6] pt-2.5">
+            <div className="border-t border-[#f5f0e4] pt-2.5">
               <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[9.5px] text-slate-500">
                 {allocationRows.slice(0, 3).map((row) => (
                   <span key={row.id} className="inline-flex items-center gap-1">
@@ -878,7 +878,7 @@ export default function OwnerFinancePage() {
           </div>
         </section>
 
-        <section className="relative flex flex-col overflow-hidden rounded-2xl border border-[#0f766e] bg-[linear-gradient(135deg,#0a4b47_0%,#0f766e_100%)] p-4 text-white shadow-[0_8px_24px_rgba(15,118,110,0.22)]">
+        <section className="relative flex flex-col overflow-hidden rounded-2xl border border-[#0b3b34] bg-[linear-gradient(135deg,#0b3b34_0%,#115e59_100%)] p-4 text-white shadow-[0_8px_24px_rgba(11,59,52,0.22)]">
           <span
             aria-hidden
             className="absolute -right-10 -top-12 size-36 rounded-full border-[16px] border-white/5"
@@ -945,7 +945,7 @@ export default function OwnerFinancePage() {
                 Saldo siap pakai
               </span>
             </p>
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#eef2ff] text-[#3b5bdb]">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#eef4ff] text-[#2563eb]">
               <Landmark className="size-4" />
             </span>
           </div>
@@ -954,7 +954,7 @@ export default function OwnerFinancePage() {
           </p>
 
           <div className="mt-auto pt-4">
-            <div className="space-y-1 rounded-xl bg-[#f7f9fc] px-3 py-2">
+            <div className="space-y-1 rounded-xl bg-[#faf7f1] px-3 py-2">
               <div className="flex items-center justify-between gap-2 text-[9.5px]">
                 <span className="text-slate-500">BCA Usaha</span>
                 <span className="font-semibold text-ink">{formatRupiah(liquidityBank)}</span>
@@ -1000,7 +1000,7 @@ export default function OwnerFinancePage() {
             peakNote="Pesanan 8 Box Lapis Legit Spesial"
           />
 
-          <div className="mt-1 flex flex-col gap-2 border-t border-[#eef2f6] pt-3 text-[9.5px] text-slate-500 sm:flex-row sm:items-center sm:gap-5">
+          <div className="mt-1 flex flex-col gap-2 border-t border-[#f5f0e4] pt-3 text-[9.5px] text-slate-500 sm:flex-row sm:items-center sm:gap-5">
             <p>
               Rata-rata Pemasukan Harian:{' '}
               <span className="font-bold text-ink">
@@ -1028,7 +1028,7 @@ export default function OwnerFinancePage() {
                 Rincian beban bahan &amp; operasional berjalan
               </p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#f7f9fc] px-2.5 py-1 text-[9px] font-semibold text-slate-500">
+            <span className="shrink-0 rounded-full bg-[#faf7f1] px-2.5 py-1 text-[9px] font-semibold text-slate-500">
               Total {formatRupiah(allocationTotal)}
             </span>
           </div>
@@ -1059,7 +1059,7 @@ export default function OwnerFinancePage() {
           </div>
 
           <div className="mt-auto pt-4">
-            <div className="flex items-start gap-2.5 rounded-xl border border-[#d9f0e8] bg-[#f0faf7] p-3">
+            <div className="flex items-start gap-2.5 rounded-xl border border-[#dce8dc] bg-[#faf7f1] p-3">
               <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-white text-[#d97706] shadow-sm">
                 <Lightbulb className="size-3.5" />
               </span>
@@ -1084,7 +1084,7 @@ export default function OwnerFinancePage() {
             </p>
           </div>
 
-          <div className="flex rounded-xl bg-[#f1f5f9] p-1">
+          <div className="flex rounded-xl bg-[#f5f0e4] p-1">
             {transactionTabs.map((option) => {
               const isActive = tab === option.key
               return (
@@ -1126,7 +1126,7 @@ export default function OwnerFinancePage() {
                 setPage(1)
               }}
               placeholder="Cari referensi, nama bahan, pesanan, atau vendor..."
-              className="h-9 w-full rounded-xl border border-line bg-[#f7f9fc] pl-9 pr-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+              className="h-9 w-full rounded-xl border border-line bg-[#faf7f1] pl-9 pr-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
             />
           </div>
 
@@ -1198,7 +1198,7 @@ export default function OwnerFinancePage() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#eef2f6]">
+            <tbody className="divide-y divide-[#f5f0e4]">
               {paginatedTransactions.map((transaction) => {
                 const isExpense = transaction.type === 'expense'
                 const isEditable = isExpense && transaction.source === 'manual'
@@ -1210,7 +1210,7 @@ export default function OwnerFinancePage() {
                 return (
                   <tr
                     key={transaction.id}
-                    className="transition hover:bg-[#fbfcfe] [&>td:first-child]:pl-5 [&>td:last-child]:pr-5"
+                    className="transition hover:bg-[#fffdf8] [&>td:first-child]:pl-5 [&>td:last-child]:pr-5"
                   >
                     <td className="whitespace-nowrap px-3 py-3">
                       <p className="text-[11px] font-semibold text-ink">
@@ -1249,7 +1249,7 @@ export default function OwnerFinancePage() {
                       ) : null}
                     </td>
                     <td className="whitespace-nowrap px-3 py-3">
-                      <span className="rounded-md bg-[#f1f5f9] px-2 py-1 text-[9.5px] font-medium text-slate-600">
+                      <span className="rounded-md bg-[#f5f0e4] px-2 py-1 text-[9.5px] font-medium text-slate-600">
                         {categoryLabel}
                       </span>
                     </td>
@@ -1320,7 +1320,7 @@ export default function OwnerFinancePage() {
           )}
         </div>
 
-        <div className="divide-y divide-[#eef2f6] lg:hidden">
+        <div className="divide-y divide-[#f5f0e4] lg:hidden">
           {paginatedTransactions.map((transaction) => {
             const isExpense = transaction.type === 'expense'
             const isEditable = isExpense && transaction.source === 'manual'
@@ -1478,7 +1478,7 @@ export default function OwnerFinancePage() {
         </div>
       </section>
 
-      <section className="mt-4 rounded-2xl border border-[#cfe8df] bg-[#f0faf7] p-4 sm:p-5">
+      <section className="mt-4 rounded-2xl border border-[#cfe8df] bg-[#faf7f1] p-4 sm:p-5">
         <div className="flex items-start gap-3">
           <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white text-primary shadow-sm">
             <ShieldCheck className="size-[18px]" />
@@ -1582,7 +1582,7 @@ export default function OwnerFinancePage() {
                       aria-label="Nominal biaya operasional"
                       className="min-w-0 flex-1 bg-transparent text-[26px] font-extrabold leading-none tracking-tight text-ink outline-none placeholder:text-slate-300"
                     />
-                    <span className="hidden shrink-0 items-center gap-1 rounded-full bg-[#f1f5f9] px-2 py-1 text-[8.5px] font-semibold text-slate-500 sm:inline-flex">
+                    <span className="hidden shrink-0 items-center gap-1 rounded-full bg-[#f5f0e4] px-2 py-1 text-[8.5px] font-semibold text-slate-500 sm:inline-flex">
                       <span className="size-1.5 rounded-full bg-[#22c55e]" />
                       WIB &bull; Kas Keluar
                     </span>
@@ -1599,7 +1599,7 @@ export default function OwnerFinancePage() {
                         onClick={() => handleQuickAmount(value)}
                         className={`rounded-full border px-2 py-1 text-[9px] font-semibold transition ${
                           quickAddValue === value
-                            ? 'border-[#a7e8d2] bg-[#dcfce7] text-[#15803d]'
+                            ? 'border-[#dce8dc] bg-[#dcfce7] text-[#15803d]'
                             : 'border-line bg-white text-slate-600 hover:border-primary/30 hover:text-primary'
                         }`}
                       >
@@ -1632,7 +1632,7 @@ export default function OwnerFinancePage() {
                           setDate(event.target.value)
                           setErrors((current) => ({ ...current, date: undefined }))
                         }}
-                        className={`h-10 w-full appearance-none rounded-xl border bg-[#f7f9fc] pl-9 pr-3 text-[11px] text-ink outline-none transition focus:bg-white focus:ring-4 ${
+                        className={`h-10 w-full appearance-none rounded-xl border bg-[#faf7f1] pl-9 pr-3 text-[11px] text-ink outline-none transition focus:bg-white focus:ring-4 ${
                           errors.date
                             ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
                             : 'border-line focus:border-primary focus:ring-primary/10'
@@ -1663,7 +1663,7 @@ export default function OwnerFinancePage() {
                             event.target.value as FinancePaymentMethodId,
                           )
                         }
-                        className="h-10 w-full appearance-none rounded-xl border border-line bg-[#f7f9fc] pl-3 pr-9 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                        className="h-10 w-full appearance-none rounded-xl border border-line bg-[#faf7f1] pl-3 pr-9 text-[11px] text-ink outline-none transition focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                       >
                         <option value="kas">
                           Kas Tunai Laci Toko (Saldo: {formatRupiah(liquidityKas)})
@@ -1713,7 +1713,7 @@ export default function OwnerFinancePage() {
                             aria-pressed={isActive}
                             className={`relative flex min-h-[72px] flex-col items-start rounded-xl border p-2.5 pr-6 text-left transition ${
                               isActive
-                                ? 'border-primary/50 bg-[#eafaf4] shadow-[0_1px_2px_rgba(15,118,110,0.08)]'
+                                ? 'border-primary/50 bg-[#dce8dc] shadow-[0_1px_2px_rgba(11,59,52,0.08)]'
                                 : 'border-[#e6eaf2] bg-[#f8fafc] hover:border-primary/25 hover:bg-white'
                             }`}
                           >
@@ -1762,7 +1762,7 @@ export default function OwnerFinancePage() {
                     }}
                     placeholder="Contoh: Beli Mentega Wijsman 2 Kaleng (2kg) & Tepung Terigu Segitiga Biru 1 Karung"
                     rows={2}
-                    className={`mt-1.5 w-full resize-none rounded-xl border bg-[#f7f9fc] px-3 py-2.5 text-[12px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
+                    className={`mt-1.5 w-full resize-none rounded-xl border bg-[#faf7f1] px-3 py-2.5 text-[12px] leading-relaxed text-ink outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 ${
                       errors.description
                         ? 'border-red-300 focus:border-red-400 focus:ring-red-100'
                         : 'border-line focus:border-primary focus:ring-primary/10'
@@ -1799,7 +1799,7 @@ export default function OwnerFinancePage() {
                         maxLength={80}
                         onChange={(event) => setVendor(event.target.value)}
                         placeholder="Contoh: Toko Bahan Kue Wahab"
-                        className="h-10 w-full rounded-xl border border-line bg-[#f7f9fc] pl-9 pr-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                        className="h-10 w-full rounded-xl border border-line bg-[#faf7f1] pl-9 pr-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                       />
                     </span>
                   </label>
@@ -1817,7 +1817,7 @@ export default function OwnerFinancePage() {
                       maxLength={40}
                       onChange={(event) => setInvoiceNumber(event.target.value)}
                       placeholder="Contoh: WB-8941"
-                      className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#f7f9fc] px-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
+                      className="mt-1.5 h-10 w-full rounded-xl border border-line bg-[#faf7f1] px-3 text-[11px] text-ink outline-none transition placeholder:text-slate-400 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10"
                     />
                   </label>
                 </div>
@@ -1984,7 +1984,7 @@ export default function OwnerFinancePage() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(null)}
-                className="inline-flex h-9 items-center justify-center rounded-xl bg-[#f1f5f9] px-4 text-[11.5px] font-semibold text-slate-600 transition hover:bg-slate-200/70"
+                className="inline-flex h-9 items-center justify-center rounded-xl bg-[#f5f0e4] px-4 text-[11.5px] font-semibold text-slate-600 transition hover:bg-slate-200/70"
               >
                 Batal
               </button>
@@ -2006,7 +2006,7 @@ export default function OwnerFinancePage() {
           role="status"
           className={`fixed bottom-20 right-4 z-[90] max-w-[320px] rounded-xl px-4 py-3 text-sm font-medium shadow-lg lg:bottom-6 ${
             toast.tone === 'success'
-              ? 'bg-[#0f766e] text-white'
+              ? 'bg-[#0b3b34] text-white'
               : toast.tone === 'danger'
                 ? 'bg-red-600 text-white'
                 : 'bg-slate-900 text-white'

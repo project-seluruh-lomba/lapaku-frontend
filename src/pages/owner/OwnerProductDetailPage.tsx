@@ -118,8 +118,8 @@ const baseLogs: Omit<StockLog, 'id'>[] = [
 
 const logTone: Record<LogCategory, string> = {
   penjualan: 'bg-[#fde7e7] text-[#dc2626]',
-  restock: 'bg-[#d9f7ea] text-primary',
-  penyesuaian: 'bg-[#e8ecfd] text-[#4338ca]',
+  restock: 'bg-[#dce8dc] text-primary',
+  penyesuaian: 'bg-[#eef4ff] text-[#4338ca]',
 }
 
 const numberFormatter = new Intl.NumberFormat('id-ID')
@@ -310,7 +310,7 @@ export default function OwnerProductDetailPage() {
         <div className="flex flex-wrap items-center gap-2">
           <span
             className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold ${
-              etalase ? 'bg-[#d9f7ea] text-primary' : 'bg-slate-100 text-slate-600'
+              etalase ? 'bg-[#dce8dc] text-primary' : 'bg-slate-100 text-slate-600'
             }`}
           >
             <span className={`size-1.5 rounded-full ${etalase ? 'bg-primary' : 'bg-slate-400'}`} />
@@ -365,7 +365,7 @@ export default function OwnerProductDetailPage() {
           <button
             type="button"
             onClick={() => navigate(`/owner/produk?edit=${product.id}`)}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b3a] px-3.5 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-[#0b3b34] px-3.5 text-[11.5px] font-semibold text-white shadow-sm transition hover:bg-primary-hover"
           >
             <Pencil className="size-4" />
             Ubah Produk
@@ -388,7 +388,7 @@ export default function OwnerProductDetailPage() {
                   <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-semibold text-ink shadow-sm">
                     Foto Utama
                   </span>
-                  <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#0b3b3a]/80 px-2 py-0.5 text-[9px] font-semibold text-white">
+                  <span className="absolute bottom-2.5 right-2.5 rounded-md bg-[#0b3b34]/80 px-2 py-0.5 text-[9px] font-semibold text-white">
                     20 × 20 cm
                   </span>
                 </div>
@@ -402,7 +402,7 @@ export default function OwnerProductDetailPage() {
                       {index + 1}
                     </span>
                   ))}
-                  <span className="flex size-16 items-center justify-center rounded-lg border border-dashed border-[#cfd8e3] bg-[#f7f9fc] text-slate-400">
+                  <span className="flex size-16 items-center justify-center rounded-lg border border-dashed border-[#e6dccb] bg-[#faf7f1] text-slate-400">
                     <ImageIcon className="size-4" />
                   </span>
                 </div>
@@ -413,7 +413,7 @@ export default function OwnerProductDetailPage() {
                   <p className="text-[9.5px] font-semibold uppercase tracking-[0.12em] text-[#b45309]">
                     Koleksi {product.category}
                   </p>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#cfe8e3] bg-[#eaf7f4] px-2.5 py-1 text-[9.5px] font-semibold text-primary">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-[#e6dccb] bg-[#f1e8d8] px-2.5 py-1 text-[9.5px] font-semibold text-primary">
                     <BadgeCheck className="size-3" />
                     Bahan pilihan &amp; higienis
                   </span>
@@ -430,7 +430,7 @@ export default function OwnerProductDetailPage() {
                   <span>Diperbarui: 20 Mei 2026</span>
                 </p>
 
-                <div className="mt-3 grid gap-3 rounded-xl border border-[#eef2f6] bg-[#f8fafc] p-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-center">
+                <div className="mt-3 grid gap-3 rounded-xl border border-[#f5f0e4] bg-[#f8fafc] p-3.5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-center">
                   <div>
                     <p className="text-[9px] font-semibold uppercase tracking-[0.06em] text-slate-500">
                       Harga Jual Konsumen
@@ -454,7 +454,7 @@ export default function OwnerProductDetailPage() {
                       </span>
                     </p>
                   </div>
-                  <span className="inline-flex w-fit items-center gap-1 rounded-lg bg-[#d9f7ea] px-2.5 py-1.5 text-[11px] font-bold text-primary">
+                  <span className="inline-flex w-fit items-center gap-1 rounded-lg bg-[#dce8dc] px-2.5 py-1.5 text-[11px] font-bold text-primary">
                     <TrendingUp className="size-3.5" />
                     Margin {margin.toFixed(1)}%
                   </span>
@@ -473,7 +473,7 @@ export default function OwnerProductDetailPage() {
                   ].map((chip) => (
                     <span
                       key={chip}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[#eef2fb] px-2 py-1 text-[9.5px] font-medium text-[#4338ca]"
+                      className="inline-flex items-center gap-1 rounded-lg bg-[#eef4ff] px-2 py-1 text-[9.5px] font-medium text-[#4338ca]"
                     >
                       <Check className="size-2.5" />
                       {chip}
@@ -481,7 +481,7 @@ export default function OwnerProductDetailPage() {
                   ))}
                 </div>
 
-                <div className="mt-4 rounded-xl border border-[#e2e8f0] bg-[#f4f7fb] p-3.5">
+                <div className="mt-4 rounded-xl border border-[#e6dccb] bg-[#faf7f1] p-3.5">
                   <p className="flex items-center gap-1.5 text-[11px] font-bold text-ink">
                     <Info className="size-3.5 shrink-0 text-primary" />
                     Status Riwayat Penjualan &amp; Kebijakan Audit
@@ -498,7 +498,7 @@ export default function OwnerProductDetailPage() {
           </section>
 
           <section className="rounded-2xl border border-line bg-white shadow-[0_1px_2px_rgba(15,23,42,0.06)]">
-            <div className="flex flex-col gap-3 border-b border-[#eef2f6] px-5 pb-4 pt-5 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex flex-col gap-3 border-b border-[#f5f0e4] px-5 pb-4 pt-5 lg:flex-row lg:items-start lg:justify-between">
               <div>
                 <h2 className="text-[14px] font-extrabold tracking-tight text-ink">
                   Riwayat Pergerakan Stok
@@ -507,7 +507,7 @@ export default function OwnerProductDetailPage() {
                   Seluruh log penambahan, penjualan fisik, dan penyesuaian resep tercatat otomatis
                 </p>
               </div>
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#cfe8e3] bg-[#eaf7f4] px-2.5 py-1 text-[9.5px] font-semibold text-primary">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-[#e6dccb] bg-[#f1e8d8] px-2.5 py-1 text-[9.5px] font-semibold text-primary">
                 <ShieldCheck className="size-3" />
                 Audit Mutasi
               </span>
@@ -521,7 +521,7 @@ export default function OwnerProductDetailPage() {
                   onClick={() => setFilter(item.key)}
                   className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[10.5px] font-semibold transition ${
                     filter === item.key
-                      ? 'border-[#0b3b3a] bg-[#0b3b3a] text-white'
+                      ? 'border-[#0b3b34] bg-[#0b3b34] text-white'
                       : 'border-line bg-white text-slate-600 hover:border-slate-300 hover:text-ink'
                   }`}
                 >
@@ -542,7 +542,7 @@ export default function OwnerProductDetailPage() {
                 <div className="hidden overflow-x-auto lg:block">
                   <table className="w-full min-w-[760px] border-collapse">
                     <thead>
-                      <tr className="bg-[#f4f7fb] text-left text-[9px] font-semibold uppercase tracking-[0.08em] text-slate-500">
+                      <tr className="bg-[#faf7f1] text-left text-[9px] font-semibold uppercase tracking-[0.08em] text-slate-500">
                         <th className="px-4 py-2.5">Waktu &amp; Tanggal</th>
                         <th className="px-3 py-2.5">Aktivitas / Jenis</th>
                         <th className="px-3 py-2.5">Perubahan</th>
@@ -553,7 +553,7 @@ export default function OwnerProductDetailPage() {
                     </thead>
                     <tbody>
                       {filteredLogs.map((log) => (
-                        <tr key={log.id} className="border-t border-[#eef2f6] align-top">
+                        <tr key={log.id} className="border-t border-[#f5f0e4] align-top">
                           <td className="px-4 py-4">
                             <p className="text-[11.5px] font-semibold text-ink">{log.date}</p>
                             <p className="mt-0.5 text-[10px] text-slate-500">{log.time}</p>
@@ -601,7 +601,7 @@ export default function OwnerProductDetailPage() {
                   </table>
                 </div>
 
-                <ul className="divide-y divide-[#eef2f6] lg:hidden">
+                <ul className="divide-y divide-[#f5f0e4] lg:hidden">
                   {filteredLogs.map((log) => (
                     <li key={log.id} className="p-4">
                       <div className="flex items-start justify-between gap-2">
@@ -690,7 +690,7 @@ export default function OwnerProductDetailPage() {
               Batas peringatan minimum: {product.minStock} {product.stockUnit}
             </p>
 
-            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#eef2f6]">
+            <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#f5f0e4]">
               <div
                 className={`h-full rounded-full ${statusMeta.barClassName}`}
                 style={{ width: `${Math.max(quotaPercent, 3)}%` }}
@@ -704,14 +704,14 @@ export default function OwnerProductDetailPage() {
             </p>
 
             <div className="mt-3 grid grid-cols-2 gap-2">
-              <div className="rounded-xl bg-[#f4f7fb] p-2.5">
+              <div className="rounded-xl bg-[#faf7f1] p-2.5">
                 <p className="text-[9px] font-semibold text-slate-500">Alokasi Terkunci</p>
                 <p className="mt-1 text-[13px] font-extrabold text-ink">
                   {locked} {product.stockUnit}
                 </p>
                 <p className="mt-0.5 text-[9px] text-slate-500">Pesanan pelanggan</p>
               </div>
-              <div className="rounded-xl bg-[#eaf7f4] p-2.5">
+              <div className="rounded-xl bg-[#f1e8d8] p-2.5">
                 <p className="text-[9px] font-semibold text-slate-500">Bebas Dijual (ATP)</p>
                 <p className="mt-1 text-[13px] font-extrabold text-primary">
                   {available} {product.stockUnit}
@@ -724,7 +724,7 @@ export default function OwnerProductDetailPage() {
               <button
                 type="button"
                 onClick={() => setStockModal('tambah')}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0b3b3a] px-3 text-[10.5px] font-semibold text-white transition hover:bg-primary-hover"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-[#0b3b34] px-3 text-[10.5px] font-semibold text-white transition hover:bg-primary-hover"
               >
                 <Plus className="size-3.5" />
                 Tambah Stok
@@ -776,7 +776,7 @@ export default function OwnerProductDetailPage() {
                 />
               </div>
 
-              <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-3">
+              <div className="flex items-start justify-between gap-3 border-t border-[#f5f0e4] pt-3">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold text-ink">Proteksi Stok Habis</p>
                   <p className="mt-0.5 text-[9.5px] leading-relaxed text-slate-500">
@@ -790,7 +790,7 @@ export default function OwnerProductDetailPage() {
                 />
               </div>
 
-              <div className="flex items-start justify-between gap-3 border-t border-[#eef2f6] pt-3">
+              <div className="flex items-start justify-between gap-3 border-t border-[#f5f0e4] pt-3">
                 <div className="min-w-0">
                   <p className="text-[11px] font-semibold text-ink">Mode Pre-Order (PO) H-1</p>
                   <p className="mt-0.5 text-[9.5px] leading-relaxed text-slate-500">
@@ -810,7 +810,7 @@ export default function OwnerProductDetailPage() {
                 </h2>
                 <p className="mt-0.5 text-[9.5px] text-slate-500">Data agregat toko 30 hari</p>
               </div>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#d9f7ea] px-2 py-0.5 text-[9.5px] font-bold text-primary">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#dce8dc] px-2 py-0.5 text-[9.5px] font-bold text-primary">
                 <TrendingUp className="size-3" />
                 +18% bln ini
               </span>
@@ -824,11 +824,11 @@ export default function OwnerProductDetailPage() {
               </span>
             </p>
 
-            <div className="mt-3 flex items-end gap-1.5 rounded-lg bg-[#f4f7fb] p-2.5">
+            <div className="mt-3 flex items-end gap-1.5 rounded-lg bg-[#faf7f1] p-2.5">
               {[38, 46, 30, 52, 44, 34, 78].map((height, index) => (
                 <span
                   key={index}
-                  className={`flex-1 rounded-sm ${index === 6 ? 'bg-primary' : 'bg-[#cfd8e3]'}`}
+                  className={`flex-1 rounded-sm ${index === 6 ? 'bg-primary' : 'bg-[#e6dccb]'}`}
                   style={{ height: `${height * 0.6}px` }}
                 />
               ))}
@@ -838,7 +838,7 @@ export default function OwnerProductDetailPage() {
               <span>Pekan Berjalan</span>
             </div>
 
-            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#eef2f6] pt-3">
+            <div className="mt-3 grid grid-cols-2 gap-2 border-t border-[#f5f0e4] pt-3">
               <div>
                 <p className="text-[9px] text-slate-500">Rata-rata {product.stockUnit}/hari</p>
                 <p className="mt-0.5 text-[12px] font-extrabold text-ink">{dailyAverage}</p>
@@ -871,7 +871,7 @@ export default function OwnerProductDetailPage() {
                 setEtalase(false)
                 showToast('Produk dinonaktifkan sementara dari etalase.')
               }}
-              className="mt-3 flex w-full items-center gap-2 rounded-xl border border-line bg-[#f7f9fc] px-3 py-2.5 text-left text-[10.5px] font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="mt-3 flex w-full items-center gap-2 rounded-xl border border-line bg-[#faf7f1] px-3 py-2.5 text-left text-[10.5px] font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               <EyeOff className="size-3.5 text-slate-500" />
               Sembunyikan / Nonaktifkan Sementara
@@ -920,7 +920,7 @@ export default function OwnerProductDetailPage() {
       {toast && (
         <div className="fixed bottom-24 left-1/2 z-[60] w-full max-w-sm -translate-x-1/2 px-4 sm:bottom-6">
           <div className="flex items-start gap-2.5 rounded-xl border border-line bg-white p-3.5 shadow-xl">
-            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[#dcf7ee] text-primary">
+            <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-[#dce8dc] text-primary">
               <Check className="size-3.5" />
             </span>
             <p className="flex-1 text-[11.5px] font-medium leading-relaxed text-ink">{toast}</p>
