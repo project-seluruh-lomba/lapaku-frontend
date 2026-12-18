@@ -18,7 +18,9 @@ import {
   CircleSlash,
   ClipboardCheck,
   Download,
+  Image as ImageIcon,
   Info,
+  Loader2,
   MoreVertical,
   Package,
   PackageCheck,
@@ -31,7 +33,7 @@ import {
   X,
 } from 'lucide-react'
 import StockAdjustModal from '../../components/owner/StockAdjustModal'
-import { getOwnerSession } from '../../lib/owner-auth'
+import { getOwnerSession, uploadOwnerShopPhoto } from '../../lib/owner-auth'
 import { ownerApi } from '../../lib/api/services'
 import {
   addOwnerProduct,
@@ -418,7 +420,10 @@ export default function OwnerProductStockPage() {
     }
   }
 
-  async function handleSaveProduct(values: ProductFormValues, product: OwnerProduct | null) {
+  async function handleSaveProduct(
+    values: ProductFormValues & { imageUrl?: string; images: string[] },
+    product: OwnerProduct | null,
+  ) {
     const discountPercent = values.discountPercent.trim() === ''
       ? null
       : Math.min(99, Math.max(0, Math.round(Number(values.discountPercent))))
@@ -432,6 +437,8 @@ export default function OwnerProductStockPage() {
         discountPercent && values.flashSaleEndsAt
           ? new Date(values.flashSaleEndsAt).toISOString()
           : null,
+      ...(values.imageUrl !== undefined ? { imageUrl: values.imageUrl } : {}),
+      images: values.images,
     }
     try {
       if (product) {
@@ -1296,7 +1303,7 @@ function ProductFormModal({
 }: {
   product: OwnerProduct | null
   onClose: () => void
-  onSave: (values: ProductFormValues) => void
+  onSave: (values: ProductFormValues & { imageUrl?: string; images: string[] }) => void
 }) {
   const categoryOptions = useOwnerProductCategories()
   const [values, setValues] = useState<ProductFormValues>({
@@ -1312,6 +1319,35 @@ function ProductFormModal({
     flashSaleEndsAt: toLocalDateTimeInput(product?.flashSaleEndsAt),
   })
   const [errors, setErrors] = useState<ProductFormErrors>({})
+  const [imageUrl, setImageUrl] = useState(product?.imageUrl ?? '')
+  const [extraImages, setExtraImages] = useState<string[]>(product?.images ?? [])
+  const [uploadingPhoto, setUploadingPhoto] = useState(false)
+  const [photoError, setPhotoError] = useState<string | null>(null)
+  const mainPhotoInputRef = useRef<HTMLInputElement>(null)
+  const extraPhotoInputRef = useRef<HTMLInputElement>(null)
+
+  async function uploadProductPhoto(
+    event: ChangeEvent<HTMLInputElement>,
+    onUploaded: (url: string) => void,
+  ) {
+    const file = event.target.files?.[0]
+    event.target.value = ''
+    if (!file) return
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
+      setPhotoError('Format foto harus JPG, PNG, atau WebP.')
+      return
+    }
+    setUploadingPhoto(true)
+    setPhotoError(null)
+    try {
+      const url = await uploadOwnerShopPhoto(file)
+      onUploaded(url)
+    } catch (error: any) {
+      setPhotoError(error?.message || 'Gagal mengunggah foto produk.')
+    } finally {
+      setUploadingPhoto(false)
+    }
+  }
 
   function update(field: keyof ProductFormValues, value: string) {
     setValues((current) => ({ ...current, [field]: value }))
@@ -1356,7 +1392,7 @@ function ProductFormModal({
       return
     }
 
-    onSave(values)
+    onSave({ ...values, imageUrl, images: extraImages })
   }
 
   return (
@@ -1382,6 +1418,91 @@ function ProductFormModal({
               placeholder="Contoh: Kue Lapis Legit Prune Wisman"
               hint="3–100 karakter"
             />
+          </div>
+
+          <div className="sm:col-span-2">
+            <FieldLabel>Foto Produk</FieldLabel>
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => mainPhotoInputRef.current?.click()}
+                aria-label="Unggah foto utama produk"
+                className="flex size-20 items-center justify-center overflow-hidden rounded-xl border border-line bg-[#faf7f1] text-slate-400 transition hover:border-primary/40"
+              >
+                {imageUrl ? (
+                  <img src={imageUrl} alt="Foto utama produk" className="size-full object-cover" />
+                ) : (
+                  <ImageIcon className="size-5" />
+                )}
+              </button>
+              {extraImages.map((source, index) => (
+                <span
+                  key={`${source.slice(0, 24)}-${index}`}
+                  className="relative size-20 overflow-hidden rounded-xl border border-line"
+                >
+                  <img
+                    src={source}
+                    alt={`Foto tambahan ${index + 1}`}
+                    className="size-full object-cover"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setExtraImages((current) => current.filter((_, itemIndex) => itemIndex !== index))
+                    }
+                    aria-label={`Hapus foto tambahan ${index + 1}`}
+                    className="absolute right-1 top-1 flex size-5 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm"
+                  >
+                    <X className="size-3" />
+                  </button>
+                </span>
+              ))}
+              {extraImages.length < 4 && (
+                <button
+                  type="button"
+                  onClick={() => extraPhotoInputRef.current?.click()}
+                  aria-label="Tambah foto tambahan"
+                  className="flex size-20 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[#e6dccb] bg-[#faf7f1] text-slate-500 transition hover:border-primary/40"
+                >
+                  <Plus className="size-4" />
+                  <span className="text-[9px] font-semibold">Tambah</span>
+                </button>
+              )}
+            </div>
+            {imageUrl && (
+              <button
+                type="button"
+                onClick={() => setImageUrl('')}
+                className="mt-1.5 text-[10px] font-semibold text-slate-500 transition hover:text-red-600"
+              >
+                Hapus foto utama
+              </button>
+            )}
+            <input
+              ref={mainPhotoInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(event) => uploadProductPhoto(event, setImageUrl)}
+            />
+            <input
+              ref={extraPhotoInputRef}
+              type="file"
+              accept="image/png,image/jpeg,image/webp"
+              className="hidden"
+              onChange={(event) =>
+                uploadProductPhoto(event, (url) =>
+                  setExtraImages((current) => (current.length >= 4 ? current : [...current, url])),
+                )
+              }
+            />
+            {uploadingPhoto && (
+              <p className="mt-1.5 flex items-center gap-1.5 text-[10px] font-semibold text-primary">
+                <Loader2 className="size-3 animate-spin" />
+                Mengunggah foto…
+              </p>
+            )}
+            {photoError && <p className="mt-1.5 text-[10px] text-red-600">{photoError}</p>}
           </div>
 
           <label className="block">
