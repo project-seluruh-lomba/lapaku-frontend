@@ -107,6 +107,7 @@ export type RegisterOwnerInput = {
   email: string
   phone: string
   password: string
+  confirmPassword: string
   storeName: string
   storeDescription: string
   storeAddress: string
@@ -149,6 +150,7 @@ export async function registerOwner(input: RegisterOwnerInput): Promise<OwnerSes
       email: input.email.trim().toLowerCase(),
       phone: input.phone.trim(),
       password: input.password,
+      confirmPassword: input.confirmPassword,
       shopName: input.storeName.trim(),
       description: input.storeDescription.trim(),
       address: input.storeAddress.trim(),

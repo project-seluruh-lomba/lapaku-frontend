@@ -344,6 +344,7 @@ export default function OwnerRegisterPage() {
         email: form.email,
         phone: form.phone,
         password: form.password,
+        confirmPassword: form.confirmPassword,
         storeName: form.storeName,
         storeDescription: form.description,
         storeAddress: form.address,
